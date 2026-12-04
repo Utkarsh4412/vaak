@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-04T20:41:04.503827+05:30",
+  "commit": "2ef2d5a7657b9846a5a2bb6343abbe9509a33f70",
+  "dirty": " M benchmarks/resources.py\n M benchmarks/run_barge_in.py\n M benchmarks/run_robustness.py\n M results/free-space.jsonl\n M tests/integration/test_barge_in.py\n M vaak/agent.py\n M vaak/tracing.py\n?? benchmarks/render_replay.py\n?? benchmarks/report_barge_in.py\n?? results/barge-in/\n?? results/load/\n?? results/robustness/\n?? results/verification/lint-session-fixes-20261204.json\n?? results/verification/session-checks-cleanup-fixed.json\n?? results/verification/tests-session-fixes-20261204.json\n?? tests/unit/test_playout_observations.py\n?? tests/unit/test_trace_histograms.py\n?? tests/unit/test_transport_cleanup.py\n?? vaak/transport.py\n",
+  "command": [
+    "D:\\Local-Voice-AI-Agent\\.venv\\Scripts\\python.exe",
+    "-m",
+    "ruff",
+    "format",
+    "--check",
+    "."
+  ],
+  "config": "project bootstrap, D: caches and temp",
+  "dataset": "repository tests and static checks",
+  "models": "test doubles; no inference",
+  "hardware": "Windows RTX 3050 Laptop GPU target",
+  "exit_code": 0,
+  "output": "61 files already formatted\n"
+}

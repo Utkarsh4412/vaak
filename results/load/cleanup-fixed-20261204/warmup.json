@@ -1,0 +1,2337 @@
+{
+  "trial_id": "warmup",
+  "clip": "en_us-validation-0.wav",
+  "sha256": "048169439c0328b758349af74aeb54a82a7a476e309709eb791dced06db25d48",
+  "speech_end_sample_16khz": 89088,
+  "vad_options": {
+    "speech_pad_ms": 0
+  },
+  "status": "audio_received",
+  "messages": [
+    {
+      "type": "log",
+      "data": "pause_detected"
+    },
+    {
+      "type": "log",
+      "data": "response_starting"
+    },
+    {
+      "type": "log",
+      "data": "response_starting"
+    },
+    {
+      "type": "log",
+      "data": "response_starting"
+    }
+  ],
+  "events": [
+    {
+      "trace_id": "c00779e4-7a31-4a4c-bb73-6f2da5a29917",
+      "session_id": "2e9f7dbf-2717-431d-9d0b-ecd79a70c931",
+      "language": "en",
+      "event": "audio_in",
+      "monotonic_ns": 42909385740700,
+      "utc": "2026-12-04T14:53:10.872976+00:00"
+    },
+    {
+      "trace_id": "c00779e4-7a31-4a4c-bb73-6f2da5a29917",
+      "session_id": "2e9f7dbf-2717-431d-9d0b-ecd79a70c931",
+      "language": "en",
+      "event": "endpoint_decision",
+      "monotonic_ns": 42916014614700,
+      "utc": "2026-12-04T14:53:17.505622+00:00"
+    },
+    {
+      "trace_id": "c00779e4-7a31-4a4c-bb73-6f2da5a29917",
+      "session_id": "2e9f7dbf-2717-431d-9d0b-ecd79a70c931",
+      "language": "en",
+      "event": "stt_start",
+      "monotonic_ns": 42916028678200,
+      "utc": "2026-12-04T14:53:17.519360+00:00",
+      "sample_rate": 48000,
+      "shape": [
+        1,
+        316800
+      ],
+      "dtype": "int16",
+      "peak": 781.0
+    },
+    {
+      "trace_id": "c00779e4-7a31-4a4c-bb73-6f2da5a29917",
+      "session_id": "2e9f7dbf-2717-431d-9d0b-ecd79a70c931",
+      "language": "en",
+      "event": "stt_final",
+      "monotonic_ns": 42916411355000,
+      "utc": "2026-12-04T14:53:17.903084+00:00"
+    },
+    {
+      "trace_id": "c00779e4-7a31-4a4c-bb73-6f2da5a29917",
+      "session_id": "2e9f7dbf-2717-431d-9d0b-ecd79a70c931",
+      "language": "en",
+      "event": "llm_start",
+      "monotonic_ns": 42916476032900,
+      "utc": "2026-12-04T14:53:17.966673+00:00"
+    },
+    {
+      "trace_id": "c00779e4-7a31-4a4c-bb73-6f2da5a29917",
+      "session_id": "2e9f7dbf-2717-431d-9d0b-ecd79a70c931",
+      "language": "en",
+      "event": "llm_first_token",
+      "monotonic_ns": 42919473591300,
+      "utc": "2026-12-04T14:53:20.966001+00:00"
+    },
+    {
+      "trace_id": "c00779e4-7a31-4a4c-bb73-6f2da5a29917",
+      "session_id": "2e9f7dbf-2717-431d-9d0b-ecd79a70c931",
+      "language": "en",
+      "event": "tts_start",
+      "monotonic_ns": 42919644145000,
+      "utc": "2026-12-04T14:53:21.136425+00:00"
+    },
+    {
+      "trace_id": "c00779e4-7a31-4a4c-bb73-6f2da5a29917",
+      "session_id": "2e9f7dbf-2717-431d-9d0b-ecd79a70c931",
+      "language": "en",
+      "event": "first_tts_chunk",
+      "monotonic_ns": 42921233847900,
+      "utc": "2026-12-04T14:53:22.725970+00:00"
+    },
+    {
+      "trace_id": "c00779e4-7a31-4a4c-bb73-6f2da5a29917",
+      "session_id": "2e9f7dbf-2717-431d-9d0b-ecd79a70c931",
+      "language": "en",
+      "event": "first_audio_byte_out",
+      "monotonic_ns": 42921300872000,
+      "utc": "2026-12-04T14:53:22.791946+00:00"
+    },
+    {
+      "trace_id": "c00779e4-7a31-4a4c-bb73-6f2da5a29917",
+      "session_id": "2e9f7dbf-2717-431d-9d0b-ecd79a70c931",
+      "language": "en",
+      "event": "turn_completed",
+      "monotonic_ns": 42931072889600,
+      "utc": "2026-12-04T14:53:32.562454+00:00"
+    }
+  ],
+  "trace_ids": [
+    "c00779e4-7a31-4a4c-bb73-6f2da5a29917"
+  ],
+  "send_start_ns": 42909382529600,
+  "speech_end_ns": 42914939654300,
+  "scheduled_speech_end_ns": 42914950529600,
+  "input_packet_times": [
+    {
+      "sample_offset_8khz": 0,
+      "emitted_ns": 42909383303600
+    },
+    {
+      "sample_offset_8khz": 160,
+      "emitted_ns": 42909388353900
+    },
+    {
+      "sample_offset_8khz": 320,
+      "emitted_ns": 42909438107700
+    },
+    {
+      "sample_offset_8khz": 480,
+      "emitted_ns": 42909438640300
+    },
+    {
+      "sample_offset_8khz": 640,
+      "emitted_ns": 42909470401200
+    },
+    {
+      "sample_offset_8khz": 800,
+      "emitted_ns": 42909470896800
+    },
+    {
+      "sample_offset_8khz": 960,
+      "emitted_ns": 42909510532500
+    },
+    {
+      "sample_offset_8khz": 1120,
+      "emitted_ns": 42909510924500
+    },
+    {
+      "sample_offset_8khz": 1280,
+      "emitted_ns": 42909544095600
+    },
+    {
+      "sample_offset_8khz": 1440,
+      "emitted_ns": 42909568177400
+    },
+    {
+      "sample_offset_8khz": 1600,
+      "emitted_ns": 42909568680200
+    },
+    {
+      "sample_offset_8khz": 1760,
+      "emitted_ns": 42909616375900
+    },
+    {
+      "sample_offset_8khz": 1920,
+      "emitted_ns": 42909617036800
+    },
+    {
+      "sample_offset_8khz": 2080,
+      "emitted_ns": 42909648934200
+    },
+    {
+      "sample_offset_8khz": 2240,
+      "emitted_ns": 42909649363800
+    },
+    {
+      "sample_offset_8khz": 2400,
+      "emitted_ns": 42909690690600
+    },
+    {
+      "sample_offset_8khz": 2560,
+      "emitted_ns": 42909691159800
+    },
+    {
+      "sample_offset_8khz": 2720,
+      "emitted_ns": 42909729512200
+    },
+    {
+      "sample_offset_8khz": 2880,
+      "emitted_ns": 42909730032800
+    },
+    {
+      "sample_offset_8khz": 3040,
+      "emitted_ns": 42909769365300
+    },
+    {
+      "sample_offset_8khz": 3200,
+      "emitted_ns": 42909769838300
+    },
+    {
+      "sample_offset_8khz": 3360,
+      "emitted_ns": 42909817359900
+    },
+    {
+      "sample_offset_8khz": 3520,
+      "emitted_ns": 42909817846900
+    },
+    {
+      "sample_offset_8khz": 3680,
+      "emitted_ns": 42909850565000
+    },
+    {
+      "sample_offset_8khz": 3840,
+      "emitted_ns": 42909851031000
+    },
+    {
+      "sample_offset_8khz": 4000,
+      "emitted_ns": 42909883313100
+    },
+    {
+      "sample_offset_8khz": 4160,
+      "emitted_ns": 42909915556700
+    },
+    {
+      "sample_offset_8khz": 4320,
+      "emitted_ns": 42909916007900
+    },
+    {
+      "sample_offset_8khz": 4480,
+      "emitted_ns": 42909947691300
+    },
+    {
+      "sample_offset_8khz": 4640,
+      "emitted_ns": 42909948048800
+    },
+    {
+      "sample_offset_8khz": 4800,
+      "emitted_ns": 42909989331200
+    },
+    {
+      "sample_offset_8khz": 4960,
+      "emitted_ns": 42909989862700
+    },
+    {
+      "sample_offset_8khz": 5120,
+      "emitted_ns": 42910029580600
+    },
+    {
+      "sample_offset_8khz": 5280,
+      "emitted_ns": 42910030012700
+    },
+    {
+      "sample_offset_8khz": 5440,
+      "emitted_ns": 42910070198800
+    },
+    {
+      "sample_offset_8khz": 5600,
+      "emitted_ns": 42910070701700
+    },
+    {
+      "sample_offset_8khz": 5760,
+      "emitted_ns": 42910110570300
+    },
+    {
+      "sample_offset_8khz": 5920,
+      "emitted_ns": 42910111129700
+    },
+    {
+      "sample_offset_8khz": 6080,
+      "emitted_ns": 42910152360600
+    },
+    {
+      "sample_offset_8khz": 6240,
+      "emitted_ns": 42910152809500
+    },
+    {
+      "sample_offset_8khz": 6400,
+      "emitted_ns": 42910188097800
+    },
+    {
+      "sample_offset_8khz": 6560,
+      "emitted_ns": 42910188769400
+    },
+    {
+      "sample_offset_8khz": 6720,
+      "emitted_ns": 42910225000300
+    },
+    {
+      "sample_offset_8khz": 6880,
+      "emitted_ns": 42910249213100
+    },
+    {
+      "sample_offset_8khz": 7040,
+      "emitted_ns": 42910249877600
+    },
+    {
+      "sample_offset_8khz": 7200,
+      "emitted_ns": 42910289963000
+    },
+    {
+      "sample_offset_8khz": 7360,
+      "emitted_ns": 42910290523700
+    },
+    {
+      "sample_offset_8khz": 7520,
+      "emitted_ns": 42910329992600
+    },
+    {
+      "sample_offset_8khz": 7680,
+      "emitted_ns": 42910330442900
+    },
+    {
+      "sample_offset_8khz": 7840,
+      "emitted_ns": 42910370799700
+    },
+    {
+      "sample_offset_8khz": 8000,
+      "emitted_ns": 42910371306200
+    },
+    {
+      "sample_offset_8khz": 8160,
+      "emitted_ns": 42910412325300
+    },
+    {
+      "sample_offset_8khz": 8320,
+      "emitted_ns": 42910412723200
+    },
+    {
+      "sample_offset_8khz": 8480,
+      "emitted_ns": 42910443720400
+    },
+    {
+      "sample_offset_8khz": 8640,
+      "emitted_ns": 42910478519300
+    },
+    {
+      "sample_offset_8khz": 8800,
+      "emitted_ns": 42910478963700
+    },
+    {
+      "sample_offset_8khz": 8960,
+      "emitted_ns": 42910512142800
+    },
+    {
+      "sample_offset_8khz": 9120,
+      "emitted_ns": 42910512731100
+    },
+    {
+      "sample_offset_8khz": 9280,
+      "emitted_ns": 42910546320600
+    },
+    {
+      "sample_offset_8khz": 9440,
+      "emitted_ns": 42910571074600
+    },
+    {
+      "sample_offset_8khz": 9600,
+      "emitted_ns": 42910571552800
+    },
+    {
+      "sample_offset_8khz": 9760,
+      "emitted_ns": 42910603360800
+    },
+    {
+      "sample_offset_8khz": 9920,
+      "emitted_ns": 42910628319100
+    },
+    {
+      "sample_offset_8khz": 10080,
+      "emitted_ns": 42910628828500
+    },
+    {
+      "sample_offset_8khz": 10240,
+      "emitted_ns": 42910669471200
+    },
+    {
+      "sample_offset_8khz": 10400,
+      "emitted_ns": 42910669991400
+    },
+    {
+      "sample_offset_8khz": 10560,
+      "emitted_ns": 42910711885200
+    },
+    {
+      "sample_offset_8khz": 10720,
+      "emitted_ns": 42910712340800
+    },
+    {
+      "sample_offset_8khz": 10880,
+      "emitted_ns": 42910742074500
+    },
+    {
+      "sample_offset_8khz": 11040,
+      "emitted_ns": 42910774617100
+    },
+    {
+      "sample_offset_8khz": 11200,
+      "emitted_ns": 42910775149100
+    },
+    {
+      "sample_offset_8khz": 11360,
+      "emitted_ns": 42910807131800
+    },
+    {
+      "sample_offset_8khz": 11520,
+      "emitted_ns": 42910807717600
+    },
+    {
+      "sample_offset_8khz": 11680,
+      "emitted_ns": 42910855571800
+    },
+    {
+      "sample_offset_8khz": 11840,
+      "emitted_ns": 42910856057000
+    },
+    {
+      "sample_offset_8khz": 12000,
+      "emitted_ns": 42910888163900
+    },
+    {
+      "sample_offset_8khz": 12160,
+      "emitted_ns": 42910888568000
+    },
+    {
+      "sample_offset_8khz": 12320,
+      "emitted_ns": 42910938466500
+    },
+    {
+      "sample_offset_8khz": 12480,
+      "emitted_ns": 42910939265900
+    },
+    {
+      "sample_offset_8khz": 12640,
+      "emitted_ns": 42910970734500
+    },
+    {
+      "sample_offset_8khz": 12800,
+      "emitted_ns": 42910971159100
+    },
+    {
+      "sample_offset_8khz": 12960,
+      "emitted_ns": 42911003561000
+    },
+    {
+      "sample_offset_8khz": 13120,
+      "emitted_ns": 42911029572800
+    },
+    {
+      "sample_offset_8khz": 13280,
+      "emitted_ns": 42911029983400
+    },
+    {
+      "sample_offset_8khz": 13440,
+      "emitted_ns": 42911071309100
+    },
+    {
+      "sample_offset_8khz": 13600,
+      "emitted_ns": 42911071791400
+    },
+    {
+      "sample_offset_8khz": 13760,
+      "emitted_ns": 42911114088200
+    },
+    {
+      "sample_offset_8khz": 13920,
+      "emitted_ns": 42911115282500
+    },
+    {
+      "sample_offset_8khz": 14080,
+      "emitted_ns": 42911145827300
+    },
+    {
+      "sample_offset_8khz": 14240,
+      "emitted_ns": 42911171269000
+    },
+    {
+      "sample_offset_8khz": 14400,
+      "emitted_ns": 42911171682500
+    },
+    {
+      "sample_offset_8khz": 14560,
+      "emitted_ns": 42911209888000
+    },
+    {
+      "sample_offset_8khz": 14720,
+      "emitted_ns": 42911210326800
+    },
+    {
+      "sample_offset_8khz": 14880,
+      "emitted_ns": 42911243731700
+    },
+    {
+      "sample_offset_8khz": 15040,
+      "emitted_ns": 42911265474300
+    },
+    {
+      "sample_offset_8khz": 15200,
+      "emitted_ns": 42911284130600
+    },
+    {
+      "sample_offset_8khz": 15360,
+      "emitted_ns": 42911309428400
+    },
+    {
+      "sample_offset_8khz": 15520,
+      "emitted_ns": 42911309822700
+    },
+    {
+      "sample_offset_8khz": 15680,
+      "emitted_ns": 42911342686800
+    },
+    {
+      "sample_offset_8khz": 15840,
+      "emitted_ns": 42911366355800
+    },
+    {
+      "sample_offset_8khz": 16000,
+      "emitted_ns": 42911383116200
+    },
+    {
+      "sample_offset_8khz": 16160,
+      "emitted_ns": 42911415720300
+    },
+    {
+      "sample_offset_8khz": 16320,
+      "emitted_ns": 42911416159200
+    },
+    {
+      "sample_offset_8khz": 16480,
+      "emitted_ns": 42911457890700
+    },
+    {
+      "sample_offset_8khz": 16640,
+      "emitted_ns": 42911458558400
+    },
+    {
+      "sample_offset_8khz": 16800,
+      "emitted_ns": 42911488771700
+    },
+    {
+      "sample_offset_8khz": 16960,
+      "emitted_ns": 42911489326600
+    },
+    {
+      "sample_offset_8khz": 17120,
+      "emitted_ns": 42911529946800
+    },
+    {
+      "sample_offset_8khz": 17280,
+      "emitted_ns": 42911530529900
+    },
+    {
+      "sample_offset_8khz": 17440,
+      "emitted_ns": 42911571614800
+    },
+    {
+      "sample_offset_8khz": 17600,
+      "emitted_ns": 42911572084600
+    },
+    {
+      "sample_offset_8khz": 17760,
+      "emitted_ns": 42911611966100
+    },
+    {
+      "sample_offset_8khz": 17920,
+      "emitted_ns": 42911612547300
+    },
+    {
+      "sample_offset_8khz": 18080,
+      "emitted_ns": 42911644031800
+    },
+    {
+      "sample_offset_8khz": 18240,
+      "emitted_ns": 42911675892000
+    },
+    {
+      "sample_offset_8khz": 18400,
+      "emitted_ns": 42911676480300
+    },
+    {
+      "sample_offset_8khz": 18560,
+      "emitted_ns": 42911709370700
+    },
+    {
+      "sample_offset_8khz": 18720,
+      "emitted_ns": 42911710247300
+    },
+    {
+      "sample_offset_8khz": 18880,
+      "emitted_ns": 42911751018200
+    },
+    {
+      "sample_offset_8khz": 19040,
+      "emitted_ns": 42911751540200
+    },
+    {
+      "sample_offset_8khz": 19200,
+      "emitted_ns": 42911783100400
+    },
+    {
+      "sample_offset_8khz": 19360,
+      "emitted_ns": 42911815294600
+    },
+    {
+      "sample_offset_8khz": 19520,
+      "emitted_ns": 42911816013500
+    },
+    {
+      "sample_offset_8khz": 19680,
+      "emitted_ns": 42911848313200
+    },
+    {
+      "sample_offset_8khz": 19840,
+      "emitted_ns": 42911848842800
+    },
+    {
+      "sample_offset_8khz": 20000,
+      "emitted_ns": 42911895226800
+    },
+    {
+      "sample_offset_8khz": 20160,
+      "emitted_ns": 42911895927900
+    },
+    {
+      "sample_offset_8khz": 20320,
+      "emitted_ns": 42911926538600
+    },
+    {
+      "sample_offset_8khz": 20480,
+      "emitted_ns": 42911927032800
+    },
+    {
+      "sample_offset_8khz": 20640,
+      "emitted_ns": 42911967761100
+    },
+    {
+      "sample_offset_8khz": 20800,
+      "emitted_ns": 42911968264900
+    },
+    {
+      "sample_offset_8khz": 20960,
+      "emitted_ns": 42912008318600
+    },
+    {
+      "sample_offset_8khz": 21120,
+      "emitted_ns": 42912008859000
+    },
+    {
+      "sample_offset_8khz": 21280,
+      "emitted_ns": 42912057332100
+    },
+    {
+      "sample_offset_8khz": 21440,
+      "emitted_ns": 42912057894400
+    },
+    {
+      "sample_offset_8khz": 21600,
+      "emitted_ns": 42912090102000
+    },
+    {
+      "sample_offset_8khz": 21760,
+      "emitted_ns": 42912090622700
+    },
+    {
+      "sample_offset_8khz": 21920,
+      "emitted_ns": 42912128158300
+    },
+    {
+      "sample_offset_8khz": 22080,
+      "emitted_ns": 42912128891100
+    },
+    {
+      "sample_offset_8khz": 22240,
+      "emitted_ns": 42912172689500
+    },
+    {
+      "sample_offset_8khz": 22400,
+      "emitted_ns": 42912173415700
+    },
+    {
+      "sample_offset_8khz": 22560,
+      "emitted_ns": 42912204250500
+    },
+    {
+      "sample_offset_8khz": 22720,
+      "emitted_ns": 42912237057800
+    },
+    {
+      "sample_offset_8khz": 22880,
+      "emitted_ns": 42912237666700
+    },
+    {
+      "sample_offset_8khz": 23040,
+      "emitted_ns": 42912269857500
+    },
+    {
+      "sample_offset_8khz": 23200,
+      "emitted_ns": 42912270379000
+    },
+    {
+      "sample_offset_8khz": 23360,
+      "emitted_ns": 42912310239100
+    },
+    {
+      "sample_offset_8khz": 23520,
+      "emitted_ns": 42912310833200
+    },
+    {
+      "sample_offset_8khz": 23680,
+      "emitted_ns": 42912343509200
+    },
+    {
+      "sample_offset_8khz": 23840,
+      "emitted_ns": 42912367232900
+    },
+    {
+      "sample_offset_8khz": 24000,
+      "emitted_ns": 42912367743000
+    },
+    {
+      "sample_offset_8khz": 24160,
+      "emitted_ns": 42912418282700
+    },
+    {
+      "sample_offset_8khz": 24320,
+      "emitted_ns": 42912418831000
+    },
+    {
+      "sample_offset_8khz": 24480,
+      "emitted_ns": 42912458499800
+    },
+    {
+      "sample_offset_8khz": 24640,
+      "emitted_ns": 42912459287100
+    },
+    {
+      "sample_offset_8khz": 24800,
+      "emitted_ns": 42912490599100
+    },
+    {
+      "sample_offset_8khz": 24960,
+      "emitted_ns": 42912491074700
+    },
+    {
+      "sample_offset_8khz": 25120,
+      "emitted_ns": 42912523394300
+    },
+    {
+      "sample_offset_8khz": 25280,
+      "emitted_ns": 42912556351300
+    },
+    {
+      "sample_offset_8khz": 25440,
+      "emitted_ns": 42912557141500
+    },
+    {
+      "sample_offset_8khz": 25600,
+      "emitted_ns": 42912598084500
+    },
+    {
+      "sample_offset_8khz": 25760,
+      "emitted_ns": 42912598715800
+    },
+    {
+      "sample_offset_8khz": 25920,
+      "emitted_ns": 42912629647300
+    },
+    {
+      "sample_offset_8khz": 26080,
+      "emitted_ns": 42912630202600
+    },
+    {
+      "sample_offset_8khz": 26240,
+      "emitted_ns": 42912677284200
+    },
+    {
+      "sample_offset_8khz": 26400,
+      "emitted_ns": 42912677877900
+    },
+    {
+      "sample_offset_8khz": 26560,
+      "emitted_ns": 42912704694600
+    },
+    {
+      "sample_offset_8khz": 26720,
+      "emitted_ns": 42912735358700
+    },
+    {
+      "sample_offset_8khz": 26880,
+      "emitted_ns": 42912735981300
+    },
+    {
+      "sample_offset_8khz": 27040,
+      "emitted_ns": 42912770049000
+    },
+    {
+      "sample_offset_8khz": 27200,
+      "emitted_ns": 42912770541000
+    },
+    {
+      "sample_offset_8khz": 27360,
+      "emitted_ns": 42912803195900
+    },
+    {
+      "sample_offset_8khz": 27520,
+      "emitted_ns": 42912827693500
+    },
+    {
+      "sample_offset_8khz": 27680,
+      "emitted_ns": 42912828226300
+    },
+    {
+      "sample_offset_8khz": 27840,
+      "emitted_ns": 42912868124800
+    },
+    {
+      "sample_offset_8khz": 28000,
+      "emitted_ns": 42912868699100
+    },
+    {
+      "sample_offset_8khz": 28160,
+      "emitted_ns": 42912910756000
+    },
+    {
+      "sample_offset_8khz": 28320,
+      "emitted_ns": 42912911294500
+    },
+    {
+      "sample_offset_8khz": 28480,
+      "emitted_ns": 42912943748100
+    },
+    {
+      "sample_offset_8khz": 28640,
+      "emitted_ns": 42912975088600
+    },
+    {
+      "sample_offset_8khz": 28800,
+      "emitted_ns": 42912975607100
+    },
+    {
+      "sample_offset_8khz": 28960,
+      "emitted_ns": 42913007891300
+    },
+    {
+      "sample_offset_8khz": 29120,
+      "emitted_ns": 42913008424500
+    },
+    {
+      "sample_offset_8khz": 29280,
+      "emitted_ns": 42913056168200
+    },
+    {
+      "sample_offset_8khz": 29440,
+      "emitted_ns": 42913056828700
+    },
+    {
+      "sample_offset_8khz": 29600,
+      "emitted_ns": 42913088766600
+    },
+    {
+      "sample_offset_8khz": 29760,
+      "emitted_ns": 42913089357800
+    },
+    {
+      "sample_offset_8khz": 29920,
+      "emitted_ns": 42913141591500
+    },
+    {
+      "sample_offset_8khz": 30080,
+      "emitted_ns": 42913142689400
+    },
+    {
+      "sample_offset_8khz": 30240,
+      "emitted_ns": 42913171452400
+    },
+    {
+      "sample_offset_8khz": 30400,
+      "emitted_ns": 42913171968600
+    },
+    {
+      "sample_offset_8khz": 30560,
+      "emitted_ns": 42913204763900
+    },
+    {
+      "sample_offset_8khz": 30720,
+      "emitted_ns": 42913228787300
+    },
+    {
+      "sample_offset_8khz": 30880,
+      "emitted_ns": 42913229257200
+    },
+    {
+      "sample_offset_8khz": 31040,
+      "emitted_ns": 42913269665400
+    },
+    {
+      "sample_offset_8khz": 31200,
+      "emitted_ns": 42913270292800
+    },
+    {
+      "sample_offset_8khz": 31360,
+      "emitted_ns": 42913302787100
+    },
+    {
+      "sample_offset_8khz": 31520,
+      "emitted_ns": 42913327043400
+    },
+    {
+      "sample_offset_8khz": 31680,
+      "emitted_ns": 42913327570300
+    },
+    {
+      "sample_offset_8khz": 31840,
+      "emitted_ns": 42913367281500
+    },
+    {
+      "sample_offset_8khz": 32000,
+      "emitted_ns": 42913367757800
+    },
+    {
+      "sample_offset_8khz": 32160,
+      "emitted_ns": 42913409382900
+    },
+    {
+      "sample_offset_8khz": 32320,
+      "emitted_ns": 42913409808800
+    },
+    {
+      "sample_offset_8khz": 32480,
+      "emitted_ns": 42913449817100
+    },
+    {
+      "sample_offset_8khz": 32640,
+      "emitted_ns": 42913450428500
+    },
+    {
+      "sample_offset_8khz": 32800,
+      "emitted_ns": 42913483882000
+    },
+    {
+      "sample_offset_8khz": 32960,
+      "emitted_ns": 42913515915800
+    },
+    {
+      "sample_offset_8khz": 33120,
+      "emitted_ns": 42913516474300
+    },
+    {
+      "sample_offset_8khz": 33280,
+      "emitted_ns": 42913547450800
+    },
+    {
+      "sample_offset_8khz": 33440,
+      "emitted_ns": 42913548066400
+    },
+    {
+      "sample_offset_8khz": 33600,
+      "emitted_ns": 42913583733900
+    },
+    {
+      "sample_offset_8khz": 33760,
+      "emitted_ns": 42913607832700
+    },
+    {
+      "sample_offset_8khz": 33920,
+      "emitted_ns": 42913608330000
+    },
+    {
+      "sample_offset_8khz": 34080,
+      "emitted_ns": 42913648992400
+    },
+    {
+      "sample_offset_8khz": 34240,
+      "emitted_ns": 42913649490500
+    },
+    {
+      "sample_offset_8khz": 34400,
+      "emitted_ns": 42913690377200
+    },
+    {
+      "sample_offset_8khz": 34560,
+      "emitted_ns": 42913690880700
+    },
+    {
+      "sample_offset_8khz": 34720,
+      "emitted_ns": 42913725109200
+    },
+    {
+      "sample_offset_8khz": 34880,
+      "emitted_ns": 42913756624700
+    },
+    {
+      "sample_offset_8khz": 35040,
+      "emitted_ns": 42913757239800
+    },
+    {
+      "sample_offset_8khz": 35200,
+      "emitted_ns": 42913791653900
+    },
+    {
+      "sample_offset_8khz": 35360,
+      "emitted_ns": 42913792334700
+    },
+    {
+      "sample_offset_8khz": 35520,
+      "emitted_ns": 42913825155800
+    },
+    {
+      "sample_offset_8khz": 35680,
+      "emitted_ns": 42913858245100
+    },
+    {
+      "sample_offset_8khz": 35840,
+      "emitted_ns": 42913858986600
+    },
+    {
+      "sample_offset_8khz": 36000,
+      "emitted_ns": 42913882727400
+    },
+    {
+      "sample_offset_8khz": 36160,
+      "emitted_ns": 42913916292200
+    },
+    {
+      "sample_offset_8khz": 36320,
+      "emitted_ns": 42913916949700
+    },
+    {
+      "sample_offset_8khz": 36480,
+      "emitted_ns": 42913949077400
+    },
+    {
+      "sample_offset_8khz": 36640,
+      "emitted_ns": 42913949716200
+    },
+    {
+      "sample_offset_8khz": 36800,
+      "emitted_ns": 42913998172400
+    },
+    {
+      "sample_offset_8khz": 36960,
+      "emitted_ns": 42913998783000
+    },
+    {
+      "sample_offset_8khz": 37120,
+      "emitted_ns": 42914031173200
+    },
+    {
+      "sample_offset_8khz": 37280,
+      "emitted_ns": 42914031726600
+    },
+    {
+      "sample_offset_8khz": 37440,
+      "emitted_ns": 42914063919100
+    },
+    {
+      "sample_offset_8khz": 37600,
+      "emitted_ns": 42914095171000
+    },
+    {
+      "sample_offset_8khz": 37760,
+      "emitted_ns": 42914095640900
+    },
+    {
+      "sample_offset_8khz": 37920,
+      "emitted_ns": 42914128475400
+    },
+    {
+      "sample_offset_8khz": 38080,
+      "emitted_ns": 42914148864400
+    },
+    {
+      "sample_offset_8khz": 38240,
+      "emitted_ns": 42914149460400
+    },
+    {
+      "sample_offset_8khz": 38400,
+      "emitted_ns": 42914184430600
+    },
+    {
+      "sample_offset_8khz": 38560,
+      "emitted_ns": 42914208542300
+    },
+    {
+      "sample_offset_8khz": 38720,
+      "emitted_ns": 42914209189900
+    },
+    {
+      "sample_offset_8khz": 38880,
+      "emitted_ns": 42914250084300
+    },
+    {
+      "sample_offset_8khz": 39040,
+      "emitted_ns": 42914250685500
+    },
+    {
+      "sample_offset_8khz": 39200,
+      "emitted_ns": 42914289614000
+    },
+    {
+      "sample_offset_8khz": 39360,
+      "emitted_ns": 42914290319200
+    },
+    {
+      "sample_offset_8khz": 39520,
+      "emitted_ns": 42914322964100
+    },
+    {
+      "sample_offset_8khz": 39680,
+      "emitted_ns": 42914348301500
+    },
+    {
+      "sample_offset_8khz": 39840,
+      "emitted_ns": 42914348956200
+    },
+    {
+      "sample_offset_8khz": 40000,
+      "emitted_ns": 42914388330800
+    },
+    {
+      "sample_offset_8khz": 40160,
+      "emitted_ns": 42914389171200
+    },
+    {
+      "sample_offset_8khz": 40320,
+      "emitted_ns": 42914433611400
+    },
+    {
+      "sample_offset_8khz": 40480,
+      "emitted_ns": 42914434077500
+    },
+    {
+      "sample_offset_8khz": 40640,
+      "emitted_ns": 42914463541700
+    },
+    {
+      "sample_offset_8khz": 40800,
+      "emitted_ns": 42914495015000
+    },
+    {
+      "sample_offset_8khz": 40960,
+      "emitted_ns": 42914495605000
+    },
+    {
+      "sample_offset_8khz": 41120,
+      "emitted_ns": 42914537338900
+    },
+    {
+      "sample_offset_8khz": 41280,
+      "emitted_ns": 42914537971900
+    },
+    {
+      "sample_offset_8khz": 41440,
+      "emitted_ns": 42914571111400
+    },
+    {
+      "sample_offset_8khz": 41600,
+      "emitted_ns": 42914571660200
+    },
+    {
+      "sample_offset_8khz": 41760,
+      "emitted_ns": 42914604671600
+    },
+    {
+      "sample_offset_8khz": 41920,
+      "emitted_ns": 42914636726100
+    },
+    {
+      "sample_offset_8khz": 42080,
+      "emitted_ns": 42914637308100
+    },
+    {
+      "sample_offset_8khz": 42240,
+      "emitted_ns": 42914678646300
+    },
+    {
+      "sample_offset_8khz": 42400,
+      "emitted_ns": 42914679191400
+    },
+    {
+      "sample_offset_8khz": 42560,
+      "emitted_ns": 42914719140400
+    },
+    {
+      "sample_offset_8khz": 42720,
+      "emitted_ns": 42914719661000
+    },
+    {
+      "sample_offset_8khz": 42880,
+      "emitted_ns": 42914750210100
+    },
+    {
+      "sample_offset_8khz": 43040,
+      "emitted_ns": 42914750854500
+    },
+    {
+      "sample_offset_8khz": 43200,
+      "emitted_ns": 42914784260100
+    },
+    {
+      "sample_offset_8khz": 43360,
+      "emitted_ns": 42914816564500
+    },
+    {
+      "sample_offset_8khz": 43520,
+      "emitted_ns": 42914817142100
+    },
+    {
+      "sample_offset_8khz": 43680,
+      "emitted_ns": 42914849276000
+    },
+    {
+      "sample_offset_8khz": 43840,
+      "emitted_ns": 42914849846400
+    },
+    {
+      "sample_offset_8khz": 44000,
+      "emitted_ns": 42914890600600
+    },
+    {
+      "sample_offset_8khz": 44160,
+      "emitted_ns": 42914891101200
+    },
+    {
+      "sample_offset_8khz": 44320,
+      "emitted_ns": 42914931102700
+    },
+    {
+      "sample_offset_8khz": 44480,
+      "emitted_ns": 42914931654300
+    },
+    {
+      "sample_offset_8khz": 44640,
+      "emitted_ns": 42914963600500
+    },
+    {
+      "sample_offset_8khz": 44800,
+      "emitted_ns": 42914995765100
+    },
+    {
+      "sample_offset_8khz": 44960,
+      "emitted_ns": 42914996286600
+    },
+    {
+      "sample_offset_8khz": 45120,
+      "emitted_ns": 42915026983200
+    },
+    {
+      "sample_offset_8khz": 45280,
+      "emitted_ns": 42915027459600
+    },
+    {
+      "sample_offset_8khz": 45440,
+      "emitted_ns": 42915077459000
+    },
+    {
+      "sample_offset_8khz": 45600,
+      "emitted_ns": 42915077912700
+    },
+    {
+      "sample_offset_8khz": 45760,
+      "emitted_ns": 42915103180300
+    },
+    {
+      "sample_offset_8khz": 45920,
+      "emitted_ns": 42915126561000
+    },
+    {
+      "sample_offset_8khz": 46080,
+      "emitted_ns": 42915127062500
+    },
+    {
+      "sample_offset_8khz": 46240,
+      "emitted_ns": 42915176956200
+    },
+    {
+      "sample_offset_8khz": 46400,
+      "emitted_ns": 42915177759900
+    },
+    {
+      "sample_offset_8khz": 46560,
+      "emitted_ns": 42915210028300
+    },
+    {
+      "sample_offset_8khz": 46720,
+      "emitted_ns": 42915210777100
+    },
+    {
+      "sample_offset_8khz": 46880,
+      "emitted_ns": 42915243347900
+    },
+    {
+      "sample_offset_8khz": 47040,
+      "emitted_ns": 42915268483300
+    },
+    {
+      "sample_offset_8khz": 47200,
+      "emitted_ns": 42915268986300
+    },
+    {
+      "sample_offset_8khz": 47360,
+      "emitted_ns": 42915316553300
+    },
+    {
+      "sample_offset_8khz": 47520,
+      "emitted_ns": 42915317070800
+    },
+    {
+      "sample_offset_8khz": 47680,
+      "emitted_ns": 42915348440500
+    },
+    {
+      "sample_offset_8khz": 47840,
+      "emitted_ns": 42915348940400
+    },
+    {
+      "sample_offset_8khz": 48000,
+      "emitted_ns": 42915391258800
+    },
+    {
+      "sample_offset_8khz": 48160,
+      "emitted_ns": 42915391771800
+    },
+    {
+      "sample_offset_8khz": 48320,
+      "emitted_ns": 42915424206000
+    },
+    {
+      "sample_offset_8khz": 48480,
+      "emitted_ns": 42915449362400
+    },
+    {
+      "sample_offset_8khz": 48640,
+      "emitted_ns": 42915449842400
+    },
+    {
+      "sample_offset_8khz": 48800,
+      "emitted_ns": 42915489513500
+    },
+    {
+      "sample_offset_8khz": 48960,
+      "emitted_ns": 42915489985200
+    },
+    {
+      "sample_offset_8khz": 49120,
+      "emitted_ns": 42915536427200
+    },
+    {
+      "sample_offset_8khz": 49280,
+      "emitted_ns": 42915537089200
+    },
+    {
+      "sample_offset_8khz": 49440,
+      "emitted_ns": 42915567757100
+    },
+    {
+      "sample_offset_8khz": 49600,
+      "emitted_ns": 42915568241100
+    },
+    {
+      "sample_offset_8khz": 49760,
+      "emitted_ns": 42915608802400
+    },
+    {
+      "sample_offset_8khz": 49920,
+      "emitted_ns": 42915609501300
+    },
+    {
+      "sample_offset_8khz": 50080,
+      "emitted_ns": 42915649824200
+    },
+    {
+      "sample_offset_8khz": 50240,
+      "emitted_ns": 42915650367200
+    },
+    {
+      "sample_offset_8khz": 50400,
+      "emitted_ns": 42915690745400
+    },
+    {
+      "sample_offset_8khz": 50560,
+      "emitted_ns": 42915691303400
+    },
+    {
+      "sample_offset_8khz": 50720,
+      "emitted_ns": 42915723605800
+    },
+    {
+      "sample_offset_8khz": 50880,
+      "emitted_ns": 42915748931500
+    },
+    {
+      "sample_offset_8khz": 51040,
+      "emitted_ns": 42915749522600
+    },
+    {
+      "sample_offset_8khz": 51200,
+      "emitted_ns": 42915789666600
+    },
+    {
+      "sample_offset_8khz": 51360,
+      "emitted_ns": 42915790204900
+    },
+    {
+      "sample_offset_8khz": 51520,
+      "emitted_ns": 42915830742200
+    },
+    {
+      "sample_offset_8khz": 51680,
+      "emitted_ns": 42915831217400
+    },
+    {
+      "sample_offset_8khz": 51840,
+      "emitted_ns": 42915864178500
+    },
+    {
+      "sample_offset_8khz": 52000,
+      "emitted_ns": 42915889239000
+    },
+    {
+      "sample_offset_8khz": 52160,
+      "emitted_ns": 42915889749200
+    },
+    {
+      "sample_offset_8khz": 52320,
+      "emitted_ns": 42915928758600
+    },
+    {
+      "sample_offset_8khz": 52480,
+      "emitted_ns": 42915929358700
+    },
+    {
+      "sample_offset_8khz": 52640,
+      "emitted_ns": 42915972271700
+    },
+    {
+      "sample_offset_8khz": 52800,
+      "emitted_ns": 42915972653200
+    },
+    {
+      "sample_offset_8khz": 52960,
+      "emitted_ns": 42916005052800
+    },
+    {
+      "sample_offset_8khz": 53120,
+      "emitted_ns": 42916025609100
+    },
+    {
+      "sample_offset_8khz": 53280,
+      "emitted_ns": 42916052947000
+    },
+    {
+      "sample_offset_8khz": 53440,
+      "emitted_ns": 42916053466700
+    },
+    {
+      "sample_offset_8khz": 53600,
+      "emitted_ns": 42916096499500
+    },
+    {
+      "sample_offset_8khz": 53760,
+      "emitted_ns": 42916097003800
+    },
+    {
+      "sample_offset_8khz": 53920,
+      "emitted_ns": 42916130199600
+    },
+    {
+      "sample_offset_8khz": 54080,
+      "emitted_ns": 42916130766300
+    },
+    {
+      "sample_offset_8khz": 54240,
+      "emitted_ns": 42916173780300
+    },
+    {
+      "sample_offset_8khz": 54400,
+      "emitted_ns": 42916174438300
+    },
+    {
+      "sample_offset_8khz": 54560,
+      "emitted_ns": 42916211827900
+    },
+    {
+      "sample_offset_8khz": 54720,
+      "emitted_ns": 42916212606300
+    },
+    {
+      "sample_offset_8khz": 54880,
+      "emitted_ns": 42916243855200
+    },
+    {
+      "sample_offset_8khz": 55040,
+      "emitted_ns": 42916268216600
+    },
+    {
+      "sample_offset_8khz": 55200,
+      "emitted_ns": 42916268810700
+    },
+    {
+      "sample_offset_8khz": 55360,
+      "emitted_ns": 42916307760700
+    },
+    {
+      "sample_offset_8khz": 55520,
+      "emitted_ns": 42916308432600
+    },
+    {
+      "sample_offset_8khz": 55680,
+      "emitted_ns": 42916356879400
+    },
+    {
+      "sample_offset_8khz": 55840,
+      "emitted_ns": 42916357376600
+    },
+    {
+      "sample_offset_8khz": 56000,
+      "emitted_ns": 42916388359300
+    },
+    {
+      "sample_offset_8khz": 56160,
+      "emitted_ns": 42916388835900
+    },
+    {
+      "sample_offset_8khz": 56320,
+      "emitted_ns": 42916436649500
+    },
+    {
+      "sample_offset_8khz": 56480,
+      "emitted_ns": 42916437203800
+    },
+    {
+      "sample_offset_8khz": 56640,
+      "emitted_ns": 42916470292800
+    },
+    {
+      "sample_offset_8khz": 56800,
+      "emitted_ns": 42916470918600
+    },
+    {
+      "sample_offset_8khz": 56960,
+      "emitted_ns": 42916509756600
+    },
+    {
+      "sample_offset_8khz": 57120,
+      "emitted_ns": 42916510299800
+    },
+    {
+      "sample_offset_8khz": 57280,
+      "emitted_ns": 42916543198100
+    },
+    {
+      "sample_offset_8khz": 57440,
+      "emitted_ns": 42916576253600
+    },
+    {
+      "sample_offset_8khz": 57600,
+      "emitted_ns": 42916576861300
+    },
+    {
+      "sample_offset_8khz": 57760,
+      "emitted_ns": 42916609369100
+    },
+    {
+      "sample_offset_8khz": 57920,
+      "emitted_ns": 42916609995600
+    },
+    {
+      "sample_offset_8khz": 58080,
+      "emitted_ns": 42916650646200
+    },
+    {
+      "sample_offset_8khz": 58240,
+      "emitted_ns": 42916651203700
+    },
+    {
+      "sample_offset_8khz": 58400,
+      "emitted_ns": 42916684009600
+    },
+    {
+      "sample_offset_8khz": 58560,
+      "emitted_ns": 42916716457200
+    },
+    {
+      "sample_offset_8khz": 58720,
+      "emitted_ns": 42916716915600
+    },
+    {
+      "sample_offset_8khz": 58880,
+      "emitted_ns": 42916749265600
+    },
+    {
+      "sample_offset_8khz": 59040,
+      "emitted_ns": 42916749809500
+    },
+    {
+      "sample_offset_8khz": 59200,
+      "emitted_ns": 42916790409500
+    },
+    {
+      "sample_offset_8khz": 59360,
+      "emitted_ns": 42916791015400
+    },
+    {
+      "sample_offset_8khz": 59520,
+      "emitted_ns": 42916825444800
+    },
+    {
+      "sample_offset_8khz": 59680,
+      "emitted_ns": 42916858391400
+    },
+    {
+      "sample_offset_8khz": 59840,
+      "emitted_ns": 42916859173100
+    },
+    {
+      "sample_offset_8khz": 60000,
+      "emitted_ns": 42916891225100
+    },
+    {
+      "sample_offset_8khz": 60160,
+      "emitted_ns": 42916891707000
+    },
+    {
+      "sample_offset_8khz": 60320,
+      "emitted_ns": 42916924366500
+    },
+    {
+      "sample_offset_8khz": 60480,
+      "emitted_ns": 42916948685200
+    },
+    {
+      "sample_offset_8khz": 60640,
+      "emitted_ns": 42916949414800
+    },
+    {
+      "sample_offset_8khz": 60800,
+      "emitted_ns": 42916990086700
+    },
+    {
+      "sample_offset_8khz": 60960,
+      "emitted_ns": 42916990598000
+    },
+    {
+      "sample_offset_8khz": 61120,
+      "emitted_ns": 42917023893800
+    },
+    {
+      "sample_offset_8khz": 61280,
+      "emitted_ns": 42917048520700
+    },
+    {
+      "sample_offset_8khz": 61440,
+      "emitted_ns": 42917049227700
+    },
+    {
+      "sample_offset_8khz": 61600,
+      "emitted_ns": 42917090951600
+    },
+    {
+      "sample_offset_8khz": 61760,
+      "emitted_ns": 42917091522500
+    },
+    {
+      "sample_offset_8khz": 61920,
+      "emitted_ns": 42917125054900
+    },
+    {
+      "sample_offset_8khz": 62080,
+      "emitted_ns": 42917149381200
+    },
+    {
+      "sample_offset_8khz": 62240,
+      "emitted_ns": 42917171849300
+    },
+    {
+      "sample_offset_8khz": 62400,
+      "emitted_ns": 42917172444700
+    },
+    {
+      "sample_offset_8khz": 62560,
+      "emitted_ns": 42917215680800
+    },
+    {
+      "sample_offset_8khz": 62720,
+      "emitted_ns": 42917216352600
+    },
+    {
+      "sample_offset_8khz": 62880,
+      "emitted_ns": 42917248534800
+    },
+    {
+      "sample_offset_8khz": 63040,
+      "emitted_ns": 42917249078800
+    },
+    {
+      "sample_offset_8khz": 63200,
+      "emitted_ns": 42917289508400
+    },
+    {
+      "sample_offset_8khz": 63360,
+      "emitted_ns": 42917290088800
+    },
+    {
+      "sample_offset_8khz": 63520,
+      "emitted_ns": 42917329844700
+    },
+    {
+      "sample_offset_8khz": 63680,
+      "emitted_ns": 42917330385700
+    },
+    {
+      "sample_offset_8khz": 63840,
+      "emitted_ns": 42917370592200
+    },
+    {
+      "sample_offset_8khz": 64000,
+      "emitted_ns": 42917371154700
+    },
+    {
+      "sample_offset_8khz": 64160,
+      "emitted_ns": 42917403727100
+    },
+    {
+      "sample_offset_8khz": 64320,
+      "emitted_ns": 42917436067600
+    },
+    {
+      "sample_offset_8khz": 64480,
+      "emitted_ns": 42917436771100
+    },
+    {
+      "sample_offset_8khz": 64640,
+      "emitted_ns": 42917477500900
+    },
+    {
+      "sample_offset_8khz": 64800,
+      "emitted_ns": 42917478238000
+    },
+    {
+      "sample_offset_8khz": 64960,
+      "emitted_ns": 42917509984500
+    },
+    {
+      "sample_offset_8khz": 65120,
+      "emitted_ns": 42917510539200
+    },
+    {
+      "sample_offset_8khz": 65280,
+      "emitted_ns": 42917542924000
+    },
+    {
+      "sample_offset_8khz": 65440,
+      "emitted_ns": 42917568390500
+    },
+    {
+      "sample_offset_8khz": 65600,
+      "emitted_ns": 42917568951600
+    },
+    {
+      "sample_offset_8khz": 65760,
+      "emitted_ns": 42917611427200
+    },
+    {
+      "sample_offset_8khz": 65920,
+      "emitted_ns": 42917611983900
+    },
+    {
+      "sample_offset_8khz": 66080,
+      "emitted_ns": 42917649825400
+    },
+    {
+      "sample_offset_8khz": 66240,
+      "emitted_ns": 42917650492100
+    },
+    {
+      "sample_offset_8khz": 66400,
+      "emitted_ns": 42917682308400
+    },
+    {
+      "sample_offset_8khz": 66560,
+      "emitted_ns": 42917707438300
+    },
+    {
+      "sample_offset_8khz": 66720,
+      "emitted_ns": 42917708065700
+    },
+    {
+      "sample_offset_8khz": 66880,
+      "emitted_ns": 42917748418200
+    },
+    {
+      "sample_offset_8khz": 67040,
+      "emitted_ns": 42917749131800
+    },
+    {
+      "sample_offset_8khz": 67200,
+      "emitted_ns": 42917797972000
+    },
+    {
+      "sample_offset_8khz": 67360,
+      "emitted_ns": 42917798548200
+    },
+    {
+      "sample_offset_8khz": 67520,
+      "emitted_ns": 42917830899600
+    },
+    {
+      "sample_offset_8khz": 67680,
+      "emitted_ns": 42917831450700
+    },
+    {
+      "sample_offset_8khz": 67840,
+      "emitted_ns": 42917864076900
+    },
+    {
+      "sample_offset_8khz": 68000,
+      "emitted_ns": 42917889790200
+    },
+    {
+      "sample_offset_8khz": 68160,
+      "emitted_ns": 42917890261600
+    },
+    {
+      "sample_offset_8khz": 68320,
+      "emitted_ns": 42917930468000
+    },
+    {
+      "sample_offset_8khz": 68480,
+      "emitted_ns": 42917930948300
+    },
+    {
+      "sample_offset_8khz": 68640,
+      "emitted_ns": 42917972198700
+    },
+    {
+      "sample_offset_8khz": 68800,
+      "emitted_ns": 42917972651800
+    },
+    {
+      "sample_offset_8khz": 68960,
+      "emitted_ns": 42918004483800
+    },
+    {
+      "sample_offset_8khz": 69120,
+      "emitted_ns": 42918029426000
+    },
+    {
+      "sample_offset_8khz": 69280,
+      "emitted_ns": 42918029847500
+    },
+    {
+      "sample_offset_8khz": 69440,
+      "emitted_ns": 42918062710000
+    },
+    {
+      "sample_offset_8khz": 69600,
+      "emitted_ns": 42918095200600
+    },
+    {
+      "sample_offset_8khz": 69760,
+      "emitted_ns": 42918095718800
+    },
+    {
+      "sample_offset_8khz": 69920,
+      "emitted_ns": 42918127467200
+    },
+    {
+      "sample_offset_8khz": 70080,
+      "emitted_ns": 42918128037200
+    },
+    {
+      "sample_offset_8khz": 70240,
+      "emitted_ns": 42918170216600
+    },
+    {
+      "sample_offset_8khz": 70400,
+      "emitted_ns": 42918170935700
+    },
+    {
+      "sample_offset_8khz": 70560,
+      "emitted_ns": 42918210793600
+    },
+    {
+      "sample_offset_8khz": 70720,
+      "emitted_ns": 42918211388000
+    },
+    {
+      "sample_offset_8khz": 70880,
+      "emitted_ns": 42918242874900
+    },
+    {
+      "sample_offset_8khz": 71040,
+      "emitted_ns": 42918274738800
+    },
+    {
+      "sample_offset_8khz": 71200,
+      "emitted_ns": 42918275186300
+    },
+    {
+      "sample_offset_8khz": 71360,
+      "emitted_ns": 42918305816300
+    },
+    {
+      "sample_offset_8khz": 71520,
+      "emitted_ns": 42918331562700
+    },
+    {
+      "sample_offset_8khz": 71680,
+      "emitted_ns": 42918332018400
+    },
+    {
+      "sample_offset_8khz": 71840,
+      "emitted_ns": 42918365231600
+    },
+    {
+      "sample_offset_8khz": 72000,
+      "emitted_ns": 42918397579700
+    },
+    {
+      "sample_offset_8khz": 72160,
+      "emitted_ns": 42918398128100
+    },
+    {
+      "sample_offset_8khz": 72320,
+      "emitted_ns": 42918431062100
+    },
+    {
+      "sample_offset_8khz": 72480,
+      "emitted_ns": 42918431558200
+    },
+    {
+      "sample_offset_8khz": 72640,
+      "emitted_ns": 42918463014200
+    },
+    {
+      "sample_offset_8khz": 72800,
+      "emitted_ns": 42918487518400
+    },
+    {
+      "sample_offset_8khz": 72960,
+      "emitted_ns": 42918488081500
+    },
+    {
+      "sample_offset_8khz": 73120,
+      "emitted_ns": 42918527366300
+    },
+    {
+      "sample_offset_8khz": 73280,
+      "emitted_ns": 42918527774800
+    },
+    {
+      "sample_offset_8khz": 73440,
+      "emitted_ns": 42918567347000
+    },
+    {
+      "sample_offset_8khz": 73600,
+      "emitted_ns": 42918567819400
+    },
+    {
+      "sample_offset_8khz": 73760,
+      "emitted_ns": 42918613560800
+    },
+    {
+      "sample_offset_8khz": 73920,
+      "emitted_ns": 42918614010100
+    },
+    {
+      "sample_offset_8khz": 74080,
+      "emitted_ns": 42918645365400
+    },
+    {
+      "sample_offset_8khz": 74240,
+      "emitted_ns": 42918678787200
+    },
+    {
+      "sample_offset_8khz": 74400,
+      "emitted_ns": 42918679255700
+    },
+    {
+      "sample_offset_8khz": 74560,
+      "emitted_ns": 42918709479900
+    },
+    {
+      "sample_offset_8khz": 74720,
+      "emitted_ns": 42918710094100
+    },
+    {
+      "sample_offset_8khz": 74880,
+      "emitted_ns": 42918758513400
+    },
+    {
+      "sample_offset_8khz": 75040,
+      "emitted_ns": 42918758942700
+    },
+    {
+      "sample_offset_8khz": 75200,
+      "emitted_ns": 42918784306700
+    },
+    {
+      "sample_offset_8khz": 75360,
+      "emitted_ns": 42918808912200
+    },
+    {
+      "sample_offset_8khz": 75520,
+      "emitted_ns": 42918809311700
+    },
+    {
+      "sample_offset_8khz": 75680,
+      "emitted_ns": 42918850169100
+    },
+    {
+      "sample_offset_8khz": 75840,
+      "emitted_ns": 42918850484100
+    },
+    {
+      "sample_offset_8khz": 76000,
+      "emitted_ns": 42918891105000
+    },
+    {
+      "sample_offset_8khz": 76160,
+      "emitted_ns": 42918891583700
+    },
+    {
+      "sample_offset_8khz": 76320,
+      "emitted_ns": 42918931881700
+    },
+    {
+      "sample_offset_8khz": 76480,
+      "emitted_ns": 42918932227100
+    },
+    {
+      "sample_offset_8khz": 76640,
+      "emitted_ns": 42918964718400
+    },
+    {
+      "sample_offset_8khz": 76800,
+      "emitted_ns": 42918989425500
+    },
+    {
+      "sample_offset_8khz": 76960,
+      "emitted_ns": 42918989859200
+    },
+    {
+      "sample_offset_8khz": 77120,
+      "emitted_ns": 42919030245600
+    },
+    {
+      "sample_offset_8khz": 77280,
+      "emitted_ns": 42919030577300
+    },
+    {
+      "sample_offset_8khz": 77440,
+      "emitted_ns": 42919063602900
+    },
+    {
+      "sample_offset_8khz": 77600,
+      "emitted_ns": 42919088607600
+    },
+    {
+      "sample_offset_8khz": 77760,
+      "emitted_ns": 42919089001400
+    },
+    {
+      "sample_offset_8khz": 77920,
+      "emitted_ns": 42919130006200
+    },
+    {
+      "sample_offset_8khz": 78080,
+      "emitted_ns": 42919130438400
+    },
+    {
+      "sample_offset_8khz": 78240,
+      "emitted_ns": 42919177949200
+    },
+    {
+      "sample_offset_8khz": 78400,
+      "emitted_ns": 42919178511900
+    },
+    {
+      "sample_offset_8khz": 78560,
+      "emitted_ns": 42919209569000
+    },
+    {
+      "sample_offset_8khz": 78720,
+      "emitted_ns": 42919209990900
+    },
+    {
+      "sample_offset_8khz": 78880,
+      "emitted_ns": 42919250865500
+    },
+    {
+      "sample_offset_8khz": 79040,
+      "emitted_ns": 42919251326700
+    },
+    {
+      "sample_offset_8khz": 79200,
+      "emitted_ns": 42919298468200
+    },
+    {
+      "sample_offset_8khz": 79360,
+      "emitted_ns": 42919299166800
+    },
+    {
+      "sample_offset_8khz": 79520,
+      "emitted_ns": 42919330938200
+    },
+    {
+      "sample_offset_8khz": 79680,
+      "emitted_ns": 42919331697800
+    },
+    {
+      "sample_offset_8khz": 79840,
+      "emitted_ns": 42919370517900
+    },
+    {
+      "sample_offset_8khz": 80000,
+      "emitted_ns": 42919370958500
+    },
+    {
+      "sample_offset_8khz": 80160,
+      "emitted_ns": 42919403110500
+    },
+    {
+      "sample_offset_8khz": 80320,
+      "emitted_ns": 42919435420100
+    },
+    {
+      "sample_offset_8khz": 80480,
+      "emitted_ns": 42919435998200
+    },
+    {
+      "sample_offset_8khz": 80640,
+      "emitted_ns": 42919466403000
+    },
+    {
+      "sample_offset_8khz": 80800,
+      "emitted_ns": 42919497478400
+    },
+    {
+      "sample_offset_8khz": 80960,
+      "emitted_ns": 42919498058200
+    },
+    {
+      "sample_offset_8khz": 81120,
+      "emitted_ns": 42919529744000
+    },
+    {
+      "sample_offset_8khz": 81280,
+      "emitted_ns": 42919530222800
+    },
+    {
+      "sample_offset_8khz": 81440,
+      "emitted_ns": 42919571626400
+    },
+    {
+      "sample_offset_8khz": 81600,
+      "emitted_ns": 42919572191200
+    },
+    {
+      "sample_offset_8khz": 81760,
+      "emitted_ns": 42919611785700
+    },
+    {
+      "sample_offset_8khz": 81920,
+      "emitted_ns": 42919612164900
+    },
+    {
+      "sample_offset_8khz": 82080,
+      "emitted_ns": 42919651714900
+    },
+    {
+      "sample_offset_8khz": 82240,
+      "emitted_ns": 42919652180200
+    },
+    {
+      "sample_offset_8khz": 82400,
+      "emitted_ns": 42919691109500
+    },
+    {
+      "sample_offset_8khz": 82560,
+      "emitted_ns": 42919691517700
+    },
+    {
+      "sample_offset_8khz": 82720,
+      "emitted_ns": 42919731484900
+    },
+    {
+      "sample_offset_8khz": 82880,
+      "emitted_ns": 42919731933800
+    },
+    {
+      "sample_offset_8khz": 83040,
+      "emitted_ns": 42919771180000
+    },
+    {
+      "sample_offset_8khz": 83200,
+      "emitted_ns": 42919771618400
+    },
+    {
+      "sample_offset_8khz": 83360,
+      "emitted_ns": 42919811178500
+    },
+    {
+      "sample_offset_8khz": 83520,
+      "emitted_ns": 42919811646200
+    },
+    {
+      "sample_offset_8khz": 83680,
+      "emitted_ns": 42919849265100
+    },
+    {
+      "sample_offset_8khz": 83840,
+      "emitted_ns": 42919849663600
+    },
+    {
+      "sample_offset_8khz": 84000,
+      "emitted_ns": 42919888309900
+    },
+    {
+      "sample_offset_8khz": 84160,
+      "emitted_ns": 42919888832300
+    }
+  ],
+  "endpoint_notice_ns": 42916025568900,
+  "trace_id": "c00779e4-7a31-4a4c-bb73-6f2da5a29917",
+  "first_audio_received_ns": 42921305354700,
+  "response_ms": 6365.7004,
+  "output_nonzero_samples": 305152,
+  "all_events": [
+    {
+      "trace_id": "c00779e4-7a31-4a4c-bb73-6f2da5a29917",
+      "session_id": "2e9f7dbf-2717-431d-9d0b-ecd79a70c931",
+      "language": "en",
+      "event": "audio_in",
+      "monotonic_ns": 42909385740700,
+      "utc": "2026-12-04T14:53:10.872976+00:00"
+    },
+    {
+      "trace_id": "c00779e4-7a31-4a4c-bb73-6f2da5a29917",
+      "session_id": "2e9f7dbf-2717-431d-9d0b-ecd79a70c931",
+      "language": "en",
+      "event": "endpoint_decision",
+      "monotonic_ns": 42916014614700,
+      "utc": "2026-12-04T14:53:17.505622+00:00"
+    },
+    {
+      "trace_id": "c00779e4-7a31-4a4c-bb73-6f2da5a29917",
+      "session_id": "2e9f7dbf-2717-431d-9d0b-ecd79a70c931",
+      "language": "en",
+      "event": "stt_start",
+      "monotonic_ns": 42916028678200,
+      "utc": "2026-12-04T14:53:17.519360+00:00",
+      "sample_rate": 48000,
+      "shape": [
+        1,
+        316800
+      ],
+      "dtype": "int16",
+      "peak": 781.0
+    },
+    {
+      "trace_id": "c00779e4-7a31-4a4c-bb73-6f2da5a29917",
+      "session_id": "2e9f7dbf-2717-431d-9d0b-ecd79a70c931",
+      "language": "en",
+      "event": "stt_final",
+      "monotonic_ns": 42916411355000,
+      "utc": "2026-12-04T14:53:17.903084+00:00"
+    },
+    {
+      "trace_id": "c00779e4-7a31-4a4c-bb73-6f2da5a29917",
+      "session_id": "2e9f7dbf-2717-431d-9d0b-ecd79a70c931",
+      "language": "en",
+      "event": "llm_start",
+      "monotonic_ns": 42916476032900,
+      "utc": "2026-12-04T14:53:17.966673+00:00"
+    },
+    {
+      "trace_id": "c00779e4-7a31-4a4c-bb73-6f2da5a29917",
+      "session_id": "2e9f7dbf-2717-431d-9d0b-ecd79a70c931",
+      "language": "en",
+      "event": "llm_first_token",
+      "monotonic_ns": 42919473591300,
+      "utc": "2026-12-04T14:53:20.966001+00:00"
+    },
+    {
+      "trace_id": "c00779e4-7a31-4a4c-bb73-6f2da5a29917",
+      "session_id": "2e9f7dbf-2717-431d-9d0b-ecd79a70c931",
+      "language": "en",
+      "event": "tts_start",
+      "monotonic_ns": 42919644145000,
+      "utc": "2026-12-04T14:53:21.136425+00:00"
+    },
+    {
+      "trace_id": "c00779e4-7a31-4a4c-bb73-6f2da5a29917",
+      "session_id": "2e9f7dbf-2717-431d-9d0b-ecd79a70c931",
+      "language": "en",
+      "event": "first_tts_chunk",
+      "monotonic_ns": 42921233847900,
+      "utc": "2026-12-04T14:53:22.725970+00:00"
+    },
+    {
+      "trace_id": "c00779e4-7a31-4a4c-bb73-6f2da5a29917",
+      "session_id": "2e9f7dbf-2717-431d-9d0b-ecd79a70c931",
+      "language": "en",
+      "event": "first_audio_byte_out",
+      "monotonic_ns": 42921300872000,
+      "utc": "2026-12-04T14:53:22.791946+00:00"
+    },
+    {
+      "trace_id": "c00779e4-7a31-4a4c-bb73-6f2da5a29917",
+      "session_id": "2e9f7dbf-2717-431d-9d0b-ecd79a70c931",
+      "language": "en",
+      "event": "turn_completed",
+      "monotonic_ns": 42931072889600,
+      "utc": "2026-12-04T14:53:32.562454+00:00"
+    }
+  ],
+  "stages": {
+    "endpoint_to_stt_ms": 14.0635,
+    "stt_ms": 382.6768,
+    "context_ms": 64.6779,
+    "llm_first_token_ms": 2997.5584,
+    "first_sentence_ms": 170.5537,
+    "tts_first_chunk_ms": 1589.7029,
+    "outbound_handoff_ms": 67.0241,
+    "endpointing_and_transport_ms": 1079.4430999999995
+  }
+}

@@ -22,7 +22,7 @@ import soundfile as sf
 import websockets
 from scipy.signal import resample_poly
 
-from benchmarks.evidence import provenance
+from benchmarks.evidence import provenance, server_configuration
 from benchmarks.run_latency import trial
 
 
@@ -100,6 +100,7 @@ async def main():
     output.mkdir(parents=True, exist_ok=False)
     audio.mkdir(parents=True, exist_ok=True)
     info = provenance(vars(args), ollama_url=args.ollama_url)
+    info["agent_configuration"] = server_configuration(args.url)
     info["protocol"] = {
         "seed": 4412,
         "silence_seconds": 3,

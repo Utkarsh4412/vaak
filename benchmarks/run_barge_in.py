@@ -27,6 +27,7 @@ from faster_whisper.vad import VadOptions, get_speech_timestamps
 from scipy.signal import resample_poly
 
 from benchmarks.evidence import provenance, server_configuration, sha256
+from benchmarks.report_barge_in import report as summarize_playout
 
 
 class ReplayTrack(AudioStreamTrack):
@@ -306,42 +307,7 @@ async def main():
                 stream.write(json.dumps(row) + "\n")
             checkpoint("E-barge-in", "after-heavy")
             print(row["trial_id"], row["status"], row.get("stop_after_interrupt_ms"), flush=True)
-    pairs = []
-    for repeat in range(args.repeats):
-        control = next(row for row in rows if row["repeat"] == repeat and not row["interrupted"])
-        interrupt = next(row for row in rows if row["repeat"] == repeat and row["interrupted"])
-        c, i = control.get("stop_after_interrupt_ms"), interrupt.get("stop_after_interrupt_ms")
-        earlier = c - i if c is not None and i is not None else None
-        valid = (
-            interrupt["status"] == "observed"
-            and control["status"] == "observed"
-            and earlier >= 300
-            and interrupt["silent_tail_ms"] >= 300
-            and i >= 0
-            and not control["playout_underflows"]
-            and not interrupt["playout_underflows"]
-        )
-        pairs.append(
-            {
-                "repeat": repeat,
-                "control_stop_ms": c,
-                "interrupted_stop_ms": i,
-                "earlier_than_control_ms": earlier,
-                "qualified_cancellation": valid,
-                "meets_target": valid and i <= 1000,
-            }
-        )
-    valid = [row["interrupted_stop_ms"] for row in pairs if row["qualified_cancellation"]]
-    summary = {
-        "attempted_pairs": len(pairs),
-        "qualified_cancellations": len(valid),
-        "target_stop_ms": 1000,
-        "pairs": pairs,
-        "p50_ms": float(np.percentile(valid, 50)) if valid else None,
-        "p95_ms": float(np.percentile(valid, 95)) if valid else None,
-        "min_ms": min(valid) if valid else None,
-        "max_ms": max(valid) if valid else None,
-    }
+    summary = summarize_playout(rows, info["protocol"]["target_stop_ms"])
     (output / "summary.json").write_text(json.dumps(summary, indent=2))
     print(json.dumps(summary, indent=2), flush=True)
 

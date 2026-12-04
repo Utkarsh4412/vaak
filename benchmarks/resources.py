@@ -86,7 +86,12 @@ class ResourceSampler:
 
 
 def summarize_resources(path: Path, phase: str | None = None) -> dict:
-    rows = [json.loads(line) for line in path.read_text().splitlines()]
+    content = path.read_text()
+    lines = content.splitlines()
+    # During a running phase, only the final flushed newline is a checkpoint.
+    if content and not content.endswith("\n"):
+        lines = lines[:-1]
+    rows = [json.loads(line) for line in lines]
     if phase is not None:
         rows = [row for row in rows if row.get("phase") == phase]
     rss = [row["app_tree_rss_bytes"] for row in rows if "app_tree_rss_bytes" in row]

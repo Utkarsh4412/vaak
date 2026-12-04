@@ -1,0 +1,41 @@
+{
+  "attempted": 7,
+  "passed": 5,
+  "outcomes": [
+    {
+      "test": "silence",
+      "passed": true,
+      "status": "observed"
+    },
+    {
+      "test": "low_noise",
+      "passed": true,
+      "status": "observed"
+    },
+    {
+      "test": "disconnect",
+      "passed": false,
+      "status": "observed"
+    },
+    {
+      "test": "unavailable",
+      "passed": true,
+      "status": "incomplete_turn"
+    },
+    {
+      "test": "missing_model",
+      "passed": true,
+      "status": "incomplete_turn"
+    },
+    {
+      "test": "noisy_speech",
+      "passed": false,
+      "status": "timeout"
+    },
+    {
+      "test": "recovery",
+      "passed": true,
+      "status": "audio_received"
+    }
+  ]
+}
