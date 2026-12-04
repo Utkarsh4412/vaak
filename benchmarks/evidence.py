@@ -14,6 +14,14 @@ import httpx
 import psutil
 
 
+def server_configuration(url: str) -> dict:
+    with httpx.Client(trust_env=False, timeout=10) as client:
+        config = client.get(url + "/configuration").json()
+        response = client.get(url + "/experiment-source")
+        config["experiment_source"] = response.json() if response.status_code == 200 else None
+    return config
+
+
 def sha256(path: Path) -> str:
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
@@ -30,6 +38,7 @@ def provenance(config: dict, *, ollama_url: str) -> dict:
             references[str(path.relative_to(cache)).replace("\\", "/")] = path.read_text().strip()
     hardware = {
         "os": platform.platform(),
+        "python": platform.python_version(),
         "cpu": platform.processor(),
         "ram_bytes": psutil.virtual_memory().total,
         "gpu": subprocess.check_output(
@@ -63,6 +72,11 @@ def provenance(config: dict, *, ollama_url: str) -> dict:
                 "ollama",
                 "numpy",
                 "psutil",
+                "aiortc",
+                "av",
+                "scipy",
+                "sounddevice",
+                "websockets",
             ]
         },
         "model_revisions": references,

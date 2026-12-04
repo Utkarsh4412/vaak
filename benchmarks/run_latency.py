@@ -72,7 +72,14 @@ def manifest(args) -> dict:
     }
 
 
-async def trial(url: str, path: Path, timeout: float, audio_dir: Path, trial_id: str) -> dict:
+async def trial(
+    url: str,
+    path: Path,
+    timeout: float,
+    audio_dir: Path,
+    trial_id: str,
+    start_barrier: asyncio.Barrier | None = None,
+) -> dict:
     samples, rate = sf.read(path, dtype="float32")
     if samples.ndim == 2:
         samples = samples.mean(axis=1)
@@ -102,6 +109,8 @@ async def trial(url: str, path: Path, timeout: float, audio_dir: Path, trial_id:
     done = asyncio.Event()
     completed_trace_ids: set[str] = set()
     trace_id = None
+    if start_barrier is not None:
+        await start_barrier.wait()
     async with websockets.connect(
         url.replace("http", "ws") + "/websocket/offer", max_size=32 * 1024**2
     ) as ws:
@@ -109,12 +118,21 @@ async def trial(url: str, path: Path, timeout: float, audio_dir: Path, trial_id:
         start_ns = time.perf_counter_ns()
         row["send_start_ns"] = start_ns
         row["speech_end_ns"] = start_ns + int(speech_end_sample / 16000 * 1e9)
+        row["scheduled_speech_end_ns"] = row["speech_end_ns"]
+        row["input_packet_times"] = []
 
         async def send_audio():
             for offset in range(0, len(pcm), 160):
                 deadline = start_ns / 1e9 + offset / 8000
                 await asyncio.sleep(max(0, deadline - time.perf_counter()))
                 packet = audioop.lin2ulaw(pcm[offset : offset + 160].tobytes(), 2)
+                emitted_ns = time.perf_counter_ns()
+                row["input_packet_times"].append(
+                    {"sample_offset_8khz": offset, "emitted_ns": emitted_ns}
+                )
+                end_offset = speech_end_sample / 2 - offset
+                if 0 <= end_offset < 160:
+                    row["speech_end_ns"] = emitted_ns + int(end_offset / 8000 * 1e9)
                 await ws.send(
                     json.dumps(
                         {"event": "media", "media": {"payload": base64.b64encode(packet).decode()}}

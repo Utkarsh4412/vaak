@@ -28,7 +28,12 @@ vaak = "vaak.cli:main"
 packages = ["vaak"]
 
 [dependency-groups]
-benchmark = ["psutil>=7.0", "imageio-ffmpeg>=0.6", "pyarrow>=18.0"]
+benchmark = [
+    "psutil>=7.0",
+    "imageio-ffmpeg>=0.6",
+    "pyarrow>=18.0",
+    "sounddevice>=0.5",
+]
 dev = [
     "mypy>=1.14",
     "pre-commit>=4.6.2",
