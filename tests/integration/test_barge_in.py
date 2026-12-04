@@ -45,6 +45,31 @@ def test_transport_cleanup_does_not_wait_on_its_own_event_loop():
     asyncio.run(exercise())
 
 
+def test_speech_onset_clears_old_audio_and_preserves_interrupt_input():
+    template = VoiceHandler(
+        AgentConfig(), _stt=DummySTT(), _llm=SlowStreamingLLM(["Hello."]), _tts=SlowTTS()
+    )
+    handler = template.copy()
+    handler.session.is_speaking = True
+    handler.session.trace = TurnTrace(handler.session.id, "en")
+    vad = MagicMock()
+    vad.vad.return_value = (0.3, [{"start": 0, "end": 5000}])
+    pause = SessionReplyOnPause(handler, model=vad)
+    pause.state.responding = True
+    pending_trace = TurnTrace(handler.session.id, "en")
+    pause._pending_trace = pending_trace
+    pause._clear_queue = MagicMock()
+    pause.send_message_sync = MagicMock()
+    assert not pause.determine_pause(np.ones(9600, dtype=np.int16), 16000, pause.state)
+    assert handler.session.cancel.is_set()
+    pause._clear_queue.assert_called_once()
+    pause.reset()
+    assert pause.state.stream.shape == (9600,)
+    assert pause.state.started_talking
+    assert not pause.state.responding
+    assert handler.session.trace is pending_trace
+
+
 class DummySTT(BaseSTT):
     def transcribe(self, audio: tuple[int, object], *, language: str | None = None) -> str:
         return "user speech"

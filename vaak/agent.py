@@ -47,6 +47,7 @@ from vaak.stt.faster_whisper import FasterWhisperSTT
 from vaak.stt.lang_detect import LangDetectRouter
 from vaak.stt.moonshine import MoonshineSTT
 from vaak.tracing import STORE, AudioTraceMiddleware, TurnTrace
+from vaak.transport import StreamCleanupMiddleware
 from vaak.tts.kokoro import KokoroTTS
 from vaak.vad import LocalVad
 
@@ -109,6 +110,9 @@ def prepare_ollama(config: AgentConfig) -> None:
 class SessionReplyOnPause(ReplyOnPause):
     """FastRTC clones the pause handler for each connection."""
 
+    _pending_trace: TurnTrace | None = None
+    _keep_pending_input: bool = False
+
     def _trace_notice(self, message: str) -> None:
         # Cleanup also invokes reset on the event loop. Waiting for that same
         # loop via send_message_sync deadlocks the entire server.
@@ -137,6 +141,9 @@ class SessionReplyOnPause(ReplyOnPause):
 
     def receive(self, frame):
         session = cast("VoiceHandler", self.fn).session
+        if session is not None and self.state.responding and self._pending_trace is None:
+            self._pending_trace = TurnTrace(session.id, session.language)
+            self._pending_trace.mark("audio_in", received_during_previous_response=True)
         if session is not None and session.trace is None:
             session.trace = TurnTrace(session.id, session.language)
             session.trace.mark("audio_in")
@@ -165,24 +172,72 @@ class SessionReplyOnPause(ReplyOnPause):
             # Bound idle input while preserving a pre-roll for speech onset.
             state.stream = state.stream[-2 * sampling_rate :]
             return False
-        state.started_talking = True
+        handler = cast("VoiceHandler", self.fn)
+        if not state.started_talking:
+            if duration < self.algo_options.started_talking_threshold:
+                return False
+            state.started_talking = True
+            session = handler.session
+            was_responding = state.responding
+            if was_responding:
+                self._keep_pending_input = True
+                handler.handle_barge_in()
+                if session is not None and session.trace:
+                    session.trace.mark("barge_in_detected")
+            onset_trace = (
+                self._pending_trace if was_responding else session.trace if session else None
+            )
+            if onset_trace:
+                onset_trace.mark("speech_start_decision")
+            if self._clear_queue is not None:
+
+                def clear_audio():
+                    self.clear_queue()
+                    if onset_trace:
+                        onset_trace.mark("audio_queue_cleared")
+
+                loop = getattr(self, "_loop", None)
+                if loop is not None and loop.is_running():
+                    loop.call_soon_threadsafe(clear_audio)
+                else:
+                    clear_audio()
         last_speech_end = chunks[-1]["end"] / 16000
         silence_seconds = len(state.stream) / sampling_rate - last_speech_end
-        handler = cast("VoiceHandler", self.fn)
         paused = silence_seconds >= handler._config.min_silence_ms / 1000
-        if paused and handler.session is not None and handler.session.trace:
-            handler.session.trace.mark("endpoint_decision")
+        trace = (
+            self._pending_trace
+            if self._keep_pending_input
+            else handler.session.trace
+            if handler.session
+            else None
+        )
+        if paused and trace:
+            trace.mark("endpoint_decision")
         return paused
 
     def reset(self):
+        pending_state = (
+            self.state if self._keep_pending_input and self.state.started_talking else None
+        )
+        pending_trace = self._pending_trace
+        self._keep_pending_input = False
+        self._pending_trace = None
         session = cast("VoiceHandler", self.fn).session
         if session is not None and session.trace:
             self._trace_notice(json.dumps({"type": "vaak_turn_end", "trace_id": session.trace.id}))
         super().reset()
+        if pending_state is not None:
+            self.state = pending_state
+            self.state.responding = False
+            self.state.responded_audio = False
+            if self.state.pause_detected:
+                self.event.set()
         if session is not None:
-            session.trace = None
+            session.trace = pending_trace if pending_state is not None else None
 
     def shutdown(self):
+        self._keep_pending_input = False
+        self._pending_trace = None
         session = cast("VoiceHandler", self.fn).session
         if session is not None:
             session.request_cancel()
@@ -508,4 +563,5 @@ def create_app(handler: VoiceHandler, stream: Stream | None = None) -> FastAPI:
     app.add_middleware(AudioTraceMiddleware)
     stream = stream or handler.build_stream()
     stream.mount(app)
+    app.add_middleware(StreamCleanupMiddleware, stream=stream)
     return app
