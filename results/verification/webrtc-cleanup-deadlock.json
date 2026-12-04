@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-04T14:45:12.032334+00:00",
+  "commit": "3911ebb4a573628e87c9bd0a00e6aeddc4940e71",
+  "reason": "WebRTC cleanup invokes synchronous trace notice on its own event loop; first control completed, following signaling requests timed out",
+  "processes": [
+    {
+      "pid": 14232,
+      "command": [
+        "D:\\Local-Voice-AI-Agent\\.venv\\Scripts\\python.exe",
+        "docs/run_session_checks.py"
+      ],
+      "children": [
+        {
+          "pid": 26272,
+          "command": [
+            "\\??\\C:\\WINDOWS\\system32\\conhost.exe",
+            "0x4"
+          ]
+        },
+        {
+          "pid": 31160,
+          "command": [
+            "C:\\Users\\Utkarsh\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe",
+            "docs/run_session_checks.py"
+          ]
+        },
+        {
+          "pid": 17524,
+          "command": [
+            "D:\\Local-Voice-AI-Agent\\.venv\\Scripts\\python.exe",
+            "-m",
+            "benchmarks.run_barge_in",
+            "--url",
+            "http://127.0.0.1:7860/baseline",
+            "--output",
+            "results/barge-in/before-20261204",
+            "--audio-dir",
+            "docs/runtime/barge-before"
+          ]
+        },
+        {
+          "pid": 30196,
+          "command": [
+            "C:\\Users\\Utkarsh\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe",
+            "-m",
+            "benchmarks.run_barge_in",
+            "--url",
+            "http://127.0.0.1:7860/baseline",
+            "--output",
+            "results/barge-in/before-20261204",
+            "--audio-dir",
+            "docs/runtime/barge-before"
+          ]
+        }
+      ]
+    },
+    {
+      "pid": 26252,
+      "command": [
+        "D:\\Local-Voice-AI-Agent\\.venv\\Scripts\\python.exe",
+        "-m",
+        "benchmarks.serve_experiments"
+      ],
+      "children": [
+        {
+          "pid": 28860,
+          "command": [
+            "\\??\\C:\\WINDOWS\\system32\\conhost.exe",
+            "0x4"
+          ]
+        },
+        {
+          "pid": 29948,
+          "command": [
+            "C:\\Users\\Utkarsh\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe",
+            "-m",
+            "benchmarks.serve_experiments"
+          ]
+        }
+      ]
+    }
+  ],
+  "raw_trials": "results/barge-in/before-20261204/trials.jsonl",
+  "server_log_tail": [
+    "D:\\Local-Voice-AI-Agent\\.venv\\Lib\\site-packages\\pydub\\utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work",
+    "  warn(\"Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work\", RuntimeWarning)",
+    "\u001b[32m2026-12-04 20:11:44.225\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.agent\u001b[0m:\u001b[36mbuild_agent\u001b[0m:\u001b[36m386\u001b[0m - \u001b[1mBuilding vaak agent\u2026\u001b[0m",
+    "\u001b[32m2026-12-04 20:11:46.268\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.stt.moonshine\u001b[0m:\u001b[36m__init__\u001b[0m:\u001b[36m32\u001b[0m - \u001b[1mLoading Moonshine STT model\u2026\u001b[0m",
+    "\u001b[32m2026-12-04 20:11:53.086\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.stt.moonshine\u001b[0m:\u001b[36m__init__\u001b[0m:\u001b[36m38\u001b[0m - \u001b[1mMoonshine STT model loaded.\u001b[0m",
+    "\u001b[32m2026-12-04 20:11:53.086\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.stt.moonshine\u001b[0m:\u001b[36mwarmup\u001b[0m:\u001b[36m78\u001b[0m - \u001b[1mWarming up Moonshine STT\u2026\u001b[0m",
+    "\u001b[32m2026-12-04 20:11:53.117\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.stt.moonshine\u001b[0m:\u001b[36mwarmup\u001b[0m:\u001b[36m81\u001b[0m - \u001b[1mMoonshine STT warmed up.\u001b[0m",
+    "\u001b[32m2026-12-04 20:11:53.151\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.llm.ollama\u001b[0m:\u001b[36mwarmup\u001b[0m:\u001b[36m146\u001b[0m - \u001b[1mWarming up OllamaLLM model 'llama3.2:1b'\u2026\u001b[0m",
+    "\u001b[32m2026-12-04 20:11:59.441\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.llm.ollama\u001b[0m:\u001b[36mwarmup\u001b[0m:\u001b[36m154\u001b[0m - \u001b[1mOllamaLLM 'llama3.2:1b' warm-up complete.\u001b[0m",
+    "\u001b[32m2026-12-04 20:11:59.442\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.tts.kokoro\u001b[0m:\u001b[36m__init__\u001b[0m:\u001b[36m103\u001b[0m - \u001b[1mLoading Kokoro TTS model\u2026\u001b[0m",
+    "\u001b[32m2026-12-04 20:12:00.811\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.tts.kokoro\u001b[0m:\u001b[36m__init__\u001b[0m:\u001b[36m113\u001b[0m - \u001b[1mKokoro TTS loaded. 54 voices available.\u001b[0m",
+    "\u001b[32m2026-12-04 20:12:00.812\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.tts.kokoro\u001b[0m:\u001b[36mwarmup\u001b[0m:\u001b[36m210\u001b[0m - \u001b[1mWarming up Kokoro TTS\u2026\u001b[0m",
+    "\u001b[32m2026-12-04 20:12:01.657\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.tts.kokoro\u001b[0m:\u001b[36mwarmup\u001b[0m:\u001b[36m213\u001b[0m - \u001b[1mKokoro TTS warmed up.\u001b[0m",
+    "\u001b[32m2026-12-04 20:12:01.658\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.agent\u001b[0m:\u001b[36mbuild_agent\u001b[0m:\u001b[36m427\u001b[0m - \u001b[1mvaak agent ready.\u001b[0m",
+    "\u001b[32m2026-12-04 20:12:35.143\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.agent\u001b[0m:\u001b[36mcopy\u001b[0m:\u001b[36m276\u001b[0m - \u001b[1mNew WebRTC connection \u2014 Session 'c0c662b1-8766-4d74-bde8-d60f24177662' lang='en'\u001b[0m",
+    "\u001b[32m2026-12-04 20:12:40.381\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.tracing\u001b[0m:\u001b[36mrecord\u001b[0m:\u001b[36m36\u001b[0m - \u001b[1mvoice_event {\"trace_id\": \"d9013c71-6bb6-4f8d-8542-562e65611242\", \"session_id\": \"c0c662b1-8766-4d74-bde8-d60f24177662\", \"language\": \"en\", \"event\": \"audio_in\", \"monotonic_ns\": 42278888855600, \"utc\": \"2026-12-04T14:42:40.381060+00:00\"}\u001b[0m",
+    "\u001b[32m2026-12-04 20:12:47.572\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.tracing\u001b[0m:\u001b[36mrecord\u001b[0m:\u001b[36m36\u001b[0m - \u001b[1mvoice_event {\"trace_id\": \"d9013c71-6bb6-4f8d-8542-562e65611242\", \"session_id\": \"c0c662b1-8766-4d74-bde8-d60f24177662\", \"language\": \"en\", \"event\": \"endpoint_decision\", \"monotonic_ns\": 42286080313800, \"utc\": \"2026-12-04T14:42:47.572423+00:00\"}\u001b[0m",
+    "\u001b[32m2026-12-04 20:12:47.577\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.tracing\u001b[0m:\u001b[36mrecord\u001b[0m:\u001b[36m36\u001b[0m - \u001b[1mvoice_event {\"trace_id\": \"d9013c71-6bb6-4f8d-8542-562e65611242\", \"session_id\": \"c0c662b1-8766-4d74-bde8-d60f24177662\", \"language\": \"en\", \"event\": \"stt_start\", \"monotonic_ns\": 42286084883400, \"utc\": \"2026-12-04T14:42:47.576055+00:00\", \"sample_rate\": 48000, \"shape\": [1, 326400], \"dtype\": \"int16\", \"peak\": 570.0}\u001b[0m",
+    "\u001b[32m2026-12-04 20:12:47.842\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.tracing\u001b[0m:\u001b[36mrecord\u001b[0m:\u001b[36m36\u001b[0m - \u001b[1mvoice_event {\"trace_id\": \"d9013c71-6bb6-4f8d-8542-562e65611242\", \"session_id\": \"c0c662b1-8766-4d74-bde8-d60f24177662\", \"language\": \"en\", \"event\": \"stt_final\", \"monotonic_ns\": 42286350566100, \"utc\": \"2026-12-04T14:42:47.842929+00:00\"}\u001b[0m",
+    "\u001b[32m2026-12-04 20:12:47.843\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.pipeline\u001b[0m:\u001b[36mrun\u001b[0m:\u001b[36m182\u001b[0m - \u001b[1mSTT 268 ms | chars=79\u001b[0m",
+    "\u001b[32m2026-12-04 20:12:47.844\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.tracing\u001b[0m:\u001b[36mrecord\u001b[0m:\u001b[36m36\u001b[0m - \u001b[1mvoice_event {\"trace_id\": \"d9013c71-6bb6-4f8d-8542-562e65611242\", \"session_id\": \"c0c662b1-8766-4d74-bde8-d60f24177662\", \"language\": \"en\", \"event\": \"llm_start\", \"monotonic_ns\": 42286352496200, \"utc\": \"2026-12-04T14:42:47.844954+00:00\"}\u001b[0m",
+    "\u001b[32m2026-12-04 20:12:50.271\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.tracing\u001b[0m:\u001b[36mrecord\u001b[0m:\u001b[36m36\u001b[0m - \u001b[1mvoice_event {\"trace_id\": \"d9013c71-6bb6-4f8d-8542-562e65611242\", \"session_id\": \"c0c662b1-8766-4d74-bde8-d60f24177662\", \"language\": \"en\", \"event\": \"llm_first_token\", \"monotonic_ns\": 42288779503300, \"utc\": \"2026-12-04T14:42:50.271912+00:00\"}\u001b[0m",
+    "\u001b[32m2026-12-04 20:12:50.636\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.tracing\u001b[0m:\u001b[36mrecord\u001b[0m:\u001b[36m36\u001b[0m - \u001b[1mvoice_event {\"trace_id\": \"d9013c71-6bb6-4f8d-8542-562e65611242\", \"session_id\": \"c0c662b1-8766-4d74-bde8-d60f24177662\", \"language\": \"en\", \"event\": \"tts_start\", \"monotonic_ns\": 42289143939300, \"utc\": \"2026-12-04T14:42:50.636524+00:00\"}\u001b[0m",
+    "\u001b[32m2026-12-04 20:12:55.462\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.tracing\u001b[0m:\u001b[36mrecord\u001b[0m:\u001b[36m36\u001b[0m - \u001b[1mvoice_event {\"trace_id\": \"d9013c71-6bb6-4f8d-8542-562e65611242\", \"session_id\": \"c0c662b1-8766-4d74-bde8-d60f24177662\", \"language\": \"en\", \"event\": \"first_tts_chunk\", \"monotonic_ns\": 42293970009600, \"utc\": \"2026-12-04T14:42:55.462495+00:00\"}\u001b[0m",
+    "\u001b[32m2026-12-04 20:12:58.927\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.pipeline\u001b[0m:\u001b[36mrun\u001b[0m:\u001b[36m361\u001b[0m - \u001b[1mStreaming LLM+TTS | sentences=2 chars=254 | completed=True\u001b[0m",
+    "\u001b[32m2026-12-04 20:12:58.928\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.tracing\u001b[0m:\u001b[36mrecord\u001b[0m:\u001b[36m36\u001b[0m - \u001b[1mvoice_event {\"trace_id\": \"d9013c71-6bb6-4f8d-8542-562e65611242\", \"session_id\": \"c0c662b1-8766-4d74-bde8-d60f24177662\", \"language\": \"en\", \"event\": \"turn_completed\", \"monotonic_ns\": 42297436378600, \"utc\": \"2026-12-04T14:42:58.928239+00:00\"}\u001b[0m",
+    "\u001b[32m2026-12-04 20:12:58.929\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.pipeline\u001b[0m:\u001b[36mrun\u001b[0m:\u001b[36m406\u001b[0m - \u001b[1mTurn metrics: {\"session_id\": \"c0c662b1-8766-4d74-bde8-d60f24177662\", \"language\": \"en\", \"stt_ms\": 267.88639999722363, \"llm_first_token_ms\": 2428.5129999989294, \"llm_total_ms\": 7650.401699997019, \"tts_first_chunk_ms\": 7618.387200003781, \"tts_total_ms\": 11082.91960000497, \"first_audio_ms\": 7888.184799994633, \"turn_ms\": 11353.708700000425}\u001b[0m",
+    "\u001b[32m2026-12-04 20:12:58.934\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.tracing\u001b[0m:\u001b[36mrecord\u001b[0m:\u001b[36m36\u001b[0m - \u001b[1mvoice_event {\"trace_id\": \"fd7a1dbc-4a31-4871-88fe-39e49f283a80\", \"session_id\": \"c0c662b1-8766-4d74-bde8-d60f24177662\", \"language\": \"en\", \"event\": \"audio_in\", \"monotonic_ns\": 42297442199300, \"utc\": \"2026-12-04T14:42:58.934444+00:00\"}\u001b[0m"
+  ],
+  "test_guard": "test_transport_cleanup_does_not_wait_on_its_own_event_loop rejects the blocking sync path and checks open/closed channels"
+}

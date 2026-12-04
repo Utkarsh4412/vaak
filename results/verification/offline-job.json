@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-04T15:37:12.131014+00:00",
+  "commit": "90e494d747c4922ba67e4262e0f80446b8c978f3",
+  "command": [
+    "D:\\Local-Voice-AI-Agent\\.venv\\Scripts\\python.exe",
+    "-m",
+    "benchmarks.run_offline",
+    "--output",
+    "results/offline/internal-network-20261204",
+    "--name",
+    "vaak-offline-20261204"
+  ],
+  "exit_code": 1
+}

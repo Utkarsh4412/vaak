@@ -19,7 +19,7 @@ from importlib.metadata import version
 from pathlib import Path
 from uuid import uuid4
 
-from vaak.runtime import checkpoint, configure_runtime
+from vaak.runtime import checkpoint, configure_runtime, source_revision
 
 configure_runtime()
 
@@ -37,10 +37,18 @@ def disk_guard() -> dict:
 
 
 def manifest(args) -> dict:
+    commit = source_revision()
+    if commit is None:
+        raise RuntimeError("Benchmark requires Git provenance or a recorded host source revision")
     return {
         "date": datetime.now(UTC).isoformat(),
-        "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
-        "dirty": subprocess.check_output(["git", "status", "--porcelain"], text=True),
+        "commit": commit,
+        "dirty": os.environ.get("VAAK_BENCHMARK_DIRTY")
+        if os.environ.get("VAAK_BENCHMARK_COMMIT")
+        else subprocess.check_output(["git", "status", "--porcelain"], text=True),
+        "source_provenance": "host runner revision plus recorded read-only source bind hashes"
+        if os.environ.get("VAAK_BENCHMARK_COMMIT")
+        else "local Git checkout",
         "config": vars(args),
         "agent_config": httpx.get(args.url + "/configuration", trust_env=False).json(),
         "versions": {
@@ -72,7 +80,14 @@ def manifest(args) -> dict:
     }
 
 
-async def trial(url: str, path: Path, timeout: float, audio_dir: Path, trial_id: str) -> dict:
+async def trial(
+    url: str,
+    path: Path,
+    timeout: float,
+    audio_dir: Path,
+    trial_id: str,
+    start_barrier: asyncio.Barrier | None = None,
+) -> dict:
     samples, rate = sf.read(path, dtype="float32")
     if samples.ndim == 2:
         samples = samples.mean(axis=1)
@@ -102,6 +117,8 @@ async def trial(url: str, path: Path, timeout: float, audio_dir: Path, trial_id:
     done = asyncio.Event()
     completed_trace_ids: set[str] = set()
     trace_id = None
+    if start_barrier is not None:
+        await start_barrier.wait()
     async with websockets.connect(
         url.replace("http", "ws") + "/websocket/offer", max_size=32 * 1024**2
     ) as ws:
@@ -109,12 +126,21 @@ async def trial(url: str, path: Path, timeout: float, audio_dir: Path, trial_id:
         start_ns = time.perf_counter_ns()
         row["send_start_ns"] = start_ns
         row["speech_end_ns"] = start_ns + int(speech_end_sample / 16000 * 1e9)
+        row["scheduled_speech_end_ns"] = row["speech_end_ns"]
+        row["input_packet_times"] = []
 
         async def send_audio():
             for offset in range(0, len(pcm), 160):
                 deadline = start_ns / 1e9 + offset / 8000
                 await asyncio.sleep(max(0, deadline - time.perf_counter()))
                 packet = audioop.lin2ulaw(pcm[offset : offset + 160].tobytes(), 2)
+                emitted_ns = time.perf_counter_ns()
+                row["input_packet_times"].append(
+                    {"sample_offset_8khz": offset, "emitted_ns": emitted_ns}
+                )
+                end_offset = speech_end_sample / 2 - offset
+                if 0 <= end_offset < 160:
+                    row["speech_end_ns"] = emitted_ns + int(end_offset / 8000 * 1e9)
                 await ws.send(
                     json.dumps(
                         {"event": "media", "media": {"payload": base64.b64encode(packet).decode()}}
@@ -138,8 +164,11 @@ async def trial(url: str, path: Path, timeout: float, audio_dir: Path, trial_id:
                     if packet:
                         received.append(audioop.ulaw2lin(packet, 2))
                         if not first.is_set():
-                            row["trace_id"] = trace_id
-                            if trace_id in completed_trace_ids:
+                            row["trace_id"] = message.get("trace_id", trace_id)
+                            row["trace_binding"] = (
+                                "audio_payload" if "trace_id" in message else "input_notice"
+                            )
+                            if row["trace_id"] in completed_trace_ids:
                                 done.set()
                             row["first_audio_received_ns"] = now
                             row["response_ms"] = (now - row["speech_end_ns"]) / 1e6
@@ -186,6 +215,8 @@ async def trial(url: str, path: Path, timeout: float, audio_dir: Path, trial_id:
         row["status"] = "premature_endpoint"
     if received and row["output_nonzero_samples"] == 0:
         row["status"] = "silent_output"
+    if received and row.get("trace_binding") != "audio_payload":
+        row["status"] = "unbound_audio_trace"
     timestamps = {event["event"]: event["monotonic_ns"] for event in row["events"]}
     pairs = {
         "endpoint_to_stt_ms": ("endpoint_decision", "stt_start"),

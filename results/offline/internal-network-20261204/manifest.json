@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-04T15:37:19.758506+00:00",
+  "commit": "90e494d747c4922ba67e4262e0f80446b8c978f3",
+  "dirty": " M results/free-space.jsonl\n?? benchmarks/audit_evidence.py\n?? benchmarks/render_replay.py\n",
+  "protocol": "cached app and model images, dedicated Docker internal bridge with no external gateway, local inference endpoints, no image pulls; continuous host RAM/device VRAM samples; containers stopped after experiment and retained",
+  "measurement_scope": "host RAM and device VRAM include other applications; Docker memory snapshots are retained separately; only this project's normal containers must be stopped before this run",
+  "source_sha256": {
+    "vaak/agent.py": "5f0d262b284fd647f4eeebfb5018772ed27b9caf232079e01eaf328aa080f1b5",
+    "vaak/barge_in.py": "a77b2bb71c268d7c5e5ec6323df36708f239e055f9400e68552d9f619c4e1d4e",
+    "vaak/cli.py": "41294c5fd80bc39dd7f470378232cb009bfbf09782ec628ee176c3a8bef19d97",
+    "vaak/config.py": "f99960fb1266b87a9da273a0ead7c6de2f811d58aeb2467713937168a767f137",
+    "vaak/interfaces.py": "13f32fa9d7e406bd6461fc7a438f8aa43647ac41bef8428d8cb38a32ca633140",
+    "vaak/memory.py": "3d27f844a9991138b38289c7d2e149947accaa9ee1a45fec80a6a8d9018ff580",
+    "vaak/metrics.py": "a735108ab6049b2c482c76d00f984a0d1a32944313cf6fb34281c7343505ba31",
+    "vaak/pipeline.py": "32ed65099bd863c0d6664266c80619a7d2c0f55cc3b28c194d0080e88d20182b",
+    "vaak/runtime.py": "86405cc9155aeb3120c493d5d2713e9c39919744a3dd0222b4723063c4a0861c",
+    "vaak/session.py": "de1e17e49bbb96174da9c5b9b05014476eecc6df38c4ecccafd6513121b26d4d",
+    "vaak/tracing.py": "b331e2a89e9e44855b4f0e7989b8608f390f13ae5c626ee3116956d55b6c2fd6",
+    "vaak/transport.py": "1639d6dc234173fdb8921cacc3eff8ce946d1caf92b801f2be8200c217ddaae1",
+    "vaak/vad.py": "6817d9963db6f196eaaa5250e7a8fb0abb68c105d340d6367cd2536841aeaa47",
+    "vaak/__init__.py": "7e4c0a8803b38ae346978b95301163013a4bca2d1377e6d4583c5a6a75cfcbc3",
+    "vaak/llm/ollama.py": "423a521fd28f660f44cbed89b4080c19399bf44a43625df84d96ea29c5eda175",
+    "vaak/llm/__init__.py": "13bf3aa7a4ffba37281185f387405787f0b3d6ad91ab384640e11e23c97d1028",
+    "vaak/stt/faster_whisper.py": "ef6510c1fc6b0f276451b9dc1c8902a8dafebbf4d642535a2981a5bd0753a1b1",
+    "vaak/stt/lang_detect.py": "88873febc0f91bcfd9b452f0a4ca5477a5e66d250279d96bf910d6a5869db15a",
+    "vaak/stt/moonshine.py": "a7831a584a187bb3af4a5bdb8fd6e2d9c50aa9b269224fd9ca379a81fbf86ffb",
+    "vaak/stt/__init__.py": "1b24a738ae7953d8c208225640706dc3418a1888624b3e8c665c9d8f15cd9b30",
+    "vaak/tts/kokoro.py": "24286bcc0cf25e1629b00700e8595818a7bb7c90cbf93d41c3368e366d3190ea",
+    "vaak/tts/__init__.py": "0dafdbc31ab4bcf581b10f12e611cc33ceb0961fc2958501284826e4634c9adc"
+  }
+}

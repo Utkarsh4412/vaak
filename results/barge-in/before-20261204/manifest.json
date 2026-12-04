@@ -1,0 +1,216 @@
+{
+  "date": "2026-12-04T14:42:33.652937+00:00",
+  "commit": "3911ebb4a573628e87c9bd0a00e6aeddc4940e71",
+  "dirty": "M results/free-space.jsonl",
+  "configuration": {
+    "url": "http://127.0.0.1:7860/baseline",
+    "ollama_url": "http://127.0.0.1:11434",
+    "clip": "docs/runtime/datasets/fleurs/en_us-validation-0.wav",
+    "output": "results/barge-in/before-20261204",
+    "audio_dir": "docs/runtime/barge-before",
+    "device": 8,
+    "repeats": 3
+  },
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.13",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "ram_bytes": 16539545600,
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096 MiB, 566.07"
+  },
+  "versions": {
+    "fastrtc": "0.0.19",
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.8.3",
+    "kokoro-onnx": "0.4.7",
+    "onnxruntime": "1.21.0",
+    "ollama": "0.4.7",
+    "numpy": "2.1.3",
+    "psutil": "7.2.2",
+    "aiortc": "1.11.0",
+    "av": "14.2.0",
+    "scipy": "1.15.2",
+    "sounddevice": "0.5.6",
+    "websockets": "15.0.1"
+  },
+  "model_revisions": {
+    "models--BAAI--bge-small-en-v1.5/refs/main": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "models--fastrtc--kokoro-onnx/refs/main": "8d07950c9b6c87ce6809e9bba7bd494336217c2a",
+    "models--freddyaboulton--silero-vad/refs/main": "f342a2697e1047b05938eac8fef1ad3b8183fb37",
+    "models--Systran--faster-whisper-small/refs/main": "536b0662742c02347bc0e980a01041f333bce120",
+    "models--UsefulSensors--moonshine/refs/main": "48b4e427b587bcf67797a5be706d6ddc4a298149"
+  },
+  "ollama": {
+    "version": {
+      "version": "0.23.1"
+    },
+    "tags": {
+      "models": [
+        {
+          "name": "llama3.2:1b",
+          "model": "llama3.2:1b",
+          "modified_at": "2026-12-04T19:17:50.8976837+05:30",
+          "size": 1321099189,
+          "digest": "728ac54eed40c4c447b407828c1f1c633033657245fe8fd42931efc7eab30743",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "llama",
+            "families": [
+              "llama"
+            ],
+            "parameter_size": "1.2B",
+            "quantization_level": "Q8_0"
+          }
+        },
+        {
+          "name": "mistral:latest",
+          "model": "mistral:latest",
+          "modified_at": "2026-01-03T16:19:01.8649595+05:30",
+          "size": 4372824384,
+          "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "llama",
+            "families": [
+              "llama"
+            ],
+            "parameter_size": "7.2B",
+            "quantization_level": "Q4_K_M"
+          }
+        }
+      ]
+    },
+    "ps": {
+      "models": [
+        {
+          "name": "llama3.2:1b",
+          "model": "llama3.2:1b",
+          "size": 1741072384,
+          "digest": "728ac54eed40c4c447b407828c1f1c633033657245fe8fd42931efc7eab30743",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "llama",
+            "families": [
+              "llama"
+            ],
+            "parameter_size": "1.2B",
+            "quantization_level": "Q8_0"
+          },
+          "expires_at": "2026-12-04T20:21:59.4405371+05:30",
+          "size_vram": 1741072384,
+          "context_length": 4096
+        }
+      ]
+    }
+  },
+  "audio_device": {
+    "name": "Speakers (Realtek(R) Audio)",
+    "index": 8,
+    "hostapi": 2,
+    "max_input_channels": 0,
+    "max_output_channels": 2,
+    "default_low_input_latency": 0.0,
+    "default_low_output_latency": 0.003,
+    "default_high_input_latency": 0.0,
+    "default_high_output_latency": 0.0106667,
+    "default_samplerate": 48000.0
+  },
+  "agent_configuration": {
+    "language": "en",
+    "llm_error_reply": "I'm having trouble thinking right now. Please try again later.",
+    "stt": {
+      "backend": "moonshine",
+      "faster_whisper_model": "small",
+      "faster_whisper_compute_type": "int8"
+    },
+    "llm": {
+      "model": "llama3.2:1b",
+      "max_tokens": 60,
+      "temperature": 0.0,
+      "top_p": 0.9,
+      "keep_alive": "10m",
+      "ollama_host": "http://localhost:11434"
+    },
+    "tts": {
+      "voice": null,
+      "speed": 1.0,
+      "skip_voice_check": false
+    },
+    "memory": {
+      "memory_turns": 4,
+      "summarize_threshold": 6
+    },
+    "host": "127.0.0.1",
+    "port": 7860,
+    "share": false,
+    "phone": false,
+    "log_level": "INFO",
+    "vad_threshold": 0.5,
+    "min_silence_ms": 500,
+    "max_concurrent_sessions": 4,
+    "audit_log": false,
+    "runtime": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "monotonic_clock": "QueryPerformanceCounter()"
+    },
+    "model_info": {
+      "stt": {
+        "model": "UsefulSensors/moonshine/onnx/merged/base/float",
+        "providers": [
+          "CPUExecutionProvider"
+        ]
+      },
+      "tts": {
+        "model_file": "kokoro-v1.0.onnx",
+        "providers": [
+          "CPUExecutionProvider"
+        ]
+      },
+      "vad": {
+        "model": "Silero v6 bundled with faster-whisper",
+        "package_version": "1.2.1",
+        "sha256": "4cbf549b8326f60f80f2536d9eefeb450a9abe83365a098031c89719f1be17d2"
+      }
+    },
+    "experiment_source": {
+      "startup_commit": "3911ebb4a573628e87c9bd0a00e6aeddc4940e71",
+      "startup_dirty": "M results/free-space.jsonl",
+      "source_sha256": {
+        "vaak/agent.py": "bdf6b7110cceeead26716a343286c281bf9b7f7ab834c83b18982c53c94ee0c9",
+        "vaak/barge_in.py": "a77b2bb71c268d7c5e5ec6323df36708f239e055f9400e68552d9f619c4e1d4e",
+        "vaak/cli.py": "41294c5fd80bc39dd7f470378232cb009bfbf09782ec628ee176c3a8bef19d97",
+        "vaak/config.py": "f99960fb1266b87a9da273a0ead7c6de2f811d58aeb2467713937168a767f137",
+        "vaak/interfaces.py": "13f32fa9d7e406bd6461fc7a438f8aa43647ac41bef8428d8cb38a32ca633140",
+        "vaak/memory.py": "3d27f844a9991138b38289c7d2e149947accaa9ee1a45fec80a6a8d9018ff580",
+        "vaak/metrics.py": "a735108ab6049b2c482c76d00f984a0d1a32944313cf6fb34281c7343505ba31",
+        "vaak/pipeline.py": "32ed65099bd863c0d6664266c80619a7d2c0f55cc3b28c194d0080e88d20182b",
+        "vaak/runtime.py": "86405cc9155aeb3120c493d5d2713e9c39919744a3dd0222b4723063c4a0861c",
+        "vaak/session.py": "de1e17e49bbb96174da9c5b9b05014476eecc6df38c4ecccafd6513121b26d4d",
+        "vaak/tracing.py": "4187f67973d1c56f926ac09ec07a993f699ebbb1e3f1dc9cd32e5196bf26dc35",
+        "vaak/vad.py": "6817d9963db6f196eaaa5250e7a8fb0abb68c105d340d6367cd2536841aeaa47",
+        "vaak/__init__.py": "7e4c0a8803b38ae346978b95301163013a4bca2d1377e6d4583c5a6a75cfcbc3",
+        "vaak/llm/ollama.py": "423a521fd28f660f44cbed89b4080c19399bf44a43625df84d96ea29c5eda175",
+        "vaak/llm/__init__.py": "13bf3aa7a4ffba37281185f387405787f0b3d6ad91ab384640e11e23c97d1028",
+        "vaak/stt/faster_whisper.py": "ef6510c1fc6b0f276451b9dc1c8902a8dafebbf4d642535a2981a5bd0753a1b1",
+        "vaak/stt/lang_detect.py": "88873febc0f91bcfd9b452f0a4ca5477a5e66d250279d96bf910d6a5869db15a",
+        "vaak/stt/moonshine.py": "a7831a584a187bb3af4a5bdb8fd6e2d9c50aa9b269224fd9ca379a81fbf86ffb",
+        "vaak/stt/__init__.py": "1b24a738ae7953d8c208225640706dc3418a1888624b3e8c665c9d8f15cd9b30",
+        "vaak/tts/kokoro.py": "24286bcc0cf25e1629b00700e8595818a7bb7c90cbf93d41c3368e366d3190ea",
+        "vaak/tts/__init__.py": "0dafdbc31ab4bcf581b10f12e611cc33ceb0961fc2958501284826e4634c9adc"
+      }
+    }
+  },
+  "protocol": {
+    "transport": "local WebRTC with host-only client ICE; paced public recorded utterance",
+    "boundary": "detector-derived first interrupt speech sample sent -> last active old-response sample at PortAudio-reported device DAC time; no microphone acoustic loopback",
+    "reference": "https://python-sounddevice.readthedocs.io/en/latest/api/streams.html",
+    "interrupt_delay_from_first_playout_ms": 500,
+    "target_stop_ms": 1000,
+    "observation_seconds_after_onset": 6,
+    "activity_threshold_absolute_pcm": 0.003,
+    "matching": "each interrupt paired with independent no-interrupt control; same clip/session configuration; alternating order; qualify only earlier stop by >=300 ms and silent tail >=300 ms; device underflows retained"
+  }
+}

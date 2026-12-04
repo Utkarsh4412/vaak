@@ -1,0 +1,63 @@
+{
+  "wait_started": "2026-12-04T15:42:33.315402+00:00",
+  "timeout_seconds": 240,
+  "healthy": true,
+  "events": [
+    {
+      "Type": "container",
+      "Action": "health_status: unhealthy",
+      "Actor": {
+        "ID": "9d7fbb57fd40ac892e6e3fd7a6de77f9d27d182d35cda5c07e23fe1477c77e42",
+        "Attributes": {
+          "com.docker.compose.project": "local-voice-ai-agent",
+          "com.docker.compose.service": "app",
+          "com.docker.compose.version": "5.0.2",
+          "desktop.docker.io/binds/0/Source": "D:/vaak-data/cache/huggingface",
+          "desktop.docker.io/binds/0/SourceKind": "hostFile",
+          "desktop.docker.io/binds/0/Target": "/data/hf",
+          "desktop.docker.io/binds/1/Source": "D:/vaak-data/cache/docker-runtime",
+          "desktop.docker.io/binds/1/SourceKind": "hostFile",
+          "desktop.docker.io/binds/1/Target": "/data/cache",
+          "desktop.docker.io/binds/2/Source": "D:\\Local-Voice-AI-Agent\\vaak",
+          "desktop.docker.io/binds/2/SourceKind": "hostFile",
+          "desktop.docker.io/binds/2/Target": "/app/vaak",
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/ports/7860/tcp": ":7862",
+          "image": "vaak:local",
+          "name": "vaak-offline-ready-20261204-app"
+        }
+      },
+      "scope": "local",
+      "time": 1796399094,
+      "timeNano": 1796399094433021651
+    },
+    {
+      "Type": "container",
+      "Action": "health_status: healthy",
+      "Actor": {
+        "ID": "9d7fbb57fd40ac892e6e3fd7a6de77f9d27d182d35cda5c07e23fe1477c77e42",
+        "Attributes": {
+          "com.docker.compose.project": "local-voice-ai-agent",
+          "com.docker.compose.service": "app",
+          "com.docker.compose.version": "5.0.2",
+          "desktop.docker.io/binds/0/Source": "D:/vaak-data/cache/huggingface",
+          "desktop.docker.io/binds/0/SourceKind": "hostFile",
+          "desktop.docker.io/binds/0/Target": "/data/hf",
+          "desktop.docker.io/binds/1/Source": "D:/vaak-data/cache/docker-runtime",
+          "desktop.docker.io/binds/1/SourceKind": "hostFile",
+          "desktop.docker.io/binds/1/Target": "/data/cache",
+          "desktop.docker.io/binds/2/Source": "D:\\Local-Voice-AI-Agent\\vaak",
+          "desktop.docker.io/binds/2/SourceKind": "hostFile",
+          "desktop.docker.io/binds/2/Target": "/app/vaak",
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/ports/7860/tcp": ":7862",
+          "image": "vaak:local",
+          "name": "vaak-offline-ready-20261204-app"
+        }
+      },
+      "scope": "local",
+      "time": 1796399126,
+      "timeNano": 1796399126069407309
+    }
+  ]
+}

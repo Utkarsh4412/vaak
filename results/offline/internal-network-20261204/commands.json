@@ -1,0 +1,238 @@
+[
+  {
+    "command": [
+      "docker",
+      "info",
+      "--format",
+      "{{json .NCPU}} {{json .MemTotal}} {{json .Driver}} {{json .DockerRootDir}}"
+    ],
+    "exit_code": 0,
+    "stdout": "4 4107522048 \"overlayfs\" \"/var/lib/docker\"\n",
+    "stderr": "",
+    "start_ns": 45561483593700,
+    "end_ns": 45563619799200
+  },
+  {
+    "command": [
+      "docker",
+      "image",
+      "inspect",
+      "--format",
+      "{{.Id}} {{json .RepoDigests}}",
+      "vaak:local"
+    ],
+    "exit_code": 0,
+    "stdout": "sha256:b912615d3409ddab955adf1fa011b99fce69d1d5d48a532a22072fb492fd126e [\"vaak@sha256:b912615d3409ddab955adf1fa011b99fce69d1d5d48a532a22072fb492fd126e\"]\n",
+    "stderr": "",
+    "start_ns": 45568741697300,
+    "end_ns": 45568997207200
+  },
+  {
+    "command": [
+      "docker",
+      "image",
+      "inspect",
+      "--format",
+      "{{.Id}} {{json .RepoDigests}}",
+      "ollama/ollama:0.40.18"
+    ],
+    "exit_code": 0,
+    "stdout": "sha256:1cabd20e1762a7a8444bf4a7110b346d923cd77ab6c97c984434140638c913ec [\"ollama/ollama@sha256:1cabd20e1762a7a8444bf4a7110b346d923cd77ab6c97c984434140638c913ec\"]\n",
+    "stderr": "",
+    "start_ns": 45574011443700,
+    "end_ns": 45574167546400
+  },
+  {
+    "command": [
+      "docker",
+      "network",
+      "create",
+      "--internal",
+      "vaak-offline-20261204-internal"
+    ],
+    "exit_code": 0,
+    "stdout": "b14bcee4fca3813421dfdca4767f2a1a80af3561537ca1e9c685dcf9dac76629\n",
+    "stderr": "",
+    "start_ns": 45579277659400,
+    "end_ns": 45579567309100
+  },
+  {
+    "command": [
+      "docker",
+      "run",
+      "--pull=never",
+      "-d",
+      "--name",
+      "vaak-offline-20261204-model",
+      "--network",
+      "vaak-offline-20261204-internal",
+      "--network-alias",
+      "ollama",
+      "--gpus",
+      "all",
+      "-p",
+      "11437:11434",
+      "-e",
+      "OLLAMA_HOST=0.0.0.0:11434",
+      "-v",
+      "D:/.ollama/models:/root/.ollama/models",
+      "ollama/ollama:0.40.18"
+    ],
+    "exit_code": 0,
+    "stdout": "2179bf5f710f522d63e07d53a284b803b4ea9d359b4d0f915623db085bfe9b96\n",
+    "stderr": "",
+    "start_ns": 45584663022000,
+    "end_ns": 45589314435100
+  },
+  {
+    "command": [
+      "docker",
+      "run",
+      "--pull=never",
+      "-d",
+      "--name",
+      "vaak-offline-20261204-app",
+      "--network",
+      "vaak-offline-20261204-internal",
+      "-p",
+      "7862:7860",
+      "-e",
+      "VAAK_LLM_HOST=http://ollama:11434",
+      "-e",
+      "HF_HOME=/data/hf",
+      "-e",
+      "HF_HUB_OFFLINE=1",
+      "-e",
+      "GRADIO_ANALYTICS_ENABLED=False",
+      "-v",
+      "D:/vaak-data/cache/huggingface:/data/hf",
+      "-v",
+      "D:/vaak-data/cache/docker-runtime:/data/cache",
+      "-v",
+      "D:\\Local-Voice-AI-Agent\\vaak:/app/vaak:ro",
+      "vaak:local",
+      "python",
+      "-m",
+      "vaak.cli",
+      "--server-name",
+      "0.0.0.0",
+      "--max-tokens",
+      "60",
+      "--temperature",
+      "0"
+    ],
+    "exit_code": 0,
+    "stdout": "9fdf739d5147ec7b6ac8349b7d66e510fbf4ca9eafb815e23520458d3c15f282\n",
+    "stderr": "",
+    "start_ns": 45594888135100,
+    "end_ns": 45596032205800
+  },
+  {
+    "command": [
+      "docker",
+      "network",
+      "inspect",
+      "vaak-offline-20261204-internal"
+    ],
+    "exit_code": 0,
+    "stdout": "[\n    {\n        \"Name\": \"vaak-offline-20261204-internal\",\n        \"Id\": \"b14bcee4fca3813421dfdca4767f2a1a80af3561537ca1e9c685dcf9dac76629\",\n        \"Created\": \"2026-12-04T15:37:40.872529996Z\",\n        \"Scope\": \"local\",\n        \"Driver\": \"bridge\",\n        \"EnableIPv4\": true,\n        \"EnableIPv6\": false,\n        \"IPAM\": {\n            \"Driver\": \"default\",\n            \"Options\": {},\n            \"Config\": [\n                {\n                    \"Subnet\": \"172.20.0.0/16\",\n                    \"Gateway\": \"172.20.0.1\"\n                }\n            ]\n        },\n        \"Internal\": true,\n        \"Attachable\": false,\n        \"Ingress\": false,\n        \"ConfigFrom\": {\n            \"Network\": \"\"\n        },\n        \"ConfigOnly\": false,\n        \"Options\": {\n            \"com.docker.network.enable_ipv4\": \"true\",\n            \"com.docker.network.enable_ipv6\": \"false\"\n        },\n        \"Labels\": {},\n        \"Containers\": {\n            \"2179bf5f710f522d63e07d53a284b803b4ea9d359b4d0f915623db085bfe9b96\": {\n                \"Name\": \"vaak-offline-20261204-model\",\n                \"EndpointID\": \"877678f713615f2f06e8766bc447c445f0e6329ea6a0067214a330771bf3f2f1\",\n                \"MacAddress\": \"c2:2e:eb:18:5a:ad\",\n                \"IPv4Address\": \"172.20.0.2/16\",\n                \"IPv6Address\": \"\"\n            },\n            \"9fdf739d5147ec7b6ac8349b7d66e510fbf4ca9eafb815e23520458d3c15f282\": {\n                \"Name\": \"vaak-offline-20261204-app\",\n                \"EndpointID\": \"93f10e60de2f6072681c342c5dadf4c98abede0e5b04445e7f920e190839349d\",\n                \"MacAddress\": \"52:00:f8:2d:f1:e1\",\n                \"IPv4Address\": \"172.20.0.3/16\",\n                \"IPv6Address\": \"\"\n            }\n        },\n        \"Status\": {\n            \"IPAM\": {\n                \"Subnets\": {\n                    \"172.20.0.0/16\": {\n                        \"IPsInUse\": 5,\n                        \"DynamicIPsAvailable\": 65531\n                    }\n                }\n            }\n        }\n    }\n]\n",
+    "stderr": "",
+    "start_ns": 45644291239800,
+    "end_ns": 45644602115100
+  },
+  {
+    "command": [
+      "docker",
+      "inspect",
+      "--format",
+      "{{.Image}} {{json .NetworkSettings.Networks}}",
+      "vaak-offline-20261204-app"
+    ],
+    "exit_code": 0,
+    "stdout": "sha256:b912615d3409ddab955adf1fa011b99fce69d1d5d48a532a22072fb492fd126e {\"vaak-offline-20261204-internal\":{\"IPAMConfig\":null,\"Links\":null,\"Aliases\":null,\"DriverOpts\":null,\"GwPriority\":0,\"NetworkID\":\"b14bcee4fca3813421dfdca4767f2a1a80af3561537ca1e9c685dcf9dac76629\",\"EndpointID\":\"93f10e60de2f6072681c342c5dadf4c98abede0e5b04445e7f920e190839349d\",\"Gateway\":\"\",\"IPAddress\":\"172.20.0.3\",\"MacAddress\":\"52:00:f8:2d:f1:e1\",\"IPPrefixLen\":16,\"IPv6Gateway\":\"\",\"GlobalIPv6Address\":\"\",\"GlobalIPv6PrefixLen\":0,\"DNSNames\":[\"vaak-offline-20261204-app\",\"9fdf739d5147\"]}}\n",
+    "stderr": "",
+    "start_ns": 45653194666500,
+    "end_ns": 45656537505500
+  },
+  {
+    "command": [
+      "docker",
+      "inspect",
+      "--format",
+      "{{.Image}} {{json .NetworkSettings.Networks}}",
+      "vaak-offline-20261204-model"
+    ],
+    "exit_code": 0,
+    "stdout": "sha256:1cabd20e1762a7a8444bf4a7110b346d923cd77ab6c97c984434140638c913ec {\"vaak-offline-20261204-internal\":{\"IPAMConfig\":null,\"Links\":null,\"Aliases\":[\"ollama\"],\"DriverOpts\":null,\"GwPriority\":0,\"NetworkID\":\"b14bcee4fca3813421dfdca4767f2a1a80af3561537ca1e9c685dcf9dac76629\",\"EndpointID\":\"877678f713615f2f06e8766bc447c445f0e6329ea6a0067214a330771bf3f2f1\",\"Gateway\":\"\",\"IPAddress\":\"172.20.0.2\",\"MacAddress\":\"c2:2e:eb:18:5a:ad\",\"IPPrefixLen\":16,\"IPv6Gateway\":\"\",\"GlobalIPv6Address\":\"\",\"GlobalIPv6PrefixLen\":0,\"DNSNames\":[\"vaak-offline-20261204-model\",\"ollama\",\"2179bf5f710f\"]}}\n",
+    "stderr": "",
+    "start_ns": 45666293462900,
+    "end_ns": 45669637078900
+  },
+  {
+    "command": [
+      "docker",
+      "exec",
+      "vaak-offline-20261204-app",
+      "python",
+      "-c",
+      "import json,socket; s=socket.socket(); s.settimeout(3); result=s.connect_ex(('1.1.1.1',80)); print(json.dumps({'external_ip':'1.1.1.1','port':80,'connect_ex':result,'connected':result==0})); s.close(); raise SystemExit(1 if result==0 else 0)"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"external_ip\": \"1.1.1.1\", \"port\": 80, \"connect_ex\": 101, \"connected\": false}\n",
+    "stderr": "",
+    "start_ns": 45679252227900,
+    "end_ns": 45682908017200
+  },
+  {
+    "command": [
+      "docker",
+      "logs",
+      "--tail",
+      "120",
+      "vaak-offline-20261204-model"
+    ],
+    "exit_code": 0,
+    "stdout": "Couldn't find '/root/.ollama/id_ed25519'. Generating new private key.\nYour new public key is: \n\nssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBQ/MdYNz4VwmggiqU2IuoOh4gUTvTymaa5z5Cx5MDbQ\n\n[GIN] 2026/12/04 - 15:38:37 | 200 |    1.15s |      172.20.0.3 | GET      \"/api/tags\"\n",
+    "stderr": "time=2026-12-04T15:37:53.670Z level=INFO source=routes.go:2484 msg=\"server config\" env=\"map[CUDA_VISIBLE_DEVICES: GGML_VK_VISIBLE_DEVICES: GPU_DEVICE_ORDINAL: HIP_VISIBLE_DEVICES: HSA_OVERRIDE_GFX_VERSION: HTTPS_PROXY: HTTP_PROXY: LLAMA_ARG_FIT: LLAMA_ARG_FIT_TARGET: NO_PROXY: OLLAMA_CONTEXT_LENGTH:0 OLLAMA_CREATE_REMOTE:false OLLAMA_DEBUG:INFO OLLAMA_DEBUG_LOG_REQUESTS:false OLLAMA_EDITOR: OLLAMA_FLASH_ATTENTION:false OLLAMA_GO_TEMPLATE:true OLLAMA_GPU_OVERHEAD:0 OLLAMA_HOST:http://0.0.0.0:11434 OLLAMA_IGPU_ENABLE: OLLAMA_KEEP_ALIVE:5m0s OLLAMA_KV_CACHE_TYPE: OLLAMA_LLM_LIBRARY: OLLAMA_LOAD_TIMEOUT:5m0s OLLAMA_MAX_LOADED_MODELS:0 OLLAMA_MAX_QUEUE:512 OLLAMA_MAX_TRANSFER_STREAMS:4 OLLAMA_MODELS:/root/.ollama/models OLLAMA_NOHISTORY:false OLLAMA_NOPRUNE:false OLLAMA_NO_CLOUD:false OLLAMA_NUM_PARALLEL:0 OLLAMA_ORIGINS:[http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 https://127.0.0.1 http://127.0.0.1:* https://127.0.0.1:* http://0.0.0.0 https://0.0.0.0 http://0.0.0.0:* https://0.0.0.0:* app://* file://* tauri://* vscode-webview://* vscode-file://*] OLLAMA_REMOTES:[ollama.com] OLLAMA_SCHED_SPREAD:false OLLAMA_VULKAN:true ROCR_VISIBLE_DEVICES: http_proxy: https_proxy: no_proxy:]\"\ntime=2026-12-04T15:37:53.672Z level=INFO source=routes.go:2486 msg=\"Ollama cloud disabled: false\"\ntime=2026-12-04T15:37:54.190Z level=INFO source=images.go:1033 msg=\"total blobs: 11\"\ntime=2026-12-04T15:37:54.602Z level=INFO source=images.go:1042 msg=\"total unused blobs removed: 0\"\ntime=2026-12-04T15:37:54.872Z level=INFO source=routes.go:2546 msg=\"Listening on [::]:11434 (version 0.40.18)\"\ntime=2026-12-04T15:37:54.889Z level=INFO source=runner.go:60 msg=\"discovering available GPUs...\"\ntime=2026-12-04T15:37:54.894Z level=WARN source=model_recommendations.go:168 msg=\"model recommendations refresh failed\" error=\"Get \\\"https://ollama.com/api/experimental/model-recommendations?ts=1796398674\\\": dial tcp: lookup ollama.com on 127.0.0.11:53: server misbehaving\"\ntime=2026-12-04T15:37:54.894Z level=INFO source=model_recommendations.go:177 msg=\"model recommendations cache sleep scheduled\" wait=5m26.099731375s consecutive_failures=1\ntime=2026-12-04T15:37:54.894Z level=WARN source=model_show_cache.go:144 msg=\"model show cloud cache hydration failed\" error=\"Get \\\"https://ollama.com:443/api/tags?ts=1796398674\\\": dial tcp: lookup ollama.com on 127.0.0.11:53: server misbehaving\"\ntime=2026-12-04T15:38:17.647Z level=INFO source=types.go:32 msg=\"inference compute\" id=0 filter_id=0 library=CUDA compute=8.6 name=CUDA0 description=\"NVIDIA GeForce RTX 3050 Laptop GPU\" libdirs=ollama,cuda_v12 driver=12.7 pci_id=0000:01:00.0 type=discrete total=\"4.0 GiB\" available=\"3.2 GiB\"\ntime=2026-12-04T15:38:17.648Z level=INFO source=routes.go:2596 msg=\"vram-based default context\" total_vram=\"4.0 GiB\" default_num_ctx=4096\n",
+    "start_ns": 45692220230700,
+    "end_ns": 45695416592000
+  },
+  {
+    "command": [
+      "docker",
+      "stop",
+      "vaak-offline-20261204-model"
+    ],
+    "exit_code": 0,
+    "stdout": "vaak-offline-20261204-model\n",
+    "stderr": "",
+    "start_ns": 45700843312100,
+    "end_ns": 45701556680600
+  },
+  {
+    "command": [
+      "docker",
+      "logs",
+      "--tail",
+      "120",
+      "vaak-offline-20261204-app"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "2026-12-04 15:38:36.717 | INFO     | vaak.agent:build_agent:511 - Building vaak agent\u00e2\u20ac\u00a6\n2026-12-04 15:38:37.945 | INFO     | vaak.stt.moonshine:__init__:32 - Loading Moonshine STT model\u00e2\u20ac\u00a6\n",
+    "start_ns": 45707085496100,
+    "end_ns": 45710214683900
+  },
+  {
+    "command": [
+      "docker",
+      "stop",
+      "vaak-offline-20261204-app"
+    ],
+    "exit_code": 0,
+    "stdout": "vaak-offline-20261204-app\n",
+    "stderr": "",
+    "start_ns": 45715288310300,
+    "end_ns": 45717293982200
+  }
+]

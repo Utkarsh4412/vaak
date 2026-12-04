@@ -1,0 +1,83 @@
+{
+  "attempted_pairs": 3,
+  "qualified_cancellations": 3,
+  "target_stop_ms": 1000,
+  "target_met_pairs": 3,
+  "right_censored_interrupts": 0,
+  "error_or_missing_pairs": 0,
+  "underflow_pairs": 0,
+  "pairs": [
+    {
+      "repeat": 0,
+      "control": {
+        "status": "observed",
+        "last_observed_activity_ms": 5992.399166,
+        "observed_stop_ms": null,
+        "right_censored": true,
+        "silent_tail_ms": 7.600834,
+        "underflows": 0
+      },
+      "interrupt": {
+        "status": "observed",
+        "last_observed_activity_ms": 911.214332,
+        "observed_stop_ms": 911.214332,
+        "right_censored": false,
+        "silent_tail_ms": 5088.785668,
+        "underflows": 0
+      },
+      "earlier_than_control_lower_bound_ms": 5081.184834,
+      "qualified_cancellation": true,
+      "meets_target": true
+    },
+    {
+      "repeat": 1,
+      "control": {
+        "status": "observed",
+        "last_observed_activity_ms": 5982.954232,
+        "observed_stop_ms": null,
+        "right_censored": true,
+        "silent_tail_ms": 17.045768,
+        "underflows": 0
+      },
+      "interrupt": {
+        "status": "observed",
+        "last_observed_activity_ms": 897.716566,
+        "observed_stop_ms": 897.716566,
+        "right_censored": false,
+        "silent_tail_ms": 5102.283434,
+        "underflows": 0
+      },
+      "earlier_than_control_lower_bound_ms": 5085.237666,
+      "qualified_cancellation": true,
+      "meets_target": true
+    },
+    {
+      "repeat": 2,
+      "control": {
+        "status": "observed",
+        "last_observed_activity_ms": 5988.335132,
+        "observed_stop_ms": null,
+        "right_censored": true,
+        "silent_tail_ms": 11.664868,
+        "underflows": 0
+      },
+      "interrupt": {
+        "status": "observed",
+        "last_observed_activity_ms": 704.043699,
+        "observed_stop_ms": 704.043699,
+        "right_censored": false,
+        "silent_tail_ms": 5295.956301,
+        "underflows": 0
+      },
+      "earlier_than_control_lower_bound_ms": 5284.291433,
+      "qualified_cancellation": true,
+      "meets_target": true
+    }
+  ],
+  "p50_ms": 897.716566,
+  "p95_ms": 909.8645554,
+  "min_ms": 704.043699,
+  "max_ms": 911.214332,
+  "statistic_scope": "qualified matched cancellations only, all errors/censoring separately counted; one development interrupt clip repeated; PortAudio DAC timestamp boundary, no acoustic microphone loopback",
+  "censoring": "last active sample is a lower bound when no >=300 ms silent tail is observed; never report observation-window end as actual stop"
+}

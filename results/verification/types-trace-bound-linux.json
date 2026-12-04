@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-04T15:27:32.201798+00:00",
+  "commit": "04385d5c7f02045d7688db800190bec6c87e46a1",
+  "dirty": " M benchmarks/run_latency.py\n M results/free-space.jsonl\n M tests/integration/test_barge_in.py\n M vaak/agent.py\n M vaak/tracing.py\n?? benchmarks/render_replay.py\n?? results/verification/format-trace-binding-20261204.json\n?? results/verification/lint-trace-binding-20261204.json\n?? results/verification/tests-trace-binding-20261204.json\n?? results/verification/types-trace-binding-20261204.json\n?? results/verification/types-trace-bound-win32.json\n?? tests/unit/test_audio_trace_binding.py\n",
+  "command": [
+    "D:\\Local-Voice-AI-Agent\\.venv\\Scripts\\python.exe",
+    "-m",
+    "mypy",
+    "--platform",
+    "linux",
+    "vaak"
+  ],
+  "exit_code": 0,
+  "output": "Success: no issues found in 22 source files\n"
+}

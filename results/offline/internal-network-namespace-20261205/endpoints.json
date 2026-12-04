@@ -1,0 +1,75 @@
+{
+  "health": {
+    "status": 200,
+    "body": {
+      "status": "ok"
+    }
+  },
+  "ready": {
+    "status": 200,
+    "body": {
+      "status": "ready"
+    }
+  },
+  "configuration": {
+    "status": 200,
+    "body": {
+      "language": "en",
+      "llm_error_reply": "I'm having trouble thinking right now. Please try again later.",
+      "stt": {
+        "backend": "moonshine",
+        "faster_whisper_model": "small",
+        "faster_whisper_compute_type": "int8"
+      },
+      "llm": {
+        "model": "llama3.2:1b",
+        "max_tokens": 60,
+        "temperature": 0.0,
+        "top_p": 0.9,
+        "keep_alive": "10m",
+        "ollama_host": "http://ollama:11434"
+      },
+      "tts": {
+        "voice": null,
+        "speed": 1.0,
+        "skip_voice_check": false
+      },
+      "memory": {
+        "memory_turns": 4,
+        "summarize_threshold": 6
+      },
+      "host": "0.0.0.0",
+      "port": 7860,
+      "share": false,
+      "phone": false,
+      "log_level": "INFO",
+      "vad_threshold": 0.5,
+      "min_silence_ms": 500,
+      "max_concurrent_sessions": 4,
+      "audit_log": false,
+      "runtime": {
+        "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+        "monotonic_clock": "clock_gettime(CLOCK_MONOTONIC)"
+      },
+      "model_info": {
+        "stt": {
+          "model": "UsefulSensors/moonshine/onnx/merged/base/float",
+          "providers": [
+            "CPUExecutionProvider"
+          ]
+        },
+        "tts": {
+          "model_file": "kokoro-v1.0.onnx",
+          "providers": [
+            "CPUExecutionProvider"
+          ]
+        },
+        "vad": {
+          "model": "Silero v6 bundled with faster-whisper",
+          "package_version": "1.2.1",
+          "sha256": "4cbf549b8326f60f80f2536d9eefeb450a9abe83365a098031c89719f1be17d2"
+        }
+      }
+    }
+  }
+}

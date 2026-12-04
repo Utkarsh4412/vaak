@@ -1,0 +1,238 @@
+[
+  {
+    "command": [
+      "docker",
+      "info",
+      "--format",
+      "{{json .NCPU}} {{json .MemTotal}} {{json .Driver}} {{json .DockerRootDir}}"
+    ],
+    "exit_code": 0,
+    "stdout": "4 4107522048 \"overlayfs\" \"/var/lib/docker\"\n",
+    "stderr": "",
+    "start_ns": 45842764934500,
+    "end_ns": 45843352136400
+  },
+  {
+    "command": [
+      "docker",
+      "image",
+      "inspect",
+      "--format",
+      "{{.Id}} {{json .RepoDigests}}",
+      "vaak:local"
+    ],
+    "exit_code": 0,
+    "stdout": "sha256:b912615d3409ddab955adf1fa011b99fce69d1d5d48a532a22072fb492fd126e [\"vaak@sha256:b912615d3409ddab955adf1fa011b99fce69d1d5d48a532a22072fb492fd126e\"]\n",
+    "stderr": "",
+    "start_ns": 45848148679600,
+    "end_ns": 45848366616000
+  },
+  {
+    "command": [
+      "docker",
+      "image",
+      "inspect",
+      "--format",
+      "{{.Id}} {{json .RepoDigests}}",
+      "ollama/ollama:0.40.18"
+    ],
+    "exit_code": 0,
+    "stdout": "sha256:1cabd20e1762a7a8444bf4a7110b346d923cd77ab6c97c984434140638c913ec [\"ollama/ollama@sha256:1cabd20e1762a7a8444bf4a7110b346d923cd77ab6c97c984434140638c913ec\"]\n",
+    "stderr": "",
+    "start_ns": 45853058630500,
+    "end_ns": 45853200940100
+  },
+  {
+    "command": [
+      "docker",
+      "network",
+      "create",
+      "--internal",
+      "vaak-offline-ready-20261204-internal"
+    ],
+    "exit_code": 0,
+    "stdout": "75386ab43a9c2914e4e2052ca9dfb73b4a5253e7e59ac9e829119b5991acedd0\n",
+    "stderr": "",
+    "start_ns": 45857641702600,
+    "end_ns": 45857759797600
+  },
+  {
+    "command": [
+      "docker",
+      "run",
+      "--pull=never",
+      "-d",
+      "--name",
+      "vaak-offline-ready-20261204-model",
+      "--network",
+      "vaak-offline-ready-20261204-internal",
+      "--network-alias",
+      "ollama",
+      "--gpus",
+      "all",
+      "-p",
+      "11437:11434",
+      "-e",
+      "OLLAMA_HOST=0.0.0.0:11434",
+      "-v",
+      "D:/.ollama/models:/root/.ollama/models",
+      "ollama/ollama:0.40.18"
+    ],
+    "exit_code": 0,
+    "stdout": "06d08b9af11b04916aba7466ef31c5ed710b9530d20e9ed48f9d4b38b924ce55\n",
+    "stderr": "",
+    "start_ns": 45860776193900,
+    "end_ns": 45862860137200
+  },
+  {
+    "command": [
+      "docker",
+      "run",
+      "--pull=never",
+      "-d",
+      "--name",
+      "vaak-offline-ready-20261204-app",
+      "--network",
+      "vaak-offline-ready-20261204-internal",
+      "-p",
+      "7862:7860",
+      "-e",
+      "VAAK_LLM_HOST=http://ollama:11434",
+      "-e",
+      "HF_HOME=/data/hf",
+      "-e",
+      "HF_HUB_OFFLINE=1",
+      "-e",
+      "GRADIO_ANALYTICS_ENABLED=False",
+      "-v",
+      "D:/vaak-data/cache/huggingface:/data/hf",
+      "-v",
+      "D:/vaak-data/cache/docker-runtime:/data/cache",
+      "-v",
+      "D:\\Local-Voice-AI-Agent\\vaak:/app/vaak:ro",
+      "vaak:local",
+      "python",
+      "-m",
+      "vaak.cli",
+      "--server-name",
+      "0.0.0.0",
+      "--max-tokens",
+      "60",
+      "--temperature",
+      "0"
+    ],
+    "exit_code": 0,
+    "stdout": "9d7fbb57fd40ac892e6e3fd7a6de77f9d27d182d35cda5c07e23fe1477c77e42\n",
+    "stderr": "",
+    "start_ns": 45868284831800,
+    "end_ns": 45869188512500
+  },
+  {
+    "command": [
+      "docker",
+      "network",
+      "inspect",
+      "vaak-offline-ready-20261204-internal"
+    ],
+    "exit_code": 0,
+    "stdout": "[\n    {\n        \"Name\": \"vaak-offline-ready-20261204-internal\",\n        \"Id\": \"75386ab43a9c2914e4e2052ca9dfb73b4a5253e7e59ac9e829119b5991acedd0\",\n        \"Created\": \"2026-12-04T15:42:19.193419605Z\",\n        \"Scope\": \"local\",\n        \"Driver\": \"bridge\",\n        \"EnableIPv4\": true,\n        \"EnableIPv6\": false,\n        \"IPAM\": {\n            \"Driver\": \"default\",\n            \"Options\": {},\n            \"Config\": [\n                {\n                    \"Subnet\": \"172.21.0.0/16\",\n                    \"Gateway\": \"172.21.0.1\"\n                }\n            ]\n        },\n        \"Internal\": true,\n        \"Attachable\": false,\n        \"Ingress\": false,\n        \"ConfigFrom\": {\n            \"Network\": \"\"\n        },\n        \"ConfigOnly\": false,\n        \"Options\": {\n            \"com.docker.network.enable_ipv4\": \"true\",\n            \"com.docker.network.enable_ipv6\": \"false\"\n        },\n        \"Labels\": {},\n        \"Containers\": {\n            \"06d08b9af11b04916aba7466ef31c5ed710b9530d20e9ed48f9d4b38b924ce55\": {\n                \"Name\": \"vaak-offline-ready-20261204-model\",\n                \"EndpointID\": \"2442cb92f1ca6b18bc84ab3a33b9ae570af68829549e6cdf3eeb9fc6dd0f212a\",\n                \"MacAddress\": \"26:7c:45:59:e3:d2\",\n                \"IPv4Address\": \"172.21.0.2/16\",\n                \"IPv6Address\": \"\"\n            },\n            \"9d7fbb57fd40ac892e6e3fd7a6de77f9d27d182d35cda5c07e23fe1477c77e42\": {\n                \"Name\": \"vaak-offline-ready-20261204-app\",\n                \"EndpointID\": \"3c3978c16598c71287ce0d827c3a36bccd2fbbaf5a2b5d5dc0439969348fd3c5\",\n                \"MacAddress\": \"92:ca:0b:9a:47:71\",\n                \"IPv4Address\": \"172.21.0.3/16\",\n                \"IPv6Address\": \"\"\n            }\n        },\n        \"Status\": {\n            \"IPAM\": {\n                \"Subnets\": {\n                    \"172.21.0.0/16\": {\n                        \"IPsInUse\": 5,\n                        \"DynamicIPsAvailable\": 65531\n                    }\n                }\n            }\n        }\n    }\n]\n",
+    "stderr": "",
+    "start_ns": 46047234029700,
+    "end_ns": 46047420299200
+  },
+  {
+    "command": [
+      "docker",
+      "inspect",
+      "--format",
+      "{{.Image}} {{json .NetworkSettings.Networks}}",
+      "vaak-offline-ready-20261204-app"
+    ],
+    "exit_code": 0,
+    "stdout": "sha256:b912615d3409ddab955adf1fa011b99fce69d1d5d48a532a22072fb492fd126e {\"vaak-offline-ready-20261204-internal\":{\"IPAMConfig\":null,\"Links\":null,\"Aliases\":null,\"DriverOpts\":null,\"GwPriority\":0,\"NetworkID\":\"75386ab43a9c2914e4e2052ca9dfb73b4a5253e7e59ac9e829119b5991acedd0\",\"EndpointID\":\"3c3978c16598c71287ce0d827c3a36bccd2fbbaf5a2b5d5dc0439969348fd3c5\",\"Gateway\":\"\",\"IPAddress\":\"172.21.0.3\",\"MacAddress\":\"92:ca:0b:9a:47:71\",\"IPPrefixLen\":16,\"IPv6Gateway\":\"\",\"GlobalIPv6Address\":\"\",\"GlobalIPv6PrefixLen\":0,\"DNSNames\":[\"vaak-offline-ready-20261204-app\",\"9d7fbb57fd40\"]}}\n",
+    "stderr": "",
+    "start_ns": 46053711987800,
+    "end_ns": 46056891875700
+  },
+  {
+    "command": [
+      "docker",
+      "inspect",
+      "--format",
+      "{{.Image}} {{json .NetworkSettings.Networks}}",
+      "vaak-offline-ready-20261204-model"
+    ],
+    "exit_code": 0,
+    "stdout": "sha256:1cabd20e1762a7a8444bf4a7110b346d923cd77ab6c97c984434140638c913ec {\"vaak-offline-ready-20261204-internal\":{\"IPAMConfig\":null,\"Links\":null,\"Aliases\":[\"ollama\"],\"DriverOpts\":null,\"GwPriority\":0,\"NetworkID\":\"75386ab43a9c2914e4e2052ca9dfb73b4a5253e7e59ac9e829119b5991acedd0\",\"EndpointID\":\"2442cb92f1ca6b18bc84ab3a33b9ae570af68829549e6cdf3eeb9fc6dd0f212a\",\"Gateway\":\"\",\"IPAddress\":\"172.21.0.2\",\"MacAddress\":\"26:7c:45:59:e3:d2\",\"IPPrefixLen\":16,\"IPv6Gateway\":\"\",\"GlobalIPv6Address\":\"\",\"GlobalIPv6PrefixLen\":0,\"DNSNames\":[\"vaak-offline-ready-20261204-model\",\"ollama\",\"06d08b9af11b\"]}}\n",
+    "stderr": "",
+    "start_ns": 46062472993600,
+    "end_ns": 46065603658500
+  },
+  {
+    "command": [
+      "docker",
+      "exec",
+      "vaak-offline-ready-20261204-app",
+      "python",
+      "-c",
+      "import json,socket; s=socket.socket(); s.settimeout(3); result=s.connect_ex(('1.1.1.1',80)); print(json.dumps({'external_ip':'1.1.1.1','port':80,'connect_ex':result,'connected':result==0})); s.close(); raise SystemExit(1 if result==0 else 0)"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"external_ip\": \"1.1.1.1\", \"port\": 80, \"connect_ex\": 101, \"connected\": false}\n",
+    "stderr": "",
+    "start_ns": 46071080039200,
+    "end_ns": 46074551609900
+  },
+  {
+    "command": [
+      "docker",
+      "logs",
+      "--tail",
+      "120",
+      "vaak-offline-ready-20261204-model"
+    ],
+    "exit_code": 0,
+    "stdout": "[GIN] 2026/12/04 - 15:45:04 | 200 |   36.61s |      172.21.0.3 | POST     \"/api/chat\"\n[GIN] 2026/12/04 - 15:45:26 | 200 | 828.99ms |      172.21.0.3 | GET      \"/api/tags\"\n[GIN] 2026/12/04 - 15:45:37 | 200 | 868.16ms |      172.21.0.3 | GET      \"/api/tags\"\n[GIN] 2026/12/04 - 15:45:48 | 200 | 838.94ms |      172.21.0.3 | GET      \"/api/tags\"\n[GIN] 2026/12/04 - 15:45:59 | 200 | 834.86ms |      172.21.0.3 | GET      \"/api/tags\"\n",
+    "stderr": "print_info: rope type             = 0\nprint_info: rope scaling          = linear\nprint_info: freq_base_train       = 500000.0\nprint_info: freq_scale_train      = 1\nprint_info: n_ctx_orig_yarn       = 131072\nprint_info: rope_yarn_log_mul     = 0.0000\nprint_info: rope_finetuned        = unknown\nprint_info: model type            = 1B\nprint_info: model params          = 1.24 B\nprint_info: general.name          = Llama 3.2 1B Instruct\nprint_info: vocab type            = BPE\nprint_info: n_vocab               = 128256\nprint_info: n_merges              = 280147\nprint_info: BOS token             = 128000 '<|begin_of_text|>'\nprint_info: EOS token             = 128009 '<|eot_id|>'\nprint_info: EOT token             = 128001 '<|end_of_text|>'\nprint_info: EOM token             = 128008 '<|eom_id|>'\nprint_info: LF token              = 198 '\u00c4\u0160'\nprint_info: EOG token             = 128001 '<|end_of_text|>'\nprint_info: EOG token             = 128008 '<|eom_id|>'\nprint_info: EOG token             = 128009 '<|eot_id|>'\nprint_info: max token length      = 256\nload_tensors: loading model tensors, this can take a while... (load_mode = none)\nload_tensors: offloading output layer to GPU\nload_tensors: offloading 15 repeating layers to GPU\nload_tensors: offloaded 17/17 layers to GPU\nload_tensors:        CUDA0 model buffer size =  1252.41 MiB\nload_tensors:    CUDA_Host model buffer size =   266.16 MiB\ncmn  common_init_: added <|end_of_text|> logit bias = -inf\ncmn  common_init_: added <|eom_id|> logit bias = -inf\ncmn  common_init_: added <|eot_id|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max             = 1\nllama_context: n_ctx                 = 4096\nllama_context: n_ctx_seq             = 4096\nllama_context: n_batch               = 512\nllama_context: n_ubatch              = 512\nllama_context: causal_attn           = 1\nllama_context: flash_attn            = auto\nllama_context: kv_unified            = false\nllama_context: freq_base             = 500000.0\nllama_context: freq_scale            = 1\nllama_context: n_rs_seq              = 0\nllama_context: n_outputs_max         = 1\nllama_context: n_outputs_max_per_seq = 1\nllama_context: n_ctx_seq (4096) < n_ctx_train (131072) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.49 MiB\nllama_kv_cache:      CUDA0 KV buffer size =   128.00 MiB\nllama_kv_cache: size =  128.00 MiB (  4096 cells,  16 layers,  1/1 seqs), K (f16):   64.00 MiB, V (f16):   64.00 MiB\nllama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 64\nllama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 64\nsched_reserve: reserving ...\nresolve_fused_ops: Flash Attention enabled\nresolve_fused_ops: resolving fused DeepSeek V4 HC support:\nresolve_fused_ops: fused DeepSeek V4 HC pre enabled\nresolve_fused_ops: fused DeepSeek V4 HC comb enabled\nresolve_fused_ops: fused DeepSeek V4 HC post enabled\nsched_reserve:      CUDA0 compute buffer size =    68.01 MiB\nsched_reserve:  CUDA_Host compute buffer size =    20.02 MiB\nsched_reserve: graph: nodes = 505, splits = 2, input objects = 4, input tensors = 9\nsched_reserve: reserve took 77.40 ms, sched copies = 1\ncmn          init: llama threadpool init, n_threads = 2\ncmn  common_init_: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nsrv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'\nspec common_specu: no implementations specified for speculative decoding\nslot   load_model: id  0 | task -1 | new slot, n_ctx = 4096\nsrv    load_model: prompt cache is enabled, size limit: 8192 MiB\nsrv    load_model: use `--cache-ram 0` to disable the prompt cache\nsrv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391\nsrv    load_model: context checkpoints enabled, max = 32, min spacing = 8192\nsrv          init: idle slots will be saved to prompt cache upon starting a new task\nsrv          init: init: chat template, example_format: '<|im_start|>system\nYou are a helpful assistant<|im_end|>\n<|im_start|>user\nHello<|im_end|>\n<|im_start|>assistant\nHi there<|im_end|>\n<|im_start|>user\nHow are you?<|im_end|>\n<|im_start|>assistant\n'\nsrv          init: init: chat template, thinking = 0\nsrv          init: preserve_reasoning kwarg: not supported by template\nsrv  server_run_i: model loaded\nsrv  server_on_li: listening on http://127.0.0.1:44069\nsrv  update_slots: all slots are idle\ntime=2026-12-04T15:45:04.757Z level=INFO source=llama_server.go:1467 msg=\"llama-server started in 32.83 seconds\"\ntime=2026-12-04T15:45:04.758Z level=INFO source=images.go:431 msg=\"template selection\" model=registry.ollama.ai/library/llama3.2:1b selected=go_template renderer=\"\" parser=\"\" go_template=\"[completion tools]\" chat_template=\"[tools completion]\" harmony=null renderer_parser=null\ntime=2026-12-04T15:45:04.758Z level=INFO source=sched.go:779 msg=\"loaded runners\" count=1\ntime=2026-12-04T15:45:04.758Z level=INFO source=llama_server.go:1400 msg=\"waiting for llama-server to start responding\"\ntime=2026-12-04T15:45:04.758Z level=INFO source=llama_server.go:1467 msg=\"llama-server started in 32.83 seconds\"\nsrv  server_strea: conv_id= (empty=1)\nslot       select: id  0 | task -1 |  - skipping, slot is empty\nslot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1\nsrv  update_promp: updating prompt cache\nsrv          load:  - looking for better prompt, base f_keep = -1.000, f_sim = 0.000\nsrv        update:  - cache state: 0 prompts, 0.000 MiB (limits: 8192.000 MiB, 4096 tokens, 8589934592 est)\nsrv  update_promp: prompt cache update took 0.01 ms\nslot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist \nslot launch_slot_: id  0 | task -1 | sampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64\n\ttop_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.800\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nslot launch_slot_: id  0 | task 0 | processing task, is_child = 0\nslot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 26\nslot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)\nslot init_sampler: id  0 | task 0 | init sampler, took 0.01 ms, tokens: text = 26, total = 26\nslot print_timing: id  0 | task 0 | prompt eval time =     153.66 ms /    26 tokens (    5.91 ms per token,   169.21 tokens per second)\nslot print_timing: id  0 | task 0 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token,     0.00 tokens per second)\nslot print_timing: id  0 | task 0 |       total time =     153.66 ms /    27 tokens\nslot print_timing: id  0 | task 0 |    graphs reused =          1\nslot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)\nslot      release: id  0 | task 0 | stop processing: n_tokens = 26, truncated = 0\nsrv  update_slots: all slots are idle\n",
+    "start_ns": 46082658975400,
+    "end_ns": 46085866831200
+  },
+  {
+    "command": [
+      "docker",
+      "stop",
+      "vaak-offline-ready-20261204-model"
+    ],
+    "exit_code": 0,
+    "stdout": "vaak-offline-ready-20261204-model\n",
+    "stderr": "",
+    "start_ns": 46091258699100,
+    "end_ns": 46092974628700
+  },
+  {
+    "command": [
+      "docker",
+      "logs",
+      "--tail",
+      "120",
+      "vaak-offline-ready-20261204-app"
+    ],
+    "exit_code": 0,
+    "stdout": "\u001b[32mINFO\u001b[0m:\t  Warming up STT model.\n\u001b[32mINFO\u001b[0m:\t  STT model warmed up.\n\u001b[32mINFO\u001b[0m:\t  Visit \u001b[36mhttps://fastrtc.org/userguide/api/\u001b[0m for WebRTC or Websocket API docs.\nINFO:     127.0.0.1:37312 - \"GET /ready HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:48794 - \"GET /ready HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:32840 - \"GET /ready HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:51634 - \"GET /ready HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:44724 - \"GET /ready HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:54882 - \"GET /ready HTTP/1.1\" 503 Service Unavailable\n",
+    "stderr": "2026-12-04 15:42:53.722 | INFO     | vaak.agent:build_agent:511 - Building vaak agent\u00e2\u20ac\u00a6\n2026-12-04 15:42:54.601 | INFO     | vaak.stt.moonshine:__init__:32 - Loading Moonshine STT model\u00e2\u20ac\u00a6\n2026-12-04 15:44:28.049 | INFO     | vaak.stt.moonshine:__init__:38 - Moonshine STT model loaded.\n2026-12-04 15:44:28.050 | INFO     | vaak.stt.moonshine:warmup:78 - Warming up Moonshine STT\u00e2\u20ac\u00a6\n2026-12-04 15:44:28.231 | INFO     | vaak.stt.moonshine:warmup:81 - Moonshine STT warmed up.\n2026-12-04 15:44:28.303 | INFO     | vaak.llm.ollama:warmup:146 - Warming up OllamaLLM model 'llama3.2:1b'\u00e2\u20ac\u00a6\n2026-12-04 15:45:04.927 | INFO     | vaak.llm.ollama:warmup:154 - OllamaLLM 'llama3.2:1b' warm-up complete.\n2026-12-04 15:45:04.927 | INFO     | vaak.tts.kokoro:__init__:103 - Loading Kokoro TTS model\u00e2\u20ac\u00a6\n2026-12-04 15:45:13.744 | INFO     | vaak.tts.kokoro:__init__:113 - Kokoro TTS loaded. 54 voices available.\n2026-12-04 15:45:13.744 | INFO     | vaak.tts.kokoro:warmup:210 - Warming up Kokoro TTS\u00e2\u20ac\u00a6\n2026-12-04 15:45:15.210 | INFO     | vaak.tts.kokoro:warmup:213 - Kokoro TTS warmed up.\n2026-12-04 15:45:15.210 | INFO     | vaak.agent:build_agent:552 - vaak agent ready.\n2026-12-04 15:45:15.481 | INFO     | __main__:main:146 - Starting web interface on 0.0.0.0:7860 \u00e2\u20ac\u00a6\nINFO:     Started server process [1]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     Uvicorn running on http://0.0.0.0:7860 (Press CTRL+C to quit)\n",
+    "start_ns": 46098641664900,
+    "end_ns": 46101781292900
+  },
+  {
+    "command": [
+      "docker",
+      "stop",
+      "vaak-offline-ready-20261204-app"
+    ],
+    "exit_code": 0,
+    "stdout": "vaak-offline-ready-20261204-app\n",
+    "stderr": "",
+    "start_ns": 46107385177200,
+    "end_ns": 46109454870500
+  }
+]

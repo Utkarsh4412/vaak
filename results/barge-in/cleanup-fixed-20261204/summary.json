@@ -1,0 +1,35 @@
+{
+  "attempted_pairs": 3,
+  "qualified_cancellations": 3,
+  "target_stop_ms": 1000,
+  "pairs": [
+    {
+      "repeat": 0,
+      "control_stop_ms": 6012.513065,
+      "interrupted_stop_ms": 5201.748765,
+      "earlier_than_control_ms": 810.7642999999998,
+      "qualified_cancellation": true,
+      "meets_target": false
+    },
+    {
+      "repeat": 1,
+      "control_stop_ms": 6001.483832,
+      "interrupted_stop_ms": 5619.848866,
+      "earlier_than_control_ms": 381.6349659999996,
+      "qualified_cancellation": true,
+      "meets_target": false
+    },
+    {
+      "repeat": 2,
+      "control_stop_ms": 6016.152166,
+      "interrupted_stop_ms": 5345.774399,
+      "earlier_than_control_ms": 670.377767,
+      "qualified_cancellation": true,
+      "meets_target": false
+    }
+  ],
+  "p50_ms": 5345.774399,
+  "p95_ms": 5592.4414193,
+  "min_ms": 5201.748765,
+  "max_ms": 5619.848866
+}

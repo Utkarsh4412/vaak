@@ -1,0 +1,196 @@
+# ruff: noqa: E402
+"""Counterbalanced one-variable latency experiment on development/held-out clips."""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import json
+from pathlib import Path
+
+from vaak.runtime import checkpoint, configure_runtime
+
+configure_runtime()
+
+import numpy as np
+
+from benchmarks.evidence import provenance, server_configuration, sha256
+from benchmarks.resources import ResourceSampler, summarize_resources
+from benchmarks.run_latency import trial
+
+
+def differences(left, right, prefix=""):
+    result = []
+    if isinstance(left, dict) and isinstance(right, dict):
+        for key in sorted(set(left) | set(right)):
+            result.extend(differences(left.get(key), right.get(key), prefix + "/" + key))
+    elif left != right:
+        result.append({"field": prefix, "baseline": left, "candidate": right})
+    return result
+
+
+async def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--baseline", default="http://127.0.0.1:7860/baseline")
+    parser.add_argument("--candidate", default="http://127.0.0.1:7860/loopback")
+    parser.add_argument("--ollama-url", default="http://127.0.0.1:11434")
+    parser.add_argument("--dataset", required=True)
+    parser.add_argument("--split", choices=["validation", "test"], required=True)
+    parser.add_argument("--clips", type=int, default=3)
+    parser.add_argument("--repeats", type=int, default=3)
+    parser.add_argument("--output", required=True)
+    parser.add_argument("--audio-dir", required=True)
+    parser.add_argument("--server-pid", type=int, required=True)
+    args = parser.parse_args()
+    output, audio = Path(args.output), Path(args.audio_dir)
+    output.mkdir(parents=True, exist_ok=False)
+    audio.mkdir(parents=True, exist_ok=True)
+    dataset = json.loads(Path(args.dataset).read_text(encoding="utf8"))
+    clips = [clip for clip in dataset["clips"] if clip["split"] == args.split][: args.clips]
+    configurations = {
+        name: server_configuration(url)
+        for name, url in [("baseline", args.baseline), ("candidate", args.candidate)]
+    }
+    changes = differences(configurations["baseline"], configurations["candidate"])
+    if [change["field"] for change in changes] != ["/llm/ollama_host"]:
+        raise RuntimeError("The comparison requires exactly one configured change")
+    info = provenance(vars(args), ollama_url=args.ollama_url)
+    info.update(dataset=dataset, agent_configurations=configurations, changes=changes)
+    info["protocol"] = {
+        "bottleneck": "LLM first token is the largest measured first-release stage",
+        "hypothesis": "explicit IPv4 loopback avoids a native Windows connection delay while reaching the identical local model server",
+        "primary": "mean paired reduction in speech-end-to-first-received-audio milliseconds, with independent-clip bootstrap interval",
+        "schedule": "each clip and repeat paired; AB/BA order alternates; one warm-up per arm excluded; one active turn at a time; shared STT/TTS model objects",
+        "retention": "positive lower endpoint of paired clip-bootstrap 95% interval, no increase in failed turns, all paired output WAV hashes identical; otherwise rejected or inconclusive and keep the original default",
+        "separation": "development uses validation clips; held-out run uses later test rows never used in language evaluation or tuning; freeze configuration after development",
+        "quality_guard": "byte-identical complete received speech output across arms; this verifies unchanged output and does not assess factual response quality",
+    }
+    (output / "manifest.json").write_text(
+        json.dumps(info, indent=2, ensure_ascii=False), encoding="utf8"
+    )
+    rows, pairs = [], []
+    with ResourceSampler(output / "resources.jsonl", pid=args.server_pid):
+        for arm, url in [("baseline", args.baseline), ("candidate", args.candidate)]:
+            row = await trial(
+                url, Path(args.dataset).parent / clips[0]["file"], 60, audio, "warmup-" + arm
+            )
+            row.update(arm=arm, warmup=True)
+            rows.append(row)
+            with (output / "turns.jsonl").open("a", encoding="utf8") as stream:
+                stream.write(json.dumps(row) + "\n")
+        for repeat in range(args.repeats):
+            for index, clip in enumerate(clips):
+                pair = {}
+                order = (
+                    ["baseline", "candidate"]
+                    if (repeat + index) % 2 == 0
+                    else ["candidate", "baseline"]
+                )
+                for arm in order:
+                    checkpoint("F-" + args.split + "-" + arm, "before-heavy")
+                    name = f"repeat{repeat}-clip{index}-{arm}"
+                    try:
+                        row = await trial(
+                            getattr(args, arm),
+                            Path(args.dataset).parent / clip["file"],
+                            60,
+                            audio,
+                            name,
+                        )
+                    except Exception as exc:
+                        row = {
+                            "trial_id": name,
+                            "status": "error",
+                            "error_type": type(exc).__name__,
+                            "error": str(exc),
+                        }
+                    row.update(arm=arm, warmup=False, repeat=repeat, clip=clip, order=order)
+                    if (audio / (name + ".wav")).exists():
+                        row["output_sha256"] = sha256(audio / (name + ".wav"))
+                    pair[arm] = row
+                    rows.append(row)
+                    with (output / "turns.jsonl").open("a", encoding="utf8") as stream:
+                        stream.write(json.dumps(row) + "\n")
+                    checkpoint("F-" + args.split + "-" + arm, "after-heavy")
+                    print(name, row["status"], row.get("response_ms"), flush=True)
+                valid = all(pair[arm]["status"] == "audio_received" for arm in pair)
+                pairs.append(
+                    {
+                        "clip": clip["file"],
+                        "repeat": repeat,
+                        "valid": valid,
+                        "reduction_ms": pair["baseline"]["response_ms"]
+                        - pair["candidate"]["response_ms"]
+                        if valid
+                        else None,
+                        "same_output": valid
+                        and pair["baseline"].get("output_sha256")
+                        == pair["candidate"].get("output_sha256"),
+                    }
+                )
+    arms = {}
+    for arm in ["baseline", "candidate"]:
+        selected = [row for row in rows if row["arm"] == arm and not row["warmup"]]
+        valid = [row["response_ms"] for row in selected if row["status"] == "audio_received"]
+        ttft = [
+            row["stages"]["llm_first_token_ms"]
+            for row in selected
+            if row["status"] == "audio_received"
+        ]
+        arms[arm] = {
+            "attempted": len(selected),
+            "completed": len(valid),
+            "failed": len(selected) - len(valid),
+            "p50_ms": float(np.percentile(valid, 50)) if valid else None,
+            "p95_ms": float(np.percentile(valid, 95)) if valid else None,
+            "min_ms": min(valid) if valid else None,
+            "max_ms": max(valid) if valid else None,
+            "llm_first_token_p50_ms": float(np.percentile(ttft, 50)) if ttft else None,
+        }
+    clip_gains = [
+        float(
+            np.mean(
+                [
+                    row["reduction_ms"]
+                    for row in pairs
+                    if row["clip"] == clip["file"] and row["valid"]
+                ]
+            )
+        )
+        for clip in clips
+        if any(row["valid"] and row["clip"] == clip["file"] for row in pairs)
+    ]
+    interval = None
+    if clip_gains:
+        gains = np.asarray(clip_gains)
+        rng = np.random.default_rng(4412)
+        means = gains[rng.integers(0, len(gains), size=(2000, len(gains)))].mean(axis=1)
+        interval = [float(v) for v in np.percentile(means, [2.5, 97.5])]
+    retained = bool(
+        interval
+        and interval[0] > 0
+        and arms["candidate"]["failed"] <= arms["baseline"]["failed"]
+        and all(pair["same_output"] for pair in pairs)
+    )
+    summary = {
+        "arms": arms,
+        "pairs": pairs,
+        "independent_clips": len(clip_gains),
+        "mean_paired_reduction_ms": float(np.mean(clip_gains)) if clip_gains else None,
+        "clip_bootstrap_95_interval_ms": interval,
+        "bootstrap_draws": 2000,
+        "bootstrap_seed": 4412,
+        "all_outputs_identical": all(pair["same_output"] for pair in pairs),
+        "retain_candidate": retained,
+        "resources": summarize_resources(output / "resources.jsonl"),
+    }
+    (output / "summary.json").write_text(json.dumps(summary, indent=2))
+    print(json.dumps(summary, indent=2), flush=True)
+
+
+if __name__ == "__main__":
+    checkpoint("F-paired-latency", "start")
+    try:
+        asyncio.run(main())
+    finally:
+        checkpoint("F-paired-latency", "end")

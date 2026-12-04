@@ -25,6 +25,7 @@ def main() -> None:
     parser.add_argument("--directory", default=str(ROOT / "docs/runtime/datasets/fleurs"))
     parser.add_argument("--development-count", type=int, default=5)
     parser.add_argument("--evaluation-count", type=int, default=10)
+    parser.add_argument("--evaluation-offset", type=int, default=0)
     args = parser.parse_args()
     output = Path(args.directory)
     output.mkdir(parents=True, exist_ok=True)
@@ -45,8 +46,9 @@ def main() -> None:
                     revision=REVISION,
                     cache_dir=str(cache),
                 )
-                table = pq.read_table(parquet).slice(0, count)
-                for index, row in enumerate(table.to_pylist()):
+                offset = args.evaluation_offset if split == "test" else 0
+                table = pq.read_table(parquet).slice(offset, count)
+                for index, row in enumerate(table.to_pylist(), start=offset):
                     name = f"{language}-{split}-{index}.wav"
                     audio = row["audio"]["bytes"]
                     path = output / name
@@ -77,7 +79,8 @@ def main() -> None:
             "license": "CC-BY-4.0",
             "source": "https://huggingface.co/datasets/google/fleurs",
             "date": datetime.now(UTC).isoformat(),
-            "selection": "first rows in dataset order; validation for development and test held for evaluation",
+            "selection": "dataset order; validation first rows for development; test rows from evaluation_offset held for evaluation",
+            "evaluation_offset": args.evaluation_offset,
             "clips": clips,
         }
         (output / (language + ".json")).write_text(

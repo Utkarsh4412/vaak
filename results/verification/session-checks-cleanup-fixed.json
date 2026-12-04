@@ -1,0 +1,50 @@
+[
+  {
+    "date": "2026-12-04T14:49:05.441274+00:00",
+    "commit": "2ef2d5a7657b9846a5a2bb6343abbe9509a33f70",
+    "command": [
+      "D:\\Local-Voice-AI-Agent\\.venv\\Scripts\\python.exe",
+      "-m",
+      "benchmarks.run_barge_in",
+      "--url",
+      "http://127.0.0.1:7860/baseline",
+      "--output",
+      "results/barge-in/cleanup-fixed-20261204",
+      "--audio-dir",
+      "docs/runtime/barge-before"
+    ],
+    "exit_code": 0
+  },
+  {
+    "date": "2026-12-04T14:53:02.323505+00:00",
+    "commit": "2ef2d5a7657b9846a5a2bb6343abbe9509a33f70",
+    "command": [
+      "D:\\Local-Voice-AI-Agent\\.venv\\Scripts\\python.exe",
+      "-m",
+      "benchmarks.run_load",
+      "--url",
+      "http://127.0.0.1:7860/baseline",
+      "--output",
+      "results/load/cleanup-fixed-20261204",
+      "--audio-dir",
+      "docs/runtime/load-before",
+      "--server-pid",
+      "31472"
+    ],
+    "exit_code": 0
+  },
+  {
+    "date": "2026-12-04T15:04:18.799324+00:00",
+    "commit": "2ef2d5a7657b9846a5a2bb6343abbe9509a33f70",
+    "command": [
+      "D:\\Local-Voice-AI-Agent\\.venv\\Scripts\\python.exe",
+      "-m",
+      "benchmarks.run_robustness",
+      "--output",
+      "results/robustness/cleanup-fixed-20261204",
+      "--audio-dir",
+      "docs/runtime/robustness"
+    ],
+    "exit_code": 0
+  }
+]
