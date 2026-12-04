@@ -98,6 +98,7 @@ async def trial(url: str, path: Path, timeout: float, audio_dir: Path, trial_id:
     received = []
     first = asyncio.Event()
     done = asyncio.Event()
+    completed_trace_ids: set[str] = set()
     trace_id = None
     async with websockets.connect(
         url.replace("http", "ws") + "/websocket/offer", max_size=32 * 1024**2
@@ -126,7 +127,9 @@ async def trial(url: str, path: Path, timeout: float, audio_dir: Path, trial_id:
                     trace_id = message["trace_id"]
                     row["trace_ids"].append(trace_id)
                 elif message.get("type") == "vaak_turn_end":
-                    done.set()
+                    completed_trace_ids.add(message["trace_id"])
+                    if first.is_set() and row.get("trace_id") == message["trace_id"]:
+                        done.set()
                 elif message.get("event") == "media":
                     now = time.perf_counter_ns()
                     packet = base64.b64decode(message["media"]["payload"])
@@ -134,11 +137,15 @@ async def trial(url: str, path: Path, timeout: float, audio_dir: Path, trial_id:
                         received.append(audioop.ulaw2lin(packet, 2))
                         if not first.is_set():
                             row["trace_id"] = trace_id
+                            if trace_id in completed_trace_ids:
+                                done.set()
                             row["first_audio_received_ns"] = now
                             row["response_ms"] = (now - row["speech_end_ns"]) / 1e6
                             row["status"] = "audio_received"
                             first.set()
                 else:
+                    if message.get("type") == "log" and message.get("data") == "pause_detected":
+                        row.setdefault("endpoint_notice_ns", time.perf_counter_ns())
                     row["messages"].append(message)
 
         sender = asyncio.create_task(send_audio())
@@ -160,15 +167,23 @@ async def trial(url: str, path: Path, timeout: float, audio_dir: Path, trial_id:
             np.frombuffer(b"".join(received), dtype=np.int16),
             24000,
         )
+        row["output_nonzero_samples"] = int(
+            np.count_nonzero(np.frombuffer(b"".join(received), dtype=np.int16))
+        )
     async with httpx.AsyncClient(trust_env=False) as client:
         events = (await client.get(url + "/traces")).json()
-    row["events"] = [
-        event for event in events if event["trace_id"] == row.get("trace_id", trace_id)
-    ]
+    row["all_events"] = [event for event in events if event["trace_id"] in row["trace_ids"]]
+    selected_trace = row.get("trace_id") or (row["trace_ids"][0] if row["trace_ids"] else None)
+    row["events"] = [event for event in events if event["trace_id"] == selected_trace]
     if not any(e["event"] == "turn_completed" for e in row["events"]):
         row["status"] = "incomplete_turn" if received else "timeout"
-    if row.get("response_ms", 0) < 0:
+    if (
+        row.get("response_ms", 0) < 0
+        or row.get("endpoint_notice_ns", row["speech_end_ns"]) < row["speech_end_ns"] - 20_000_000
+    ):
         row["status"] = "premature_endpoint"
+    if received and row["output_nonzero_samples"] == 0:
+        row["status"] = "silent_output"
     timestamps = {event["event"]: event["monotonic_ns"] for event in row["events"]}
     pairs = {
         "endpoint_to_stt_ms": ("endpoint_decision", "stt_start"),
