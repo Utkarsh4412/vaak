@@ -25,7 +25,7 @@ import gradio as gr  # noqa: E402
 import uvicorn  # noqa: E402
 from loguru import logger  # noqa: E402
 
-from vaak.agent import StartupError, build_agent, create_app  # noqa: E402
+from vaak.agent import StartupError, build_agent, create_app, prepare_ollama  # noqa: E402
 from vaak.config import load_config  # noqa: E402
 
 
@@ -44,6 +44,11 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Path to YAML config file (default: config.yaml in cwd).",
     )
     p.add_argument("--model", help="Override Ollama model name (e.g. llama3.2:1b).")
+    p.add_argument(
+        "--prepare",
+        action="store_true",
+        help="Start local Ollama when needed and provision the selected model.",
+    )
     p.add_argument(
         "--system-prompt",
         metavar="FILE",
@@ -117,6 +122,8 @@ def main(argv: list[str] | None = None) -> None:
     if sys.platform == "win32":
         checkpoint("native-model-initialization", "before-heavy")
     try:
+        if args.prepare:
+            prepare_ollama(config)
         handler = build_agent(config)
         stream = handler.build_stream()
     except StartupError as exc:

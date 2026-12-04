@@ -11,6 +11,8 @@ warmup(). fastrtc's MoonshineSTT.stt() expects a (sample_rate, samples) tuple.
 
 from __future__ import annotations
 
+from typing import Any, cast
+
 import numpy as np
 from fastrtc import get_stt_model as _get_fastrtc_stt
 from loguru import logger
@@ -31,7 +33,7 @@ class MoonshineSTT(BaseSTT):
         self._model = _get_fastrtc_stt()
         self.model_info = {
             "model": "UsefulSensors/moonshine/onnx/merged/base/float",
-            "providers": getattr(self._model, "model").encoder.get_providers(),
+            "providers": cast(Any, self._model).model.encoder.get_providers(),
         }
         logger.info("Moonshine STT model loaded.")
 

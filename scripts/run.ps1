@@ -15,5 +15,5 @@ if (Test-Path -LiteralPath '.venv/Scripts/python.exe') {
     & '.venv/Scripts/python.exe' -m vaak.runtime native-setup after-heavy
 }
 if ($setupExit -ne 0) { exit $setupExit }
-& '.venv/Scripts/python.exe' -m vaak.cli @AgentArgs
+& '.venv/Scripts/python.exe' -m vaak.cli --prepare @AgentArgs
 exit $LASTEXITCODE

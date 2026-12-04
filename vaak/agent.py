@@ -18,14 +18,19 @@ copy() creates a new Session(uuid4()) for every connection.
 from __future__ import annotations
 
 import json
+import os
 import platform
+import shutil
+import subprocess
 import threading
 import time
+import urllib.parse
 import urllib.request
 from collections.abc import Generator
 from typing import cast
 
 import numpy as np
+import ollama
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, PlainTextResponse
 from fastrtc import ReplyOnPause, Stream
@@ -62,6 +67,41 @@ def check_ollama(config: AgentConfig) -> None:
         raise StartupError(
             f"Ollama model {model!r} is missing. Provision it before starting vaak."
         )
+
+
+def prepare_ollama(config: AgentConfig) -> None:
+    """Provision the selected model for the explicit one-command setup path."""
+    try:
+        check_ollama(config)
+        return
+    except StartupError:
+        pass
+    host = urllib.parse.urlparse(config.llm.ollama_host).hostname
+    if host not in {"localhost", "127.0.0.1", "::1"}:
+        raise StartupError("Automatic setup requires a loopback Ollama endpoint.")
+    client = ollama.Client(host=config.llm.ollama_host, timeout=120)
+    try:
+        client.list()
+    except Exception as exc:
+        executable = shutil.which("ollama")
+        if os.name != "nt" or executable is None:
+            raise StartupError("Install and start the local Ollama service before setup.") from exc
+        subprocess.Popen(
+            [executable, "serve"],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            creationflags=subprocess.CREATE_NO_WINDOW,
+        )
+        time.sleep(3)
+        try:
+            client.list()
+        except Exception as startup_exc:
+            raise StartupError("The local Ollama service did not become ready.") from startup_exc
+    try:
+        check_ollama(config)
+    except StartupError:
+        client.pull(config.llm.model)
+    check_ollama(config)
 
 
 class SessionReplyOnPause(ReplyOnPause):

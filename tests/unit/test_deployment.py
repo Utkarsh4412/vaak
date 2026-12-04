@@ -5,7 +5,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 from fastapi.testclient import TestClient
 
-from vaak.agent import VoiceHandler, attach_app_endpoints, create_app
+from vaak.agent import VoiceHandler, attach_app_endpoints, create_app, prepare_ollama
 from vaak.config import AgentConfig
 
 
@@ -152,6 +152,12 @@ def test_active_turn_count_shared_with_template(fake_handler):
     assert fake_handler.active_turns == handler.active_turns == 1
     turn.close()
     assert fake_handler.active_turns == handler.active_turns == 0
+
+
+def test_preparation_reuses_cached_model():
+    with patch("vaak.agent.check_ollama"), patch("vaak.agent.ollama.Client") as client:
+        prepare_ollama(AgentConfig())
+    client.assert_not_called()
 
 
 def test_auth_and_audit_env_overrides(monkeypatch, tmp_path):
