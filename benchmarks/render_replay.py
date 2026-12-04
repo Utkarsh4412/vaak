@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import platform
@@ -118,6 +119,13 @@ def main():
         "render_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         "source_result": str(source),
         "source_sha256": sha256(source),
+        "source_sha256_scope": "local capture file bytes, before any Git line-ending normalization",
+        "source_json_content_sha256": hashlib.sha256(
+            json.dumps(rows, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode(
+                "utf8"
+            )
+        ).hexdigest(),
+        "source_json_content_encoding": "UTF-8 JSON array of parsed rows; sorted keys, ensure_ascii=False, separators=(',', ':'); no trailing newline",
         "trial_id": row["trial_id"],
         "source_manifest": json.loads((args.run / "manifest.json").read_text(encoding="utf8")),
         "input_sha256": sha256(input_path),

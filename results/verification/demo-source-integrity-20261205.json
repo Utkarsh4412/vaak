@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-04T19:37:08.079962+00:00",
+  "commit": "a2ee0b57c1b0077d94ffbcbd49e7db5c71910c9e",
+  "config": {
+    "canonical_content_encoding": "UTF-8 JSON array of parsed rows; sorted keys, ensure_ascii=False, separators=(',', ':'); no trailing newline"
+  },
+  "versions": {
+    "python": "3.12.13"
+  },
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0"
+  },
+  "dataset": "results/optimization/heldout-loopback-20261205/turns.jsonl",
+  "models": "no new inference; source identities in results/optimization/heldout-loopback-20261205/manifest.json",
+  "original_provenance": "results/verification/demo-heldout-20261205.json",
+  "source_local_capture_sha256": "67ead35f18ee4a67dcbd9e2d3f4e482630eaaf1afeb7a514e2e87f020c28f106",
+  "source_committed_blob_sha256": "31a4e0000dd4fb7c6da88d29ad2cd2832919940a7c09833cfa4da60f8b181a50",
+  "source_json_content_sha256": "1c77cb6656e7659a74b8c75debf8f8bff30770287407277f46283d9dee223802",
+  "source_row_count": 32,
+  "checks": {
+    "local_capture_hash_matches_original_manifest": true,
+    "only_crlf_normalization_changes_source_bytes": true,
+    "parsed_rows_identical": true,
+    "committed_gif_bytes_identical": true,
+    "gif_hash_matches_original_manifest": true
+  },
+  "passed": true,
+  "interpretation": "The original byte hash is valid for the Windows capture file. Git normalizes its CRLF line endings to LF. This record binds the unchanged parsed timing rows and GIF to the committed source bytes without replacing the original evidence."
+}
