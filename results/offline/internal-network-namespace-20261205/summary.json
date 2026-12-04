@@ -1,0 +1,101 @@
+{
+  "external_connection_blocked": true,
+  "latency": {
+    "attempted": 9,
+    "successful": 9,
+    "failed": 0,
+    "p50_ms": 4120.933215,
+    "p95_ms": 4769.3627792,
+    "min_ms": 2383.50439,
+    "max_ms": 4799.678178,
+    "outcomes": {
+      "audio_received": 9
+    },
+    "stages": {
+      "context_ms": {
+        "n": 9,
+        "p50_ms": 0.349398,
+        "p95_ms": 0.4984406
+      },
+      "endpoint_to_stt_ms": {
+        "n": 9,
+        "p50_ms": 11.147546,
+        "p95_ms": 27.880242199999998
+      },
+      "endpointing_and_transport_ms": {
+        "n": 9,
+        "p50_ms": 527.093875,
+        "p95_ms": 1033.9071598
+      },
+      "first_sentence_ms": {
+        "n": 9,
+        "p50_ms": 178.11618,
+        "p95_ms": 274.038993
+      },
+      "llm_first_token_ms": {
+        "n": 9,
+        "p50_ms": 233.692493,
+        "p95_ms": 260.1908732
+      },
+      "outbound_handoff_ms": {
+        "n": 9,
+        "p50_ms": 2.994657,
+        "p95_ms": 6.503311199999999
+      },
+      "stt_ms": {
+        "n": 9,
+        "p50_ms": 383.320621,
+        "p95_ms": 965.099339
+      },
+      "tts_first_chunk_ms": {
+        "n": 9,
+        "p50_ms": 2165.989618,
+        "p95_ms": 3440.0988674
+      }
+    }
+  },
+  "resources": {
+    "samples": 232,
+    "start": {
+      "utc": "2026-12-04T18:43:21.566628+00:00",
+      "monotonic_ns": 56720075057300,
+      "system_ram_total_bytes": 16539545600,
+      "system_ram_used_bytes": 11868807168,
+      "configured_period_seconds": 1,
+      "errors": [],
+      "phase": "startup",
+      "gpu": [
+        {
+          "used_mib": 0,
+          "total_mib": 4096,
+          "utilization_percent": 0
+        }
+      ],
+      "sample_duration_seconds": 0.08517500000016298
+    },
+    "end": {
+      "utc": "2026-12-04T18:47:13.932615+00:00",
+      "monotonic_ns": 56952440441900,
+      "system_ram_total_bytes": 16539545600,
+      "system_ram_used_bytes": 14002757632,
+      "configured_period_seconds": 1,
+      "errors": [],
+      "phase": "voice-replay",
+      "gpu": [
+        {
+          "used_mib": 1533,
+          "total_mib": 4096,
+          "utilization_percent": 0
+        }
+      ],
+      "sample_duration_seconds": 0.043082399999548215
+    },
+    "peak_app_tree_rss_bytes": null,
+    "peak_system_ram_used_bytes": 14174871552,
+    "peak_device_vram_mib": 1533,
+    "error_samples": 0,
+    "scope": "app RSS sums may count shared pages twice; host RAM and device VRAM include other applications; discrete samples can miss brief peaks"
+  },
+  "images_pulled": false,
+  "network": "vaak-offline-namespace-20261205-internal"
+}

@@ -1,0 +1,46 @@
+{
+  "wait_started": "2026-12-04T18:43:21.566628+00:00",
+  "timeout_seconds": 240,
+  "healthy": true,
+  "events": [
+    {
+      "Type": "container",
+      "Action": "health_status: healthy",
+      "Actor": {
+        "ID": "07a83cdf66eab7f144c094f0fea1ef192769aba94ed56d9b4ff573987cccc1a9",
+        "Attributes": {
+          "com.docker.compose.project": "local-voice-ai-agent",
+          "com.docker.compose.service": "app",
+          "com.docker.compose.version": "5.0.2",
+          "desktop.docker.io/binds/0/Source": "D:/vaak-data/cache/docker-runtime",
+          "desktop.docker.io/binds/0/SourceKind": "hostFile",
+          "desktop.docker.io/binds/0/Target": "/data/cache",
+          "desktop.docker.io/binds/1/Source": "D:\\Local-Voice-AI-Agent\\vaak",
+          "desktop.docker.io/binds/1/SourceKind": "hostFile",
+          "desktop.docker.io/binds/1/Target": "/app/vaak",
+          "desktop.docker.io/binds/2/Source": "D:\\Local-Voice-AI-Agent\\benchmarks",
+          "desktop.docker.io/binds/2/SourceKind": "hostFile",
+          "desktop.docker.io/binds/2/Target": "/app/benchmarks",
+          "desktop.docker.io/binds/3/Source": "D:\\Local-Voice-AI-Agent\\results",
+          "desktop.docker.io/binds/3/SourceKind": "hostFile",
+          "desktop.docker.io/binds/3/Target": "/app/results",
+          "desktop.docker.io/binds/4/Source": "D:\\Local-Voice-AI-Agent\\docs\\runtime\\datasets\\fleurs",
+          "desktop.docker.io/binds/4/SourceKind": "hostFile",
+          "desktop.docker.io/binds/4/Target": "/data/dataset",
+          "desktop.docker.io/binds/5/Source": "D:\\Local-Voice-AI-Agent\\docs\\runtime\\offline-audio\\vaak-offline-namespace-20261205",
+          "desktop.docker.io/binds/5/SourceKind": "hostFile",
+          "desktop.docker.io/binds/5/Target": "/data/audio",
+          "desktop.docker.io/binds/6/Source": "D:/vaak-data/cache/huggingface",
+          "desktop.docker.io/binds/6/SourceKind": "hostFile",
+          "desktop.docker.io/binds/6/Target": "/data/hf",
+          "desktop.docker.io/ports.scheme": "v2",
+          "image": "vaak:benchmark",
+          "name": "vaak-offline-namespace-20261205-app"
+        }
+      },
+      "scope": "local",
+      "time": 1796409867,
+      "timeNano": 1796409867312089301
+    }
+  ]
+}

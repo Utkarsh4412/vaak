@@ -97,6 +97,60 @@ Reproduce with
     uv run --group benchmark python -m benchmarks.evaluate_languages --output results/languages/reproduction --audio-dir docs/runtime/language-reproduction
     uv run --group benchmark python -m benchmarks.report_languages results/languages/reproduction
 
+## Capacity, interruption and offline checks
+
+The resource-instrumented native load sweep qualifies **0 sessions** under its predeclared **6 s p95** target. This run is slower than the earlier latency baseline. All requested clients remain in the denominator.
+
+| Concurrent sessions | Requested turns | Complete turns | p95 ms | Meets target |
+|---|---:|---:|---:|---|
+| 1 | 3 | 3 | 7758.0 | No |
+| 2 | 6 | 6 | 9682.9 | No |
+| 3 | 9 | 9 | 11931.1 | No |
+| 4 | 12 | 12 | 13871.7 | No |
+| 5 | 15 | 12 | 20940.2 | No |
+
+[Load manifest, raw turns and resource samples](results/load/cleanup-fixed-20261204/manifest.json) · [Load report](results/load/cleanup-fixed-20261204/summary.json)
+
+Interruption tests replay user speech over WebRTC while the laptop output device plays the agent. Each interruption is paired with a no-interruption control, with alternating order. Queue clearing now occurs on detected speech onset, and pending interrupt audio survives generator reset. A disconnect regression cancels abandoned work and releases its session slot.
+
+| Cancellation | Qualified pairs | Under target | p50 ms | p95 ms |
+|---|---:|---:|---:|---:|
+| Previous end-of-speech behavior | 3/3 | 0/3 | 5345.8 | 5592.4 |
+| Speech-onset cancellation | 3/3 | 3/3 | 897.7 | 909.9 |
+
+[Before raw callbacks and censoring-aware report](results/barge-in/cleanup-fixed-20261204/censoring-report.json) · [After raw callbacks and report](results/barge-in/speech-onset-20261204/summary.json)
+
+The target is 1000 ms. A continuing control reply is right-censored at the observation boundary, never counted as a measured stop. Device underflows disqualify a cancellation claim.
+
+The offline test completes **9/9** measured voice turns with app, model and replay client inside a Docker internal network. A direct external TCP probe is blocked, cached images are used without pulls, and model/data paths remain on D:.
+
+| Offline resource observation | Measured value |
+|---|---:|
+| Sampled peak device VRAM | 1533 MiB |
+| Sampled peak host RAM used | 13.20 GiB |
+| Resource samples | 232 |
+
+[Isolation commands, source, images and network](results/offline/internal-network-namespace-20261205/commands.json) · [Offline voice and resource report](results/offline/internal-network-namespace-20261205/summary.json)
+
+Failure probes meet 6/7 defined checks. Silence, low noise, unavailable service, missing model, abrupt disconnect and recovery behave as expected. The noisy recorded-speech probe times out and remains a known failure. [Every probe and outcome](results/robustness/session-cleanup-20261204/summary.json).
+
+The metrics endpoint exports bounded stage-duration histograms from actual server timestamps. Outbound WebSocket payloads carry the trace of their own queued PCM, including across resets and newer input notices.
+
+Reproduce the session checks with the experiment server and a separate PowerShell window. Use a local Ollama service with the cached model, and stop other model deployments first.
+
+    . ./scripts/environment.ps1
+    uv run --group benchmark python -m benchmarks.serve_experiments
+
+    $serverProcessId = (Get-NetTCPConnection -LocalPort 7860 -State Listen | Select-Object -First 1).OwningProcess
+    ./scripts/benchmark.ps1 -Suite load --url http://127.0.0.1:7860/baseline --server-pid $serverProcessId --output results/load/reproduction --audio-dir docs/runtime/load-reproduction
+    ./scripts/benchmark.ps1 -Suite barge-in --url http://127.0.0.1:7860/baseline --device 8 --output results/barge-in/reproduction --audio-dir docs/runtime/barge-reproduction
+    ./scripts/benchmark.ps1 -Suite robustness --output results/robustness/reproduction --audio-dir docs/runtime/robust-reproduction
+
+Select the local output device from `python -m sounddevice` on another machine. After stopping the native experiment server and unloading its model, reproduce offline isolation with
+
+    docker build --pull=false -f Dockerfile.benchmark -t vaak:benchmark .
+    ./scripts/benchmark.ps1 -Suite offline --output results/offline/reproduction --name vaak-offline-reproduction
+
 ## Reproduce the benchmark
 
 Keep the native server running with the benchmark configuration, then use another PowerShell window
@@ -122,7 +176,7 @@ Tests have a per-test deadline covering setup, execution and teardown. CI runs t
 
 ## Limitations
 
-The latency sample covers English development audio and local WebSocket transport. Speech boundaries are detector-derived. Browser microphone capture, audible playback and WebRTC network jitter need separate measurements. Stage percentiles are computed independently. The language evaluation has ten test clips per path and uses the same recognizer for reference-speech TTS round trips. It does not establish human intelligibility or factual answer quality. Live routing uses the configured session language and requires explicit multilingual STT selection. Concurrent capacity, barge-in playout time and isolated offline resources remain follow-up measurements. Spanish and Hinglish have routing/voice mappings but are outside this dataset evaluation. Current evidence and failed attempts are linked above.
+The latency sample covers English development audio and local WebSocket transport. Speech boundaries are detector-derived. Browser microphone capture, acoustic loopback and nonlocal WebRTC network jitter have not been measured. Stage percentiles are computed independently. The language evaluation has ten test clips per path and uses the same recognizer for reference-speech TTS round trips. It does not establish human intelligibility or factual answer quality. Live routing uses the configured session language and requires explicit multilingual STT selection. Barge-in timing uses the PortAudio-reported device DAC clock and one development utterance with three matched repeats. Host RAM and device VRAM are sampled and include other applications. The native load profile misses its prospective latency target. Noisy speech may receive no reply. The offline app reports graceful server shutdown but requires forced container termination after the stop deadline; its post-stop log and state are retained. Spanish and Hinglish have routing/voice mappings but are outside this dataset evaluation. Current evidence and failed attempts are linked above.
 
 ## License
 

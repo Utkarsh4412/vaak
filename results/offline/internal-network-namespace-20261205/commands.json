@@ -1,0 +1,336 @@
+[
+  {
+    "command": [
+      "docker",
+      "info",
+      "--format",
+      "{{json .NCPU}} {{json .MemTotal}} {{json .Driver}} {{json .DockerRootDir}}"
+    ],
+    "exit_code": 0,
+    "stdout": "4 4107522048 \"overlayfs\" \"/var/lib/docker\"\n",
+    "stderr": "",
+    "start_ns": 56705282244100,
+    "end_ns": 56705741743900
+  },
+  {
+    "command": [
+      "docker",
+      "image",
+      "inspect",
+      "--format",
+      "{{.Id}} {{json .RepoDigests}}",
+      "vaak:benchmark"
+    ],
+    "exit_code": 0,
+    "stdout": "sha256:8248d58bf0cccfdf05de7721de37177091f5c2c47603b6439e9d2acddedb8fb5 [\"vaak@sha256:8248d58bf0cccfdf05de7721de37177091f5c2c47603b6439e9d2acddedb8fb5\"]\n",
+    "stderr": "",
+    "start_ns": 56707574593300,
+    "end_ns": 56707646940900
+  },
+  {
+    "command": [
+      "docker",
+      "image",
+      "inspect",
+      "--format",
+      "{{.Id}} {{json .RepoDigests}}",
+      "ollama/ollama:0.40.18"
+    ],
+    "exit_code": 0,
+    "stdout": "sha256:1cabd20e1762a7a8444bf4a7110b346d923cd77ab6c97c984434140638c913ec [\"ollama/ollama@sha256:1cabd20e1762a7a8444bf4a7110b346d923cd77ab6c97c984434140638c913ec\"]\n",
+    "stderr": "",
+    "start_ns": 56709473502400,
+    "end_ns": 56709537169000
+  },
+  {
+    "command": [
+      "docker",
+      "network",
+      "create",
+      "--internal",
+      "vaak-offline-namespace-20261205-internal"
+    ],
+    "exit_code": 0,
+    "stdout": "65786615f901db040008e45d3bd036bcf9f6a5e9feab63633a41154ed9d3df9d\n",
+    "stderr": "",
+    "start_ns": 56711355996500,
+    "end_ns": 56711453495500
+  },
+  {
+    "command": [
+      "docker",
+      "run",
+      "--pull=never",
+      "-d",
+      "--name",
+      "vaak-offline-namespace-20261205-model",
+      "--network",
+      "vaak-offline-namespace-20261205-internal",
+      "--network-alias",
+      "ollama",
+      "--gpus",
+      "all",
+      "-e",
+      "OLLAMA_HOST=0.0.0.0:11434",
+      "-v",
+      "D:/.ollama/models:/root/.ollama/models",
+      "ollama/ollama:0.40.18"
+    ],
+    "exit_code": 0,
+    "stdout": "b809c9d04e040b904e714ae65f3dec2f46218204ff728e5ae30373a7f15adbb7\n",
+    "stderr": "",
+    "start_ns": 56713320458400,
+    "end_ns": 56715554211800
+  },
+  {
+    "command": [
+      "docker",
+      "run",
+      "--pull=never",
+      "-d",
+      "--name",
+      "vaak-offline-namespace-20261205-app",
+      "--network",
+      "vaak-offline-namespace-20261205-internal",
+      "--gpus",
+      "all",
+      "-e",
+      "VAAK_LLM_HOST=http://ollama:11434",
+      "-e",
+      "HF_HOME=/data/hf",
+      "-e",
+      "HF_HUB_OFFLINE=1",
+      "-e",
+      "GRADIO_ANALYTICS_ENABLED=False",
+      "-e",
+      "VAAK_BENCHMARK_COMMIT=69654e17a4ff70c388a6ef96a1ce9c22f7421988",
+      "-e",
+      "VAAK_BENCHMARK_DIRTY= M benchmarks/run_paired_latency.py\n M results/free-space.jsonl\n?? benchmarks/audit_evidence.py\n?? benchmarks/render_replay.py\n",
+      "-v",
+      "D:/vaak-data/cache/huggingface:/data/hf",
+      "-v",
+      "D:/vaak-data/cache/docker-runtime:/data/cache",
+      "-v",
+      "D:\\Local-Voice-AI-Agent\\vaak:/app/vaak:ro",
+      "-v",
+      "D:\\Local-Voice-AI-Agent\\benchmarks:/app/benchmarks:ro",
+      "-v",
+      "D:\\Local-Voice-AI-Agent\\results:/app/results",
+      "-v",
+      "D:\\Local-Voice-AI-Agent\\docs\\runtime\\datasets\\fleurs:/data/dataset:ro",
+      "-v",
+      "D:\\Local-Voice-AI-Agent\\docs\\runtime\\offline-audio\\vaak-offline-namespace-20261205:/data/audio",
+      "vaak:benchmark",
+      "python",
+      "-m",
+      "vaak.cli",
+      "--server-name",
+      "0.0.0.0",
+      "--max-tokens",
+      "60",
+      "--temperature",
+      "0"
+    ],
+    "exit_code": 0,
+    "stdout": "07a83cdf66eab7f144c094f0fea1ef192769aba94ed56d9b4ff573987cccc1a9\n",
+    "stderr": "",
+    "start_ns": 56717479657900,
+    "end_ns": 56718992193400
+  },
+  {
+    "command": [
+      "docker",
+      "network",
+      "inspect",
+      "vaak-offline-namespace-20261205-internal"
+    ],
+    "exit_code": 0,
+    "stdout": "[\n    {\n        \"Name\": \"vaak-offline-namespace-20261205-internal\",\n        \"Id\": \"65786615f901db040008e45d3bd036bcf9f6a5e9feab63633a41154ed9d3df9d\",\n        \"Created\": \"2026-12-04T18:43:12.888222227Z\",\n        \"Scope\": \"local\",\n        \"Driver\": \"bridge\",\n        \"EnableIPv4\": true,\n        \"EnableIPv6\": false,\n        \"IPAM\": {\n            \"Driver\": \"default\",\n            \"Options\": {},\n            \"Config\": [\n                {\n                    \"Subnet\": \"172.22.0.0/16\",\n                    \"Gateway\": \"172.22.0.1\"\n                }\n            ]\n        },\n        \"Internal\": true,\n        \"Attachable\": false,\n        \"Ingress\": false,\n        \"ConfigFrom\": {\n            \"Network\": \"\"\n        },\n        \"ConfigOnly\": false,\n        \"Options\": {\n            \"com.docker.network.enable_ipv4\": \"true\",\n            \"com.docker.network.enable_ipv6\": \"false\"\n        },\n        \"Labels\": {},\n        \"Containers\": {\n            \"07a83cdf66eab7f144c094f0fea1ef192769aba94ed56d9b4ff573987cccc1a9\": {\n                \"Name\": \"vaak-offline-namespace-20261205-app\",\n                \"EndpointID\": \"e807e8090ae667b4583130f488e5a7a6eb5c2b98217dea80bb57f37c36184e2c\",\n                \"MacAddress\": \"b6:0d:e3:90:0e:14\",\n                \"IPv4Address\": \"172.22.0.3/16\",\n                \"IPv6Address\": \"\"\n            },\n            \"b809c9d04e040b904e714ae65f3dec2f46218204ff728e5ae30373a7f15adbb7\": {\n                \"Name\": \"vaak-offline-namespace-20261205-model\",\n                \"EndpointID\": \"e30f1d73c814dfb6b516ce91f9e5ee628707349d611f9211c5e6addf01aa3bc8\",\n                \"MacAddress\": \"c6:0d:de:ad:1b:9b\",\n                \"IPv4Address\": \"172.22.0.2/16\",\n                \"IPv6Address\": \"\"\n            }\n        },\n        \"Status\": {\n            \"IPAM\": {\n                \"Subnets\": {\n                    \"172.22.0.0/16\": {\n                        \"IPsInUse\": 5,\n                        \"DynamicIPsAvailable\": 65531\n                    }\n                }\n            }\n        }\n    }\n]\n",
+    "stderr": "",
+    "start_ns": 56786859070900,
+    "end_ns": 56786907056400
+  },
+  {
+    "command": [
+      "docker",
+      "inspect",
+      "--format",
+      "{{.Image}} {{json .NetworkSettings.Networks}}",
+      "vaak-offline-namespace-20261205-app"
+    ],
+    "exit_code": 0,
+    "stdout": "sha256:8248d58bf0cccfdf05de7721de37177091f5c2c47603b6439e9d2acddedb8fb5 {\"vaak-offline-namespace-20261205-internal\":{\"IPAMConfig\":null,\"Links\":null,\"Aliases\":null,\"DriverOpts\":null,\"GwPriority\":0,\"NetworkID\":\"65786615f901db040008e45d3bd036bcf9f6a5e9feab63633a41154ed9d3df9d\",\"EndpointID\":\"e807e8090ae667b4583130f488e5a7a6eb5c2b98217dea80bb57f37c36184e2c\",\"Gateway\":\"\",\"IPAddress\":\"172.22.0.3\",\"MacAddress\":\"b6:0d:e3:90:0e:14\",\"IPPrefixLen\":16,\"IPv6Gateway\":\"\",\"GlobalIPv6Address\":\"\",\"GlobalIPv6PrefixLen\":0,\"DNSNames\":[\"vaak-offline-namespace-20261205-app\",\"07a83cdf66ea\"]}}\n",
+    "stderr": "",
+    "start_ns": 56788769364300,
+    "end_ns": 56788821073600
+  },
+  {
+    "command": [
+      "docker",
+      "inspect",
+      "--format",
+      "{{.Image}} {{json .NetworkSettings.Networks}}",
+      "vaak-offline-namespace-20261205-model"
+    ],
+    "exit_code": 0,
+    "stdout": "sha256:1cabd20e1762a7a8444bf4a7110b346d923cd77ab6c97c984434140638c913ec {\"vaak-offline-namespace-20261205-internal\":{\"IPAMConfig\":null,\"Links\":null,\"Aliases\":[\"ollama\"],\"DriverOpts\":null,\"GwPriority\":0,\"NetworkID\":\"65786615f901db040008e45d3bd036bcf9f6a5e9feab63633a41154ed9d3df9d\",\"EndpointID\":\"e30f1d73c814dfb6b516ce91f9e5ee628707349d611f9211c5e6addf01aa3bc8\",\"Gateway\":\"\",\"IPAddress\":\"172.22.0.2\",\"MacAddress\":\"c6:0d:de:ad:1b:9b\",\"IPPrefixLen\":16,\"IPv6Gateway\":\"\",\"GlobalIPv6Address\":\"\",\"GlobalIPv6PrefixLen\":0,\"DNSNames\":[\"vaak-offline-namespace-20261205-model\",\"ollama\",\"b809c9d04e04\"]}}\n",
+    "stderr": "",
+    "start_ns": 56790710674000,
+    "end_ns": 56790767485800
+  },
+  {
+    "command": [
+      "docker",
+      "exec",
+      "vaak-offline-namespace-20261205-app",
+      "python",
+      "-c",
+      "import json,socket; s=socket.socket(); s.settimeout(3); result=s.connect_ex(('1.1.1.1',80)); print(json.dumps({'external_ip':'1.1.1.1','port':80,'connect_ex':result,'connected':result==0})); s.close(); raise SystemExit(1 if result==0 else 0)"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"external_ip\": \"1.1.1.1\", \"port\": 80, \"connect_ex\": 101, \"connected\": false}\n",
+    "stderr": "",
+    "start_ns": 56792663156800,
+    "end_ns": 56792848653100
+  },
+  {
+    "command": [
+      "docker",
+      "exec",
+      "vaak-offline-namespace-20261205-app",
+      "python",
+      "-c",
+      "import json,urllib.request; result={}; \nfor path in ['health','ready','configuration']:\n with urllib.request.urlopen('http://127.0.0.1:7860/'+path,timeout=10) as response: result[path]={'status':response.status,'body':json.load(response)}\nprint(json.dumps(result))"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"health\": {\"status\": 200, \"body\": {\"status\": \"ok\"}}, \"ready\": {\"status\": 200, \"body\": {\"status\": \"ready\"}}, \"configuration\": {\"status\": 200, \"body\": {\"language\": \"en\", \"llm_error_reply\": \"I'm having trouble thinking right now. Please try again later.\", \"stt\": {\"backend\": \"moonshine\", \"faster_whisper_model\": \"small\", \"faster_whisper_compute_type\": \"int8\"}, \"llm\": {\"model\": \"llama3.2:1b\", \"max_tokens\": 60, \"temperature\": 0.0, \"top_p\": 0.9, \"keep_alive\": \"10m\", \"ollama_host\": \"http://ollama:11434\"}, \"tts\": {\"voice\": null, \"speed\": 1.0, \"skip_voice_check\": false}, \"memory\": {\"memory_turns\": 4, \"summarize_threshold\": 6}, \"host\": \"0.0.0.0\", \"port\": 7860, \"share\": false, \"phone\": false, \"log_level\": \"INFO\", \"vad_threshold\": 0.5, \"min_silence_ms\": 500, \"max_concurrent_sessions\": 4, \"audit_log\": false, \"runtime\": {\"os\": \"Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36\", \"monotonic_clock\": \"clock_gettime(CLOCK_MONOTONIC)\"}, \"model_info\": {\"stt\": {\"model\": \"UsefulSensors/moonshine/onnx/merged/base/float\", \"providers\": [\"CPUExecutionProvider\"]}, \"tts\": {\"model_file\": \"kokoro-v1.0.onnx\", \"providers\": [\"CPUExecutionProvider\"]}, \"vad\": {\"model\": \"Silero v6 bundled with faster-whisper\", \"package_version\": \"1.2.1\", \"sha256\": \"4cbf549b8326f60f80f2536d9eefeb450a9abe83365a098031c89719f1be17d2\"}}}}}\n",
+    "stderr": "",
+    "start_ns": 56794738512800,
+    "end_ns": 56795263525200
+  },
+  {
+    "command": [
+      "docker",
+      "exec",
+      "vaak-offline-namespace-20261205-app",
+      "python",
+      "-m",
+      "benchmarks.run_latency",
+      "--url",
+      "http://127.0.0.1:7860",
+      "--ollama-url",
+      "http://ollama:11434",
+      "--dataset",
+      "/data/dataset/en_us.json",
+      "--output",
+      "/app/results/offline/internal-network-namespace-20261205/latency",
+      "--audio-dir",
+      "/data/audio",
+      "--clips",
+      "3",
+      "--repeats",
+      "3"
+    ],
+    "exit_code": 0,
+    "stdout": "latency-benchmark start: workspace: 1,000,990,212,096 bytes free\nlatency-benchmark before-heavy: workspace: 1,000,990,212,096 bytes free\nlatency-benchmark before-heavy: workspace: 1,000,990,212,096 bytes free\nlatency-benchmark after-heavy: workspace: 1,000,984,727,552 bytes free\nrepeat-1-en_us-validation-0 audio_received 2572.901122\nlatency-benchmark before-heavy: workspace: 1,000,984,727,552 bytes free\nlatency-benchmark after-heavy: workspace: 1,000,979,374,080 bytes free\nrepeat0-en_us-validation-0 audio_received 2645.623854\nlatency-benchmark before-heavy: workspace: 1,000,979,374,080 bytes free\nlatency-benchmark after-heavy: workspace: 1,000,968,679,424 bytes free\nrepeat0-en_us-validation-1 audio_received 3885.399191\nlatency-benchmark before-heavy: workspace: 1,000,968,679,424 bytes free\nlatency-benchmark after-heavy: workspace: 1,000,966,000,640 bytes free\nrepeat0-en_us-validation-2 audio_received 4513.438944\nlatency-benchmark before-heavy: workspace: 1,000,966,000,640 bytes free\nlatency-benchmark after-heavy: workspace: 1,000,960,643,072 bytes free\nrepeat1-en_us-validation-0 audio_received 2497.310256\nlatency-benchmark before-heavy: workspace: 1,000,960,643,072 bytes free\nlatency-benchmark after-heavy: workspace: 1,000,949,948,416 bytes free\nrepeat1-en_us-validation-1 audio_received 4120.933215\nlatency-benchmark before-heavy: workspace: 1,000,949,948,416 bytes free\nlatency-benchmark after-heavy: workspace: 1,000,947,265,536 bytes free\nrepeat1-en_us-validation-2 audio_received 4799.678178\nlatency-benchmark before-heavy: workspace: 1,000,947,265,536 bytes free\nlatency-benchmark after-heavy: workspace: 1,000,941,912,064 bytes free\nrepeat2-en_us-validation-0 audio_received 2383.50439\nlatency-benchmark before-heavy: workspace: 1,000,941,912,064 bytes free\nlatency-benchmark after-heavy: workspace: 1,000,931,217,408 bytes free\nrepeat2-en_us-validation-1 audio_received 4227.660524\nlatency-benchmark before-heavy: workspace: 1,000,931,217,408 bytes free\nlatency-benchmark after-heavy: workspace: 1,000,928,538,624 bytes free\nrepeat2-en_us-validation-2 audio_received 4723.889681\n{'attempted': 9, 'successful': 9, 'failed': 0, 'p50_ms': 4120.933215, 'p95_ms': 4769.3627792, 'min_ms': 2383.50439, 'max_ms': 4799.678178, 'outcomes': {'audio_received': 9}, 'stages': {'context_ms': {'n': 9, 'p50_ms': 0.349398, 'p95_ms': 0.4984406}, 'endpoint_to_stt_ms': {'n': 9, 'p50_ms': 11.147546, 'p95_ms': 27.880242199999998}, 'endpointing_and_transport_ms': {'n': 9, 'p50_ms': 527.093875, 'p95_ms': 1033.9071598}, 'first_sentence_ms': {'n': 9, 'p50_ms': 178.11618, 'p95_ms': 274.038993}, 'llm_first_token_ms': {'n': 9, 'p50_ms': 233.692493, 'p95_ms': 260.1908732}, 'outbound_handoff_ms': {'n': 9, 'p50_ms': 2.994657, 'p95_ms': 6.503311199999999}, 'stt_ms': {'n': 9, 'p50_ms': 383.320621, 'p95_ms': 965.099339}, 'tts_first_chunk_ms': {'n': 9, 'p50_ms': 2165.989618, 'p95_ms': 3440.0988674}}}\nlatency-benchmark end: workspace: 1,000,928,538,624 bytes free\n",
+    "stderr": "/app/benchmarks/run_latency.py:8: DeprecationWarning: 'audioop' is deprecated and slated for removal in Python 3.13\n  import audioop\n",
+    "start_ns": 56797230267700,
+    "end_ns": 56948247061400
+  },
+  {
+    "command": [
+      "docker",
+      "stats",
+      "--no-stream",
+      "--format",
+      "{{json .}}",
+      "vaak-offline-namespace-20261205-app",
+      "vaak-offline-namespace-20261205-model"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"BlockIO\":\"459MB / 306MB\",\"CPUPerc\":\"0.52%\",\"Container\":\"vaak-offline-namespace-20261205-app\",\"ID\":\"07a83cdf66ea\",\"MemPerc\":\"49.64%\",\"MemUsage\":\"1.899GiB / 3.825GiB\",\"Name\":\"vaak-offline-namespace-20261205-app\",\"NetIO\":\"83kB / 37.9kB\",\"PIDs\":\"23\"}\n{\"BlockIO\":\"724MB / 8.19kB\",\"CPUPerc\":\"0.06%\",\"Container\":\"vaak-offline-namespace-20261205-model\",\"ID\":\"b809c9d04e04\",\"MemPerc\":\"20.78%\",\"MemUsage\":\"814.1MiB / 3.825GiB\",\"Name\":\"vaak-offline-namespace-20261205-model\",\"NetIO\":\"39.6kB / 82.3kB\",\"PIDs\":\"24\"}\n",
+    "stderr": "",
+    "start_ns": 56950366391500,
+    "end_ns": 56951434562600
+  },
+  {
+    "command": [
+      "docker",
+      "logs",
+      "--tail",
+      "120",
+      "vaak-offline-namespace-20261205-model"
+    ],
+    "exit_code": 0,
+    "stdout": "[GIN] 2026/12/04 - 18:46:06 | 200 | 571.81ms |      172.22.0.3 | POST     \"/api/chat\"\n[GIN] 2026/12/04 - 18:46:11 | 200 | 317.67ms |      172.22.0.3 | GET      \"/api/tags\"\n[GIN] 2026/12/04 - 18:46:19 | 200 | 485.68ms |      172.22.0.3 | POST     \"/api/chat\"\n[GIN] 2026/12/04 - 18:46:22 | 200 | 373.46ms |      172.22.0.3 | GET      \"/api/tags\"\n[GIN] 2026/12/04 - 18:46:31 | 200 | 437.55ms |      172.22.0.3 | POST     \"/api/chat\"\n[GIN] 2026/12/04 - 18:46:32 | 200 | 415.16ms |      172.22.0.3 | GET      \"/api/tags\"\n[GIN] 2026/12/04 - 18:46:43 | 200 | 362.31ms |      172.22.0.3 | GET      \"/api/tags\"\n[GIN] 2026/12/04 - 18:46:52 | 200 | 652.12ms |      172.22.0.3 | POST     \"/api/chat\"\n[GIN] 2026/12/04 - 18:46:53 | 200 | 340.93ms |      172.22.0.3 | GET      \"/api/tags\"\n[GIN] 2026/12/04 - 18:47:03 | 200 | 332.66ms |      172.22.0.3 | GET      \"/api/tags\"\n[GIN] 2026/12/04 - 18:47:05 | 200 | 474.27ms |      172.22.0.3 | POST     \"/api/chat\"\n[GIN] 2026/12/04 - 18:47:14 | 200 | 340.44ms |      172.22.0.3 | GET      \"/api/tags\"\n",
+    "stderr": "\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nslot launch_slot_: id  0 | task 124 | processing task, is_child = 0\nslot   operator(): id  0 | task 124 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 110\nslot   operator(): id  0 | task 124 | cached n_tokens = 57, memory_seq_rm [57, end)\nslot init_sampler: id  0 | task 124 | init sampler, took 0.02 ms, tokens: text = 110, total = 110\nslot print_timing: id  0 | task 124 | prompt eval time =     225.93 ms /    53 tokens (    4.26 ms per token,   234.59 tokens per second)\nslot print_timing: id  0 | task 124 |        eval time =     311.03 ms /    27 tokens (   11.96 ms per token,    83.59 tokens per second)\nslot print_timing: id  0 | task 124 |       total time =     536.96 ms /    80 tokens\nslot print_timing: id  0 | task 124 |    graphs reused =        135\nslot print_timing: id  0 | task 124 |   graph reallocs =          0    /     0        (same size) / (changed size)\nslot      release: id  0 | task 124 | stop processing: n_tokens = 136, truncated = 0\nsrv  update_slots: all slots are idle\nsrv  server_strea: conv_id= (empty=1)\nslot       select: id  0 | task -1 |  - checking sim = 0.687 (57/83) > 0.100\nslot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.687 (> 0.100 thold), f_keep = 0.419\nsrv  update_promp: updating prompt cache\nsrv   prompt_save:  - saving prompt with length 136, total state size = 4.252 MiB (draft: 0.000 MiB)\nsrv         alloc:  - prompt is already in the cache, skipping\nsrv          load:  - looking for better prompt, base f_keep = 0.419, f_sim = 0.687\nsrv          load:    - prompt with length     136, lcp =      57, f_keep = 0.419, f_sim = 0.687\nsrv        update:  - cache state: 1 prompts, 4.252 MiB (limits: 8192.000 MiB, 4096 tokens, 262023 est)\nsrv        update:    - prompt 0x3b8cb0f0:     136 tokens, checkpoints:  0,     4.252 MiB\nsrv  update_promp: prompt cache update took 0.05 ms\nslot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> greedy \nslot launch_slot_: id  0 | task -1 | sampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64\n\ttop_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nslot launch_slot_: id  0 | task 152 | processing task, is_child = 0\nslot   operator(): id  0 | task 152 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 83\nslot   operator(): id  0 | task 152 | cached n_tokens = 57, memory_seq_rm [57, end)\nslot init_sampler: id  0 | task 152 | init sampler, took 0.01 ms, tokens: text = 83, total = 83\nslot print_timing: id  0 | task 152 | prompt eval time =     180.86 ms /    26 tokens (    6.96 ms per token,   143.76 tokens per second)\nslot print_timing: id  0 | task 152 |        eval time =     275.14 ms /    18 tokens (   16.18 ms per token,    61.79 tokens per second)\nslot print_timing: id  0 | task 152 |       total time =     456.00 ms /    44 tokens\nslot print_timing: id  0 | task 152 |    graphs reused =        151\nslot print_timing: id  0 | task 152 |   graph reallocs =          0    /     0        (same size) / (changed size)\nslot      release: id  0 | task 152 | stop processing: n_tokens = 100, truncated = 0\nsrv  update_slots: all slots are idle\nsrv  server_strea: conv_id= (empty=1)\nslot       select: id  0 | task -1 |  - checking sim = 0.722 (57/79) > 0.100\nslot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.722 (> 0.100 thold), f_keep = 0.570\nslot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> greedy \nslot launch_slot_: id  0 | task -1 | sampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64\n\ttop_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nslot launch_slot_: id  0 | task 171 | processing task, is_child = 0\nslot   operator(): id  0 | task 171 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 79\nslot   operator(): id  0 | task 171 | cached n_tokens = 57, memory_seq_rm [57, end)\nslot init_sampler: id  0 | task 171 | init sampler, took 0.01 ms, tokens: text = 79, total = 79\nslot print_timing: id  0 | task 171 | prompt eval time =     173.93 ms /    22 tokens (    7.91 ms per token,   126.49 tokens per second)\nslot print_timing: id  0 | task 171 |        eval time =     227.90 ms /    23 tokens (   10.36 ms per token,    96.54 tokens per second)\nslot print_timing: id  0 | task 171 |       total time =     401.82 ms /    45 tokens\nslot print_timing: id  0 | task 171 |    graphs reused =        172\nslot print_timing: id  0 | task 171 |   graph reallocs =          0    /     0        (same size) / (changed size)\nslot      release: id  0 | task 171 | stop processing: n_tokens = 101, truncated = 0\nsrv  update_slots: all slots are idle\nsrv  server_strea: conv_id= (empty=1)\nslot       select: id  0 | task -1 |  - checking sim = 0.518 (57/110) > 0.100\nslot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.518 (> 0.100 thold), f_keep = 0.564\nslot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> greedy \nslot launch_slot_: id  0 | task -1 | sampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64\n\ttop_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nslot launch_slot_: id  0 | task 195 | processing task, is_child = 0\nslot   operator(): id  0 | task 195 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 110\nslot   operator(): id  0 | task 195 | cached n_tokens = 57, memory_seq_rm [57, end)\nslot init_sampler: id  0 | task 195 | init sampler, took 0.02 ms, tokens: text = 110, total = 110\nslot print_timing: id  0 | task 195 | prompt eval time =     222.30 ms /    53 tokens (    4.19 ms per token,   238.41 tokens per second)\nslot print_timing: id  0 | task 195 |        eval time =     400.72 ms /    27 tokens (   15.41 ms per token,    64.88 tokens per second)\nslot print_timing: id  0 | task 195 |       total time =     623.02 ms /    80 tokens\nslot print_timing: id  0 | task 195 |    graphs reused =        197\nslot print_timing: id  0 | task 195 |   graph reallocs =          0    /     0        (same size) / (changed size)\nslot      release: id  0 | task 195 | stop processing: n_tokens = 136, truncated = 0\nsrv  update_slots: all slots are idle\nsrv  server_strea: conv_id= (empty=1)\nslot       select: id  0 | task -1 |  - checking sim = 0.687 (57/83) > 0.100\nslot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.687 (> 0.100 thold), f_keep = 0.419\nsrv  update_promp: updating prompt cache\nsrv   prompt_save:  - saving prompt with length 136, total state size = 4.252 MiB (draft: 0.000 MiB)\nsrv         alloc:  - prompt is already in the cache, skipping\nsrv          load:  - looking for better prompt, base f_keep = 0.419, f_sim = 0.687\nsrv          load:    - prompt with length     136, lcp =      57, f_keep = 0.419, f_sim = 0.687\nsrv        update:  - cache state: 1 prompts, 4.252 MiB (limits: 8192.000 MiB, 4096 tokens, 262023 est)\nsrv        update:    - prompt 0x3b8cb0f0:     136 tokens, checkpoints:  0,     4.252 MiB\nsrv  update_promp: prompt cache update took 0.02 ms\nslot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> greedy \nslot launch_slot_: id  0 | task -1 | sampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64\n\ttop_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nslot launch_slot_: id  0 | task 223 | processing task, is_child = 0\nslot   operator(): id  0 | task 223 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 83\nslot   operator(): id  0 | task 223 | cached n_tokens = 57, memory_seq_rm [57, end)\nslot init_sampler: id  0 | task 223 | init sampler, took 0.01 ms, tokens: text = 83, total = 83\nslot print_timing: id  0 | task 223 | prompt eval time =     181.19 ms /    26 tokens (    6.97 ms per token,   143.49 tokens per second)\nslot print_timing: id  0 | task 223 |        eval time =     267.21 ms /    18 tokens (   15.72 ms per token,    63.62 tokens per second)\nslot print_timing: id  0 | task 223 |       total time =     448.40 ms /    44 tokens\nslot print_timing: id  0 | task 223 |    graphs reused =        213\nslot print_timing: id  0 | task 223 |   graph reallocs =          0    /     0        (same size) / (changed size)\nslot      release: id  0 | task 223 | stop processing: n_tokens = 100, truncated = 0\nsrv  update_slots: all slots are idle\n",
+    "start_ns": 56953609560100,
+    "end_ns": 56953688097000
+  },
+  {
+    "command": [
+      "docker",
+      "stop",
+      "vaak-offline-namespace-20261205-model"
+    ],
+    "exit_code": 0,
+    "stdout": "vaak-offline-namespace-20261205-model\n",
+    "stderr": "",
+    "start_ns": 56955773120200,
+    "end_ns": 56956463423900
+  },
+  {
+    "command": [
+      "docker",
+      "inspect",
+      "--format",
+      "{{json .State}}",
+      "vaak-offline-namespace-20261205-model"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"Status\":\"exited\",\"Running\":false,\"Paused\":false,\"Restarting\":false,\"OOMKilled\":false,\"Dead\":false,\"Pid\":0,\"ExitCode\":0,\"Error\":\"\",\"StartedAt\":\"2026-12-04T18:43:15.01822709Z\",\"FinishedAt\":\"2026-12-04T18:47:17.672603322Z\"}\n",
+    "stderr": "",
+    "start_ns": 56958692106800,
+    "end_ns": 56958751530000
+  },
+  {
+    "command": [
+      "docker",
+      "logs",
+      "--tail",
+      "120",
+      "vaak-offline-namespace-20261205-app"
+    ],
+    "exit_code": 0,
+    "stdout": "INFO:     127.0.0.1:42988 - \"GET /traces HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:42996 - \"GET /ready HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:44052 - \"GET /ready HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:37988 - \"GET /traces HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:37998 - \"GET /ready HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:49484 - \"GET /ready HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:49488 - \"GET /traces HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:54594 - \"GET /ready HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:54598 - \"GET /traces HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:45122 - \"GET /ready HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:47588 - \"GET /ready HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:47590 - \"GET /traces HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:57852 - \"GET /ready HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:57864 - \"GET /traces HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:42186 - \"GET /ready HTTP/1.1\" 200 OK\n",
+    "stderr": "2026-12-04 18:45:46.414 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"76ec13ce-8321-4409-9b8c-69c10a63e6ec\", \"session_id\": \"85a298f3-e2c0-4774-a5d4-645e41dbbdf8\", \"language\": \"en\", \"event\": \"first_audio_byte_out\", \"monotonic_ns\": 12255745745994, \"utc\": \"2026-12-04T18:45:46.414718+00:00\"}\n2026-12-04 18:45:49.054 | INFO     | vaak.pipeline:run:361 - Streaming LLM+TTS | sentences=2 chars=107 | completed=True\n2026-12-04 18:45:49.054 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"76ec13ce-8321-4409-9b8c-69c10a63e6ec\", \"session_id\": \"85a298f3-e2c0-4774-a5d4-645e41dbbdf8\", \"language\": \"en\", \"event\": \"turn_completed\", \"monotonic_ns\": 12258385438459, \"utc\": \"2026-12-04T18:45:49.054409+00:00\"}\n2026-12-04 18:45:49.054 | INFO     | vaak.pipeline:run:406 - Turn metrics: {\"session_id\": \"85a298f3-e2c0-4774-a5d4-645e41dbbdf8\", \"language\": \"en\", \"stt_ms\": 269.3164270003763, \"llm_first_token_ms\": 254.78327400014678, \"llm_total_ms\": 1190.037656999266, \"tts_first_chunk_ms\": 1183.849019000263, \"tts_total_ms\": 3825.9633429988753, \"first_audio_ms\": 1453.5287719991175, \"turn_ms\": 4095.8020589987427}\nINFO:     connection closed\n2026-12-04 18:45:49.510 | INFO     | vaak.agent:copy:401 - New WebRTC connection \u00e2\u20ac\u201d Session '0c6c9ffe-9d83-436c-a04e-60f9a8a3335b' lang='en'\nINFO:     ('127.0.0.1', 42990) - \"WebSocket /websocket/offer\" [accepted]\nINFO:     connection open\n2026-12-04 18:45:49.512 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"683c9bed-f218-4d2e-b844-3f784dabee93\", \"session_id\": \"0c6c9ffe-9d83-436c-a04e-60f9a8a3335b\", \"language\": \"en\", \"event\": \"audio_in\", \"monotonic_ns\": 12258843898099, \"utc\": \"2026-12-04T18:45:49.512869+00:00\"}\n2026-12-04 18:45:50.698 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"683c9bed-f218-4d2e-b844-3f784dabee93\", \"session_id\": \"0c6c9ffe-9d83-436c-a04e-60f9a8a3335b\", \"language\": \"en\", \"event\": \"speech_start_decision\", \"monotonic_ns\": 12260029605633, \"utc\": \"2026-12-04T18:45:50.698578+00:00\"}\n2026-12-04 18:45:50.700 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"683c9bed-f218-4d2e-b844-3f784dabee93\", \"session_id\": \"0c6c9ffe-9d83-436c-a04e-60f9a8a3335b\", \"language\": \"en\", \"event\": \"audio_queue_cleared\", \"monotonic_ns\": 12260031305035, \"utc\": \"2026-12-04T18:45:50.700276+00:00\"}\n2026-12-04 18:46:05.135 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"683c9bed-f218-4d2e-b844-3f784dabee93\", \"session_id\": \"0c6c9ffe-9d83-436c-a04e-60f9a8a3335b\", \"language\": \"en\", \"event\": \"endpoint_decision\", \"monotonic_ns\": 12274466641743, \"utc\": \"2026-12-04T18:46:05.135615+00:00\"}\n2026-12-04 18:46:05.155 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"0ebcfc32-110d-4f66-b81e-30534af60246\", \"session_id\": \"0c6c9ffe-9d83-436c-a04e-60f9a8a3335b\", \"language\": \"en\", \"event\": \"audio_in\", \"monotonic_ns\": 12274486415439, \"utc\": \"2026-12-04T18:46:05.155390+00:00\", \"received_during_previous_response\": true}\n2026-12-04 18:46:05.156 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"683c9bed-f218-4d2e-b844-3f784dabee93\", \"session_id\": \"0c6c9ffe-9d83-436c-a04e-60f9a8a3335b\", \"language\": \"en\", \"event\": \"stt_start\", \"monotonic_ns\": 12274487622216, \"utc\": \"2026-12-04T18:46:05.156593+00:00\", \"sample_rate\": 48000, \"shape\": [1, 748800], \"dtype\": \"int16\", \"peak\": 356.0}\n2026-12-04 18:46:06.102 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"683c9bed-f218-4d2e-b844-3f784dabee93\", \"session_id\": \"0c6c9ffe-9d83-436c-a04e-60f9a8a3335b\", \"language\": \"en\", \"event\": \"stt_final\", \"monotonic_ns\": 12275433796538, \"utc\": \"2026-12-04T18:46:06.102770+00:00\"}\n2026-12-04 18:46:06.103 | INFO     | vaak.pipeline:run:182 - STT 948 ms | chars=249\n2026-12-04 18:46:06.103 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"683c9bed-f218-4d2e-b844-3f784dabee93\", \"session_id\": \"0c6c9ffe-9d83-436c-a04e-60f9a8a3335b\", \"language\": \"en\", \"event\": \"llm_start\", \"monotonic_ns\": 12275434101577, \"utc\": \"2026-12-04T18:46:06.103072+00:00\"}\n2026-12-04 18:46:06.367 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"683c9bed-f218-4d2e-b844-3f784dabee93\", \"session_id\": \"0c6c9ffe-9d83-436c-a04e-60f9a8a3335b\", \"language\": \"en\", \"event\": \"llm_first_token\", \"monotonic_ns\": 12275698017833, \"utc\": \"2026-12-04T18:46:06.366991+00:00\"}\n2026-12-04 18:46:06.554 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"683c9bed-f218-4d2e-b844-3f784dabee93\", \"session_id\": \"0c6c9ffe-9d83-436c-a04e-60f9a8a3335b\", \"language\": \"en\", \"event\": \"tts_start\", \"monotonic_ns\": 12275885047700, \"utc\": \"2026-12-04T18:46:06.554021+00:00\"}\n2026-12-04 18:46:08.717 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"683c9bed-f218-4d2e-b844-3f784dabee93\", \"session_id\": \"0c6c9ffe-9d83-436c-a04e-60f9a8a3335b\", \"language\": \"en\", \"event\": \"first_tts_chunk\", \"monotonic_ns\": 12278051037318, \"utc\": \"2026-12-04T18:46:08.717386+00:00\"}\n2026-12-04 18:46:08.725 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"683c9bed-f218-4d2e-b844-3f784dabee93\", \"session_id\": \"0c6c9ffe-9d83-436c-a04e-60f9a8a3335b\", \"language\": \"en\", \"event\": \"first_audio_byte_out\", \"monotonic_ns\": 12278058622006, \"utc\": \"2026-12-04T18:46:08.724970+00:00\"}\n2026-12-04 18:46:10.791 | INFO     | vaak.pipeline:run:361 - Streaming LLM+TTS | sentences=4 chars=88 | completed=True\n2026-12-04 18:46:10.792 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"683c9bed-f218-4d2e-b844-3f784dabee93\", \"session_id\": \"0c6c9ffe-9d83-436c-a04e-60f9a8a3335b\", \"language\": \"en\", \"event\": \"turn_completed\", \"monotonic_ns\": 12280125866798, \"utc\": \"2026-12-04T18:46:10.792213+00:00\"}\n2026-12-04 18:46:10.792 | INFO     | vaak.pipeline:run:406 - Turn metrics: {\"session_id\": \"0c6c9ffe-9d83-436c-a04e-60f9a8a3335b\", \"language\": \"en\", \"stt_ms\": 948.4550039996975, \"llm_first_token_ms\": 264.1875480003364, \"llm_total_ms\": 3771.945451000647, \"tts_first_chunk_ms\": 2621.9670299997233, \"tts_total_ms\": 4691.361225999572, \"first_audio_ms\": 3570.7393680004316, \"turn_ms\": 5640.530716000285}\nINFO:     connection closed\n2026-12-04 18:46:11.235 | INFO     | vaak.agent:copy:401 - New WebRTC connection \u00e2\u20ac\u201d Session '885cb562-97d2-4d40-8acf-0946ec5ce3fb' lang='en'\nINFO:     ('127.0.0.1', 38000) - \"WebSocket /websocket/offer\" [accepted]\nINFO:     connection open\n2026-12-04 18:46:11.240 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"dff71eb7-fc03-443e-a6a1-50b7f03750d3\", \"session_id\": \"885cb562-97d2-4d40-8acf-0946ec5ce3fb\", \"language\": \"en\", \"event\": \"audio_in\", \"monotonic_ns\": 12280574438729, \"utc\": \"2026-12-04T18:46:11.240785+00:00\"}\n2026-12-04 18:46:12.425 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"dff71eb7-fc03-443e-a6a1-50b7f03750d3\", \"session_id\": \"885cb562-97d2-4d40-8acf-0946ec5ce3fb\", \"language\": \"en\", \"event\": \"speech_start_decision\", \"monotonic_ns\": 12281759444910, \"utc\": \"2026-12-04T18:46:12.425793+00:00\"}\n2026-12-04 18:46:12.427 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"dff71eb7-fc03-443e-a6a1-50b7f03750d3\", \"session_id\": \"885cb562-97d2-4d40-8acf-0946ec5ce3fb\", \"language\": \"en\", \"event\": \"audio_queue_cleared\", \"monotonic_ns\": 12281761089648, \"utc\": \"2026-12-04T18:46:12.427435+00:00\"}\n2026-12-04 18:46:19.042 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"dff71eb7-fc03-443e-a6a1-50b7f03750d3\", \"session_id\": \"885cb562-97d2-4d40-8acf-0946ec5ce3fb\", \"language\": \"en\", \"event\": \"endpoint_decision\", \"monotonic_ns\": 12288376544138, \"utc\": \"2026-12-04T18:46:19.042892+00:00\"}\n2026-12-04 18:46:19.054 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"dff71eb7-fc03-443e-a6a1-50b7f03750d3\", \"session_id\": \"885cb562-97d2-4d40-8acf-0946ec5ce3fb\", \"language\": \"en\", \"event\": \"stt_start\", \"monotonic_ns\": 12288387691684, \"utc\": \"2026-12-04T18:46:19.054039+00:00\", \"sample_rate\": 48000, \"shape\": [1, 374400], \"dtype\": \"int16\", \"peak\": 8306.0}\n2026-12-04 18:46:19.066 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"a1147b9e-688d-4b1f-a650-983c45a1e0a0\", \"session_id\": \"885cb562-97d2-4d40-8acf-0946ec5ce3fb\", \"language\": \"en\", \"event\": \"audio_in\", \"monotonic_ns\": 12288400129728, \"utc\": \"2026-12-04T18:46:19.066478+00:00\", \"received_during_previous_response\": true}\n2026-12-04 18:46:19.482 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"dff71eb7-fc03-443e-a6a1-50b7f03750d3\", \"session_id\": \"885cb562-97d2-4d40-8acf-0946ec5ce3fb\", \"language\": \"en\", \"event\": \"stt_final\", \"monotonic_ns\": 12288815885517, \"utc\": \"2026-12-04T18:46:19.482234+00:00\"}\n2026-12-04 18:46:19.482 | INFO     | vaak.pipeline:run:182 - STT 429 ms | chars=107\n2026-12-04 18:46:19.482 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"dff71eb7-fc03-443e-a6a1-50b7f03750d3\", \"session_id\": \"885cb562-97d2-4d40-8acf-0946ec5ce3fb\", \"language\": \"en\", \"event\": \"llm_start\", \"monotonic_ns\": 12288816201889, \"utc\": \"2026-12-04T18:46:19.482547+00:00\"}\n2026-12-04 18:46:19.697 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"dff71eb7-fc03-443e-a6a1-50b7f03750d3\", \"session_id\": \"885cb562-97d2-4d40-8acf-0946ec5ce3fb\", \"language\": \"en\", \"event\": \"llm_first_token\", \"monotonic_ns\": 12289031316597, \"utc\": \"2026-12-04T18:46:19.697664+00:00\"}\n2026-12-04 18:46:19.972 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"dff71eb7-fc03-443e-a6a1-50b7f03750d3\", \"session_id\": \"885cb562-97d2-4d40-8acf-0946ec5ce3fb\", \"language\": \"en\", \"event\": \"tts_start\", \"monotonic_ns\": 12289306194900, \"utc\": \"2026-12-04T18:46:19.972542+00:00\"}\n2026-12-04 18:46:23.414 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"dff71eb7-fc03-443e-a6a1-50b7f03750d3\", \"session_id\": \"885cb562-97d2-4d40-8acf-0946ec5ce3fb\", \"language\": \"en\", \"event\": \"first_tts_chunk\", \"monotonic_ns\": 12292748303021, \"utc\": \"2026-12-04T18:46:23.414651+00:00\"}\n2026-12-04 18:46:23.419 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"dff71eb7-fc03-443e-a6a1-50b7f03750d3\", \"session_id\": \"885cb562-97d2-4d40-8acf-0946ec5ce3fb\", \"language\": \"en\", \"event\": \"first_audio_byte_out\", \"monotonic_ns\": 12292753184267, \"utc\": \"2026-12-04T18:46:23.419532+00:00\"}\n2026-12-04 18:46:23.430 | INFO     | vaak.pipeline:run:361 - Streaming LLM+TTS | sentences=1 chars=96 | completed=True\n2026-12-04 18:46:23.430 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"dff71eb7-fc03-443e-a6a1-50b7f03750d3\", \"session_id\": \"885cb562-97d2-4d40-8acf-0946ec5ce3fb\", \"language\": \"en\", \"event\": \"turn_completed\", \"monotonic_ns\": 12292764336443, \"utc\": \"2026-12-04T18:46:23.430682+00:00\"}\n2026-12-04 18:46:23.431 | INFO     | vaak.pipeline:run:406 - Turn metrics: {\"session_id\": \"885cb562-97d2-4d40-8acf-0946ec5ce3fb\", \"language\": \"en\", \"stt_ms\": 429.14399100118317, \"llm_first_token_ms\": 215.30573400013964, \"llm_total_ms\": 489.98765999931493, \"tts_first_chunk_ms\": 3932.4976220013923, \"tts_total_ms\": 3947.709798001597, \"first_audio_ms\": 4361.965058998976, \"turn_ms\": 4377.598633998787}\nINFO:     connection closed\n2026-12-04 18:46:23.881 | INFO     | vaak.agent:copy:401 - New WebRTC connection \u00e2\u20ac\u201d Session 'c583eaa4-a614-45d7-b596-263f23c6a81d' lang='en'\nINFO:     ('127.0.0.1', 49498) - \"WebSocket /websocket/offer\" [accepted]\nINFO:     connection open\n2026-12-04 18:46:23.884 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"1b1e3493-f92d-428d-a1c9-33e7b8e5e56f\", \"session_id\": \"c583eaa4-a614-45d7-b596-263f23c6a81d\", \"language\": \"en\", \"event\": \"audio_in\", \"monotonic_ns\": 12293217692776, \"utc\": \"2026-12-04T18:46:23.884040+00:00\"}\n2026-12-04 18:46:25.672 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"1b1e3493-f92d-428d-a1c9-33e7b8e5e56f\", \"session_id\": \"c583eaa4-a614-45d7-b596-263f23c6a81d\", \"language\": \"en\", \"event\": \"speech_start_decision\", \"monotonic_ns\": 12295005920341, \"utc\": \"2026-12-04T18:46:25.672268+00:00\"}\n2026-12-04 18:46:25.675 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"1b1e3493-f92d-428d-a1c9-33e7b8e5e56f\", \"session_id\": \"c583eaa4-a614-45d7-b596-263f23c6a81d\", \"language\": \"en\", \"event\": \"audio_queue_cleared\", \"monotonic_ns\": 12295009157601, \"utc\": \"2026-12-04T18:46:25.675505+00:00\"}\n2026-12-04 18:46:30.482 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"1b1e3493-f92d-428d-a1c9-33e7b8e5e56f\", \"session_id\": \"c583eaa4-a614-45d7-b596-263f23c6a81d\", \"language\": \"en\", \"event\": \"endpoint_decision\", \"monotonic_ns\": 12299815914664, \"utc\": \"2026-12-04T18:46:30.482264+00:00\"}\n2026-12-04 18:46:30.490 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"eb4f29bc-73a2-48c6-ac23-d4173b0e7f54\", \"session_id\": \"c583eaa4-a614-45d7-b596-263f23c6a81d\", \"language\": \"en\", \"event\": \"audio_in\", \"monotonic_ns\": 12299823649512, \"utc\": \"2026-12-04T18:46:30.489997+00:00\", \"received_during_previous_response\": true}\n2026-12-04 18:46:30.490 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"1b1e3493-f92d-428d-a1c9-33e7b8e5e56f\", \"session_id\": \"c583eaa4-a614-45d7-b596-263f23c6a81d\", \"language\": \"en\", \"event\": \"stt_start\", \"monotonic_ns\": 12299824189610, \"utc\": \"2026-12-04T18:46:30.490536+00:00\", \"sample_rate\": 48000, \"shape\": [1, 316800], \"dtype\": \"int16\", \"peak\": 781.0}\n2026-12-04 18:46:30.781 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"1b1e3493-f92d-428d-a1c9-33e7b8e5e56f\", \"session_id\": \"c583eaa4-a614-45d7-b596-263f23c6a81d\", \"language\": \"en\", \"event\": \"stt_final\", \"monotonic_ns\": 12300114984950, \"utc\": \"2026-12-04T18:46:30.781335+00:00\"}\n2026-12-04 18:46:30.781 | INFO     | vaak.pipeline:run:182 - STT 292 ms | chars=80\n2026-12-04 18:46:30.781 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"1b1e3493-f92d-428d-a1c9-33e7b8e5e56f\", \"session_id\": \"c583eaa4-a614-45d7-b596-263f23c6a81d\", \"language\": \"en\", \"event\": \"llm_start\", \"monotonic_ns\": 12300115487839, \"utc\": \"2026-12-04T18:46:30.781833+00:00\"}\n2026-12-04 18:46:30.996 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"1b1e3493-f92d-428d-a1c9-33e7b8e5e56f\", \"session_id\": \"c583eaa4-a614-45d7-b596-263f23c6a81d\", \"language\": \"en\", \"event\": \"llm_first_token\", \"monotonic_ns\": 12300329632354, \"utc\": \"2026-12-04T18:46:30.995981+00:00\"}\n2026-12-04 18:46:31.038 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"1b1e3493-f92d-428d-a1c9-33e7b8e5e56f\", \"session_id\": \"c583eaa4-a614-45d7-b596-263f23c6a81d\", \"language\": \"en\", \"event\": \"tts_start\", \"monotonic_ns\": 12300372537997, \"utc\": \"2026-12-04T18:46:31.038885+00:00\"}\n2026-12-04 18:46:31.830 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"1b1e3493-f92d-428d-a1c9-33e7b8e5e56f\", \"session_id\": \"c583eaa4-a614-45d7-b596-263f23c6a81d\", \"language\": \"en\", \"event\": \"first_tts_chunk\", \"monotonic_ns\": 12301163822306, \"utc\": \"2026-12-04T18:46:31.830171+00:00\"}\n2026-12-04 18:46:31.832 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"1b1e3493-f92d-428d-a1c9-33e7b8e5e56f\", \"session_id\": \"c583eaa4-a614-45d7-b596-263f23c6a81d\", \"language\": \"en\", \"event\": \"first_audio_byte_out\", \"monotonic_ns\": 12301165698298, \"utc\": \"2026-12-04T18:46:31.832045+00:00\"}\n2026-12-04 18:46:34.602 | INFO     | vaak.pipeline:run:361 - Streaming LLM+TTS | sentences=2 chars=107 | completed=True\n2026-12-04 18:46:34.602 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"1b1e3493-f92d-428d-a1c9-33e7b8e5e56f\", \"session_id\": \"c583eaa4-a614-45d7-b596-263f23c6a81d\", \"language\": \"en\", \"event\": \"turn_completed\", \"monotonic_ns\": 12303936247794, \"utc\": \"2026-12-04T18:46:34.602594+00:00\"}\n2026-12-04 18:46:34.602 | INFO     | vaak.pipeline:run:406 - Turn metrics: {\"session_id\": \"c583eaa4-a614-45d7-b596-263f23c6a81d\", \"language\": \"en\", \"stt_ms\": 292.3747680015367, \"llm_first_token_ms\": 214.4031839998206, \"llm_total_ms\": 1053.9925769990077, \"tts_first_chunk_ms\": 1048.6446770009934, \"tts_total_ms\": 3820.4989210007625, \"first_audio_ms\": 1341.5355710003496, \"turn_ms\": 4113.629256000422}\nINFO:     connection closed\n2026-12-04 18:46:35.058 | INFO     | vaak.agent:copy:401 - New WebRTC connection \u00e2\u20ac\u201d Session '9c1e62c0-a85b-430a-ada3-da1ffcd87843' lang='en'\nINFO:     ('127.0.0.1', 54600) - \"WebSocket /websocket/offer\" [accepted]\nINFO:     connection open\n2026-12-04 18:46:35.060 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"94420c59-08d3-47d2-acf3-24886b1ac20d\", \"session_id\": \"9c1e62c0-a85b-430a-ada3-da1ffcd87843\", \"language\": \"en\", \"event\": \"audio_in\", \"monotonic_ns\": 12304394460051, \"utc\": \"2026-12-04T18:46:35.060806+00:00\"}\n2026-12-04 18:46:36.245 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"94420c59-08d3-47d2-acf3-24886b1ac20d\", \"session_id\": \"9c1e62c0-a85b-430a-ada3-da1ffcd87843\", \"language\": \"en\", \"event\": \"speech_start_decision\", \"monotonic_ns\": 12305578715607, \"utc\": \"2026-12-04T18:46:36.245063+00:00\"}\n2026-12-04 18:46:36.246 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"94420c59-08d3-47d2-acf3-24886b1ac20d\", \"session_id\": \"9c1e62c0-a85b-430a-ada3-da1ffcd87843\", \"language\": \"en\", \"event\": \"audio_queue_cleared\", \"monotonic_ns\": 12305580534491, \"utc\": \"2026-12-04T18:46:36.246881+00:00\"}\n2026-12-04 18:46:50.682 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"94420c59-08d3-47d2-acf3-24886b1ac20d\", \"session_id\": \"9c1e62c0-a85b-430a-ada3-da1ffcd87843\", \"language\": \"en\", \"event\": \"endpoint_decision\", \"monotonic_ns\": 12320018170660, \"utc\": \"2026-12-04T18:46:50.682282+00:00\"}\n2026-12-04 18:46:50.703 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"bda5e9f0-c58f-4aea-ab77-6d672cf05cf0\", \"session_id\": \"9c1e62c0-a85b-430a-ada3-da1ffcd87843\", \"language\": \"en\", \"event\": \"audio_in\", \"monotonic_ns\": 12320039261126, \"utc\": \"2026-12-04T18:46:50.703373+00:00\", \"received_during_previous_response\": true}\n2026-12-04 18:46:50.707 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"94420c59-08d3-47d2-acf3-24886b1ac20d\", \"session_id\": \"9c1e62c0-a85b-430a-ada3-da1ffcd87843\", \"language\": \"en\", \"event\": \"stt_start\", \"monotonic_ns\": 12320043562089, \"utc\": \"2026-12-04T18:46:50.707673+00:00\", \"sample_rate\": 48000, \"shape\": [1, 748800], \"dtype\": \"int16\", \"peak\": 356.0}\n2026-12-04 18:46:51.598 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"94420c59-08d3-47d2-acf3-24886b1ac20d\", \"session_id\": \"9c1e62c0-a85b-430a-ada3-da1ffcd87843\", \"language\": \"en\", \"event\": \"stt_final\", \"monotonic_ns\": 12320934123470, \"utc\": \"2026-12-04T18:46:51.598236+00:00\"}\n2026-12-04 18:46:51.598 | INFO     | vaak.pipeline:run:182 - STT 895 ms | chars=249\n2026-12-04 18:46:51.598 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"94420c59-08d3-47d2-acf3-24886b1ac20d\", \"session_id\": \"9c1e62c0-a85b-430a-ada3-da1ffcd87843\", \"language\": \"en\", \"event\": \"llm_start\", \"monotonic_ns\": 12320934512446, \"utc\": \"2026-12-04T18:46:51.598621+00:00\"}\n2026-12-04 18:46:51.852 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"94420c59-08d3-47d2-acf3-24886b1ac20d\", \"session_id\": \"9c1e62c0-a85b-430a-ada3-da1ffcd87843\", \"language\": \"en\", \"event\": \"llm_first_token\", \"monotonic_ns\": 12321188623125, \"utc\": \"2026-12-04T18:46:51.852734+00:00\"}\n2026-12-04 18:46:52.125 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"94420c59-08d3-47d2-acf3-24886b1ac20d\", \"session_id\": \"9c1e62c0-a85b-430a-ada3-da1ffcd87843\", \"language\": \"en\", \"event\": \"tts_start\", \"monotonic_ns\": 12321461403153, \"utc\": \"2026-12-04T18:46:52.125514+00:00\"}\n2026-12-04 18:46:54.380 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"94420c59-08d3-47d2-acf3-24886b1ac20d\", \"session_id\": \"9c1e62c0-a85b-430a-ada3-da1ffcd87843\", \"language\": \"en\", \"event\": \"first_tts_chunk\", \"monotonic_ns\": 12323716208081, \"utc\": \"2026-12-04T18:46:54.380318+00:00\"}\n2026-12-04 18:46:54.382 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"94420c59-08d3-47d2-acf3-24886b1ac20d\", \"session_id\": \"9c1e62c0-a85b-430a-ada3-da1ffcd87843\", \"language\": \"en\", \"event\": \"first_audio_byte_out\", \"monotonic_ns\": 12323718737309, \"utc\": \"2026-12-04T18:46:54.382846+00:00\"}\n2026-12-04 18:46:56.461 | INFO     | vaak.pipeline:run:361 - Streaming LLM+TTS | sentences=4 chars=88 | completed=True\n2026-12-04 18:46:56.462 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"94420c59-08d3-47d2-acf3-24886b1ac20d\", \"session_id\": \"9c1e62c0-a85b-430a-ada3-da1ffcd87843\", \"language\": \"en\", \"event\": \"turn_completed\", \"monotonic_ns\": 12325798379561, \"utc\": \"2026-12-04T18:46:56.462488+00:00\"}\n2026-12-04 18:46:56.462 | INFO     | vaak.pipeline:run:406 - Turn metrics: {\"session_id\": \"9c1e62c0-a85b-430a-ada3-da1ffcd87843\", \"language\": \"en\", \"stt_ms\": 895.0629499995557, \"llm_first_token_ms\": 254.34561200017924, \"llm_total_ms\": 3921.0266999998566, \"tts_first_chunk_ms\": 2782.1529360007844, \"tts_total_ms\": 4863.22707600084, \"first_audio_ms\": 3677.619849999246, \"turn_ms\": 5759.3308839987}\nINFO:     connection closed\n2026-12-04 18:46:56.891 | INFO     | vaak.agent:copy:401 - New WebRTC connection \u00e2\u20ac\u201d Session '4ef054cd-b040-48d3-84c1-c4f609c8267f' lang='en'\nINFO:     ('127.0.0.1', 47600) - \"WebSocket /websocket/offer\" [accepted]\nINFO:     connection open\n2026-12-04 18:46:56.893 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"d86728ad-61bf-450b-bde1-644461699d5a\", \"session_id\": \"4ef054cd-b040-48d3-84c1-c4f609c8267f\", \"language\": \"en\", \"event\": \"audio_in\", \"monotonic_ns\": 12326229696165, \"utc\": \"2026-12-04T18:46:56.893805+00:00\"}\n2026-12-04 18:46:58.078 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"d86728ad-61bf-450b-bde1-644461699d5a\", \"session_id\": \"4ef054cd-b040-48d3-84c1-c4f609c8267f\", \"language\": \"en\", \"event\": \"speech_start_decision\", \"monotonic_ns\": 12327414292520, \"utc\": \"2026-12-04T18:46:58.078403+00:00\"}\n2026-12-04 18:46:58.080 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"d86728ad-61bf-450b-bde1-644461699d5a\", \"session_id\": \"4ef054cd-b040-48d3-84c1-c4f609c8267f\", \"language\": \"en\", \"event\": \"audio_queue_cleared\", \"monotonic_ns\": 12327416283780, \"utc\": \"2026-12-04T18:46:58.080393+00:00\"}\n2026-12-04 18:47:04.695 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"d86728ad-61bf-450b-bde1-644461699d5a\", \"session_id\": \"4ef054cd-b040-48d3-84c1-c4f609c8267f\", \"language\": \"en\", \"event\": \"endpoint_decision\", \"monotonic_ns\": 12334031062568, \"utc\": \"2026-12-04T18:47:04.695173+00:00\"}\n2026-12-04 18:47:04.704 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"f67a59a5-11b6-4288-ba81-09be4e3764f3\", \"session_id\": \"4ef054cd-b040-48d3-84c1-c4f609c8267f\", \"language\": \"en\", \"event\": \"audio_in\", \"monotonic_ns\": 12334040340921, \"utc\": \"2026-12-04T18:47:04.704450+00:00\", \"received_during_previous_response\": true}\n2026-12-04 18:47:04.705 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"d86728ad-61bf-450b-bde1-644461699d5a\", \"session_id\": \"4ef054cd-b040-48d3-84c1-c4f609c8267f\", \"language\": \"en\", \"event\": \"stt_start\", \"monotonic_ns\": 12334041222071, \"utc\": \"2026-12-04T18:47:04.705331+00:00\", \"sample_rate\": 48000, \"shape\": [1, 374400], \"dtype\": \"int16\", \"peak\": 8306.0}\n2026-12-04 18:47:05.081 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"d86728ad-61bf-450b-bde1-644461699d5a\", \"session_id\": \"4ef054cd-b040-48d3-84c1-c4f609c8267f\", \"language\": \"en\", \"event\": \"stt_final\", \"monotonic_ns\": 12334416840771, \"utc\": \"2026-12-04T18:47:05.080952+00:00\"}\n2026-12-04 18:47:05.081 | INFO     | vaak.pipeline:run:182 - STT 377 ms | chars=107\n2026-12-04 18:47:05.081 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"d86728ad-61bf-450b-bde1-644461699d5a\", \"session_id\": \"4ef054cd-b040-48d3-84c1-c4f609c8267f\", \"language\": \"en\", \"event\": \"llm_start\", \"monotonic_ns\": 12334417115852, \"utc\": \"2026-12-04T18:47:05.081224+00:00\"}\n2026-12-04 18:47:05.290 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"d86728ad-61bf-450b-bde1-644461699d5a\", \"session_id\": \"4ef054cd-b040-48d3-84c1-c4f609c8267f\", \"language\": \"en\", \"event\": \"llm_first_token\", \"monotonic_ns\": 12334625956237, \"utc\": \"2026-12-04T18:47:05.290067+00:00\"}\n2026-12-04 18:47:05.557 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"d86728ad-61bf-450b-bde1-644461699d5a\", \"session_id\": \"4ef054cd-b040-48d3-84c1-c4f609c8267f\", \"language\": \"en\", \"event\": \"tts_start\", \"monotonic_ns\": 12334893658565, \"utc\": \"2026-12-04T18:47:05.557768+00:00\"}\n2026-12-04 18:47:08.993 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"d86728ad-61bf-450b-bde1-644461699d5a\", \"session_id\": \"4ef054cd-b040-48d3-84c1-c4f609c8267f\", \"language\": \"en\", \"event\": \"first_tts_chunk\", \"monotonic_ns\": 12338330743552, \"utc\": \"2026-12-04T18:47:08.993839+00:00\"}\n2026-12-04 18:47:08.997 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"d86728ad-61bf-450b-bde1-644461699d5a\", \"session_id\": \"4ef054cd-b040-48d3-84c1-c4f609c8267f\", \"language\": \"en\", \"event\": \"first_audio_byte_out\", \"monotonic_ns\": 12338334295202, \"utc\": \"2026-12-04T18:47:08.997389+00:00\"}\n2026-12-04 18:47:09.008 | INFO     | vaak.pipeline:run:361 - Streaming LLM+TTS | sentences=1 chars=96 | completed=True\n2026-12-04 18:47:09.008 | INFO     | vaak.tracing:record:70 - voice_event {\"trace_id\": \"d86728ad-61bf-450b-bde1-644461699d5a\", \"session_id\": \"4ef054cd-b040-48d3-84c1-c4f609c8267f\", \"language\": \"en\", \"event\": \"turn_completed\", \"monotonic_ns\": 12338345846057, \"utc\": \"2026-12-04T18:47:09.008939+00:00\"}\n2026-12-04 18:47:09.009 | INFO     | vaak.pipeline:run:406 - Turn metrics: {\"session_id\": \"4ef054cd-b040-48d3-84c1-c4f609c8267f\", \"language\": \"en\", \"stt_ms\": 377.08601800113684, \"llm_first_token_ms\": 209.0261900011683, \"llm_total_ms\": 476.5350270008639, \"tts_first_chunk_ms\": 3913.868924999406, \"tts_total_ms\": 3928.6012510001456, \"first_audio_ms\": 4291.2413670001115, \"turn_ms\": 4306.099800998709}\nINFO:     connection closed\n",
+    "start_ns": 56961002214900,
+    "end_ns": 56961065720100
+  },
+  {
+    "command": [
+      "docker",
+      "stop",
+      "vaak-offline-namespace-20261205-app"
+    ],
+    "exit_code": 0,
+    "stdout": "vaak-offline-namespace-20261205-app\n",
+    "stderr": "",
+    "start_ns": 56963089165200,
+    "end_ns": 56964761595600
+  },
+  {
+    "command": [
+      "docker",
+      "inspect",
+      "--format",
+      "{{json .State}}",
+      "vaak-offline-namespace-20261205-app"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"Status\":\"exited\",\"Running\":false,\"Paused\":false,\"Restarting\":false,\"OOMKilled\":false,\"Dead\":false,\"Pid\":0,\"ExitCode\":137,\"Error\":\"\",\"StartedAt\":\"2026-12-04T18:43:19.208291625Z\",\"FinishedAt\":\"2026-12-04T18:47:26.048217843Z\",\"Health\":{\"Status\":\"unhealthy\",\"FailingStreak\":1,\"Log\":[{\"Start\":\"2026-12-04T18:46:42.594478694Z\",\"End\":\"2026-12-04T18:46:43.044598551Z\",\"ExitCode\":0,\"Output\":\"  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\\n                                 Dload  Upload   Total   Spent    Left  Speed\\n\\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\\r100    18  100    18    0     0     48      0 --:--:-- --:--:-- --:--:--    49\\n{\\\"status\\\":\\\"ready\\\"}\"},{\"Start\":\"2026-12-04T18:46:53.045524151Z\",\"End\":\"2026-12-04T18:46:53.572333021Z\",\"ExitCode\":0,\"Output\":\"  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\\n                                 Dload  Upload   Total   Spent    Left  Speed\\n\\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\\r100    18  100    18   {\\\"status\\\":\\\"ready\\\"} 0     0     49      0 --:--:-- --:--:-- --:--:--    49\\n\"},{\"Start\":\"2026-12-04T18:47:03.573473421Z\",\"End\":\"2026-12-04T18:47:03.996096698Z\",\"ExitCode\":0,\"Output\":\"  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\\n                                 Dload  Upload   Total   Spent    Left  Speed\\n\\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\\r100    18  100    18    0     0     53      0 --:--:-- --:--:-- --:--:--    53\\n{\\\"status\\\":\\\"ready\\\"}\"},{\"Start\":\"2026-12-04T18:47:13.996213484Z\",\"End\":\"2026-12-04T18:47:14.422373641Z\",\"ExitCode\":0,\"Output\":\"  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\\n                                 Dload  Upload   Total   Spent    Left  Speed\\n\\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\\r100    18  100    18    0     0     51      0 --:--:-- --:--:-- --:--:--    51\\n{\\\"status\\\":\\\"ready\\\"}\"},{\"Start\":\"2026-12-04T18:47:24.423793507Z\",\"End\":\"2026-12-04T18:47:24.493621458Z\",\"ExitCode\":1,\"Output\":\"  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\\n                                 Dload  Upload   Total   Spent    Left  Speed\\n\\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\\r  0   106    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\\ncurl: (22) The requested URL returned error: 503\\n\"}]}}\n",
+    "stderr": "",
+    "start_ns": 56966988793000,
+    "end_ns": 56967043371700
+  }
+]
