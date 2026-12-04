@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-04T14:27:43.587425+00:00",
+  "commit": "be9b39682a4c993685293d642ae8eb57010b9387",
+  "versions": {
+    "phonemizer-fork": "3.3.1",
+    "espeakng-loader": "0.2.4",
+    "kokoro-onnx": "0.4.7"
+  },
+  "configuration": "installed eSpeak language registry; no model inference",
+  "supported_aliases": {
+    "en-029": "English (Caribbean)",
+    "en-gb": "English (Great Britain)",
+    "en-gb-scotland": "English (Scotland)",
+    "en-gb-x-gbclan": "English (Lancaster)",
+    "en-gb-x-gbcwmd": "English (West Midlands)",
+    "en-gb-x-rp": "English (Received Pronunciation)",
+    "en-shaw": "English (Shavian alphabet)",
+    "en-us": "English (America)",
+    "en-us-nyc": "English (America, New York City)",
+    "es": "Spanish (Spain)",
+    "es-419": "Spanish (Latin America)",
+    "fr-be": "French (Belgium)",
+    "fr-ch": "French (Switzerland)",
+    "fr-fr": "French (France)",
+    "hi": "Hindi"
+  },
+  "fr_accepted": false,
+  "fr_fr_accepted": true,
+  "source": "https://bootphon.github.io/phonemizer/cli.html"
+}

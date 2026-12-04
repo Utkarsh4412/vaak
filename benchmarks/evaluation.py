@@ -3,8 +3,27 @@
 from __future__ import annotations
 
 import unicodedata
+from math import sqrt
+from statistics import NormalDist
 
 import numpy as np
+
+
+def binomial_interval(correct: int, total: int) -> dict:
+    """Wilson interval for a finite clip-level detection count."""
+    if not total:
+        return {"correct": correct, "total": total, "accuracy": None, "wilson_95_interval": None}
+    p = correct / total
+    z = NormalDist().inv_cdf(0.975)
+    denominator = 1 + z * z / total
+    center = (p + z * z / (2 * total)) / denominator
+    half = z * sqrt(p * (1 - p) / total + z * z / (4 * total * total)) / denominator
+    return {
+        "correct": correct,
+        "total": total,
+        "accuracy": p,
+        "wilson_95_interval": [max(0, center - half), min(1, center + half)],
+    }
 
 
 def normalize(text: str) -> str:

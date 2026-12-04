@@ -41,7 +41,9 @@ def main() -> None:
     parser.add_argument("--audio-dir", required=True)
     parser.add_argument("--ollama-url", default="http://127.0.0.1:11435")
     parser.add_argument("--count", type=int, default=10)
+    parser.add_argument("--languages", nargs="+", choices=list(LANGUAGES), default=list(LANGUAGES))
     args = parser.parse_args()
+    languages = {name: LANGUAGES[name] for name in args.languages}
     output, audio_dir = Path(args.output), Path(args.audio_dir)
     output.mkdir(parents=True, exist_ok=False)
     audio_dir.mkdir(parents=True, exist_ok=True)
@@ -49,10 +51,10 @@ def main() -> None:
     logger.add(lambda message: print(message, end="", flush=True), level="WARNING")
     datasets = {
         name: json.loads((Path(args.dataset_dir) / (name + ".json")).read_text(encoding="utf8"))
-        for name in LANGUAGES
+        for name in languages
     }
     config = vars(args) | {
-        "languages": LANGUAGES,
+        "languages": languages,
         "stt": {
             "model": "small",
             "device": "cpu",
@@ -86,13 +88,13 @@ def main() -> None:
             "acoustic_id": "Whisper decode metadata evaluated separately with no language supplied",
             "stt": stt.model_info,
             "tts": tts.model_info,
-            "voices": {language: tts.resolve_voice(language) for language in LANGUAGES.values()},
+            "voices": {language: tts.resolve_voice(language) for language in languages.values()},
             "model_voice_inventory": sorted(tts._available_voices),
             "other_languages": "Spanish and Hinglish mappings exist but are outside this dataset evaluation; no Marathi TTS claim",
         },
     )
     rows = []
-    for name, language in LANGUAGES.items():
+    for name, language in languages.items():
         clips = [r for r in datasets[name]["clips"] if r["split"] == "validation"][:1] + [
             r for r in datasets[name]["clips"] if r["split"] == "test"
         ][: args.count]
@@ -195,7 +197,7 @@ def main() -> None:
             )
     write(output / "clips.json", rows)
     summary = {}
-    for language in LANGUAGES.values():
+    for language in languages.values():
         selected = [row for row in rows if row["language"] == language and not row["warmup"]]
         valid = [row["buffer_to_first_pcm_ms"] for row in selected if row["status"] == "completed"]
         summary[language] = {
