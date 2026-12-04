@@ -16,6 +16,7 @@ htmlcov/
 # Environment and secrets
 .env
 *.env
+!.env.example
 
 # Config files with real values (examples are checked in)
 config.yaml

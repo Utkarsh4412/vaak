@@ -12,6 +12,7 @@ permissions:
 jobs:
   ci:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - uses: actions/checkout@v4
@@ -38,4 +39,8 @@ jobs:
         run: uv run mypy vaak
 
       - name: Test
-        run: uv run pytest tests/unit --tb=short -q
+        timeout-minutes: 5
+        env:
+          HF_HUB_OFFLINE: "1"
+          GRADIO_ANALYTICS_ENABLED: "False"
+        run: uv run pytest --tb=short -q

@@ -40,7 +40,10 @@ uv run vaak --language hi-en
 
 vaak manages multi-user WebRTC calls with a thread-safe concurrency semaphore (`max_concurrent_sessions`, default 4). When capacity is saturated, incoming calls receive an immediate busy response within 200 ms to protect audio stream latency.
 
-Measured Time-To-First-Audio (TTFA) under concurrent sessions:
+Historical simulated Time-To-First-Audio (TTFA) timings from
+`benchmarks/results/load_20261015.json` are preserved below. The driver in
+`benchmarks/bench_concurrent.py` uses fixed sleeps in simulated STT, LLM and TTS
+adapters with dummy audio. Real-model latency and capacity remain unmeasured.
 
 | Concurrent Sessions (N) | TTFA p50 | TTFA p95 | Result |
 |---|---|---|---|
@@ -49,7 +52,7 @@ Measured Time-To-First-Audio (TTFA) under concurrent sessions:
 | 4 | 152.2 ms | 152.6 ms | Serving |
 | > 4 (at capacity) | < 5 ms | < 10 ms | Busy tone response |
 
-Run the concurrency load benchmark:
+Run the simulated concurrency harness:
 ```powershell
 uv run python benchmarks/bench_concurrent.py --n 1 2 4 --reps 3
 ```

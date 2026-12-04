@@ -19,7 +19,7 @@ import sys
 
 from loguru import logger
 
-from vaak.agent import attach_app_endpoints, build_agent
+from vaak.agent import StartupError, attach_app_endpoints, build_agent
 from vaak.config import load_config
 
 
@@ -108,8 +108,18 @@ def main(argv: list[str] | None = None) -> None:
         cli_overrides["log_level"] = args.log_level
 
     config = load_config(config_path=args.config, cli_overrides=cli_overrides)
-    handler = build_agent(config)
-    stream = handler.build_stream()
+    try:
+        handler = build_agent(config)
+        stream = handler.build_stream()
+    except StartupError as exc:
+        logger.error(str(exc))
+        raise SystemExit(1) from None
+    except Exception:
+        logger.error(
+            "Startup failed. Check the local Ollama service and configured model, "
+            "STT weights, Kokoro weights and voice, and VAD weights in HF_HOME."
+        )
+        raise SystemExit(1) from None
 
     if config.phone:
         logger.info("Starting phone interface…")

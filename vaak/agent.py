@@ -17,10 +17,12 @@ copy() creates a new Session(uuid4()) for every connection.
 
 from __future__ import annotations
 
+import json
 import threading
 import time
 import urllib.request
 from collections.abc import Generator
+from typing import cast
 
 import numpy as np
 from fastapi import FastAPI, Request
@@ -38,6 +40,35 @@ from vaak.stt.faster_whisper import FasterWhisperSTT
 from vaak.stt.lang_detect import LangDetectRouter
 from vaak.stt.moonshine import MoonshineSTT
 from vaak.tts.kokoro import KokoroTTS
+
+
+class StartupError(RuntimeError):
+    """An actionable local dependency error safe to display at startup."""
+
+
+def check_ollama(config: AgentConfig) -> None:
+    """Require the configured model before loading speech models."""
+    url = f"{config.llm.ollama_host.rstrip('/')}/api/tags"
+    try:
+        with urllib.request.urlopen(url, timeout=2.0) as response:
+            models = json.load(response).get("models", [])
+    except Exception as exc:
+        raise StartupError("Cannot reach Ollama. Start the local Ollama service.") from exc
+    model = config.llm.model
+    expected = model if ":" in model else f"{model}:latest"
+    if expected not in {entry.get("name") for entry in models}:
+        raise StartupError(
+            f"Ollama model {model!r} is missing. Provision it before starting vaak."
+        )
+
+
+class SessionReplyOnPause(ReplyOnPause):
+    """FastRTC clones the pause handler for each connection."""
+
+    def copy(self):
+        clone = super().copy()
+        clone.fn = cast("VoiceHandler", self.fn).copy()
+        return clone
 
 
 def make_busy_pcm(sample_rate: int = 24000, duration_s: float = 0.5) -> tuple[int, np.ndarray]:
@@ -222,13 +253,14 @@ class VoiceHandler:
             logger.warning(f"Could not initialize SileroVadOptions: {exc}")
 
         return Stream(
-            ReplyOnPause(
+            SessionReplyOnPause(
                 self,  # type: ignore[arg-type]
                 model_options=model_options,
                 can_interrupt=True,
             ),
             modality="audio",
             mode="send-receive",
+            concurrency_limit=self._config.max_concurrent_sessions,
         )
 
 
@@ -247,6 +279,7 @@ def build_agent(config: AgentConfig) -> VoiceHandler:
         A VoiceHandler template; FastRTC will call .copy() per connection.
     """
     logger.info("Building vaak agent…")
+    check_ollama(config)
 
     # STT
     stt: BaseSTT
@@ -313,17 +346,9 @@ def attach_app_endpoints(app: FastAPI, handler: VoiceHandler) -> None:
 
     @app.get("/ready")
     def ready_check() -> JSONResponse:
-        ollama_host = config.llm.ollama_host.rstrip("/")
-        tags_url = f"{ollama_host}/api/tags"
         try:
-            req = urllib.request.Request(tags_url)
-            with urllib.request.urlopen(req, timeout=2.0) as resp:
-                if resp.status == 200:
-                    return JSONResponse(status_code=200, content={"status": "ready"})
-                return JSONResponse(
-                    status_code=503,
-                    content={"status": "not ready", "error": f"ollama returned {resp.status}"},
-                )
+            check_ollama(config)
+            return JSONResponse(status_code=200, content={"status": "ready"})
         except Exception as exc:
             return JSONResponse(
                 status_code=503,

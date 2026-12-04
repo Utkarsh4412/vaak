@@ -5,6 +5,7 @@ from __future__ import annotations
 import threading
 import time
 from collections.abc import Generator
+from unittest.mock import MagicMock
 
 import numpy as np
 
@@ -135,11 +136,18 @@ def test_barge_in_stops_streaming_pipeline_within_window() -> None:
     assert len(session.history) == 0
 
 
-def test_build_stream_options() -> None:
+def test_build_stream_options(monkeypatch) -> None:
+    monkeypatch.setattr("fastrtc.reply_on_pause.get_silero_model", MagicMock())
     cfg = AgentConfig(vad_threshold=0.6, min_silence_ms=600)
     handler = VoiceHandler(cfg, _stt=DummySTT(), _llm=SlowStreamingLLM(["hi"]), _tts=SlowTTS())
     stream = handler.build_stream()
     assert stream is not None
+    first = stream.event_handler.copy()
+    second = stream.event_handler.copy()
+    assert first.fn.session is not None
+    assert first.fn.session is not second.fn.session
+    assert first.fn.session.history is not second.fn.session.history
+    assert stream.concurrency_limit == cfg.max_concurrent_sessions
 
 
 def test_max_concurrent_sessions_busy_response() -> None:

@@ -9,6 +9,11 @@ from vaak.agent import VoiceHandler, attach_app_endpoints, create_app
 from vaak.config import AgentConfig
 
 
+@pytest.fixture(autouse=True)
+def local_vad_stub(monkeypatch):
+    monkeypatch.setattr("fastrtc.reply_on_pause.get_silero_model", MagicMock())
+
+
 class FakeSTT:
     def transcribe(self, audio):
         return "hello"
@@ -58,6 +63,7 @@ def test_ready_endpoint_success(fake_handler):
 
     mock_resp = MagicMock()
     mock_resp.status = 200
+    mock_resp.read.return_value = b'{"models": [{"name": "llama3.2:1b"}]}'
     mock_resp.__enter__.return_value = mock_resp
     mock_resp.__exit__.return_value = None
 
@@ -76,7 +82,18 @@ def test_ready_endpoint_ollama_unreachable(fake_handler):
         assert response.status_code == 503
         data = response.json()
         assert data["status"] == "not ready"
-        assert "connection refused" in data["error"]
+        assert "Cannot reach Ollama" in data["error"]
+
+
+def test_ready_rejects_missing_model(fake_handler):
+    app = create_app(fake_handler)
+    response = MagicMock()
+    response.__enter__.return_value = response
+    response.read.return_value = b'{"models": []}'
+    with patch("urllib.request.urlopen", return_value=response):
+        result = TestClient(app).get("/ready")
+    assert result.status_code == 503
+    assert "missing" in result.json()["error"]
 
 
 def test_auth_disabled_by_default(fake_handler):
