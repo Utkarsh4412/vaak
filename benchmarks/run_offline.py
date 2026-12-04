@@ -8,6 +8,7 @@ import json
 import os
 import subprocess
 import sys
+import threading
 import time
 from datetime import UTC, datetime
 from pathlib import Path
@@ -142,8 +143,56 @@ def main():
         created.append(app)
         with ResourceSampler(output / "resources.jsonl") as sampler:
             sampler.phase = "startup"
-            # A bounded startup allowance, with one readiness observation.
-            time.sleep(40)
+            # Wait on the image's existing health event rather than guessing a
+            # startup duration or issuing a client-side readiness polling loop.
+            started = datetime.now(UTC)
+            listener = subprocess.Popen(
+                [
+                    "docker",
+                    "events",
+                    "--since",
+                    started.isoformat(),
+                    "--filter",
+                    "container=" + app,
+                    "--filter",
+                    "event=health_status",
+                    "--format",
+                    "{{json .}}",
+                ],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                encoding="utf8",
+            )
+            timer = threading.Timer(240, listener.terminate)
+            timer.daemon = True
+            events = []
+            healthy = False
+            timer.start()
+            try:
+                for line in listener.stdout:
+                    event = json.loads(line)
+                    events.append(event)
+                    if event.get("Action") == "health_status: healthy":
+                        healthy = True
+                        break
+            finally:
+                timer.cancel()
+                listener.terminate()
+                listener.wait(timeout=5)
+                (output / "health-events.json").write_text(
+                    json.dumps(
+                        {
+                            "wait_started": started.isoformat(),
+                            "timeout_seconds": 240,
+                            "healthy": healthy,
+                            "events": events,
+                        },
+                        indent=2,
+                    )
+                )
+            if not healthy:
+                raise RuntimeError("Offline app did not become healthy within the saved deadline")
             run(["docker", "network", "inspect", network])
             for container in [app, model]:
                 run(
