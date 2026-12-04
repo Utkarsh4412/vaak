@@ -18,6 +18,7 @@ copy() creates a new Session(uuid4()) for every connection.
 from __future__ import annotations
 
 import json
+import platform
 import threading
 import time
 import urllib.request
@@ -26,7 +27,7 @@ from typing import cast
 
 import numpy as np
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, PlainTextResponse
 from fastrtc import ReplyOnPause, Stream
 from loguru import logger
 
@@ -39,6 +40,7 @@ from vaak.session import Session
 from vaak.stt.faster_whisper import FasterWhisperSTT
 from vaak.stt.lang_detect import LangDetectRouter
 from vaak.stt.moonshine import MoonshineSTT
+from vaak.tracing import STORE, AudioTraceMiddleware, TurnTrace
 from vaak.tts.kokoro import KokoroTTS
 
 
@@ -66,9 +68,55 @@ class SessionReplyOnPause(ReplyOnPause):
     """FastRTC clones the pause handler for each connection."""
 
     def copy(self):
-        clone = super().copy()
-        clone.fn = cast("VoiceHandler", self.fn).copy()
-        return clone
+        return SessionReplyOnPause(
+            cast("VoiceHandler", self.fn).copy(),
+            self.startup_fn,
+            self.algo_options,
+            self.model_options,
+            self.can_interrupt,
+            self.expected_layout,
+            self.output_sample_rate,
+            self.output_frame_size,
+            self.input_sample_rate,
+            self.model,
+        )
+
+    def receive(self, frame):
+        session = cast("VoiceHandler", self.fn).session
+        if session is not None and session.trace is None:
+            session.trace = TurnTrace(session.id, session.language)
+            session.trace.mark("audio_in")
+            self.send_message_sync(
+                json.dumps(
+                    {
+                        "type": "vaak_trace",
+                        "trace_id": session.trace.id,
+                        "session_id": session.id,
+                        "language": session.language,
+                    }
+                )
+            )
+        was_paused = self.state.pause_detected
+        super().receive(frame)
+        if session is not None and session.trace and self.state.pause_detected and not was_paused:
+            session.trace.mark("endpoint_decision")
+
+    def reset(self):
+        session = cast("VoiceHandler", self.fn).session
+        if session is not None and session.trace:
+            self.send_message_sync(
+                json.dumps({"type": "vaak_turn_end", "trace_id": session.trace.id})
+            )
+        super().reset()
+        if session is not None:
+            session.trace = None
+
+    def shutdown(self):
+        session = cast("VoiceHandler", self.fn).session
+        if session is not None:
+            session.request_cancel()
+        self._close_generator()
+        super().shutdown()
 
 
 def make_busy_pcm(sample_rate: int = 24000, duration_s: float = 0.5) -> tuple[int, np.ndarray]:
@@ -79,13 +127,18 @@ def make_busy_pcm(sample_rate: int = 24000, duration_s: float = 0.5) -> tuple[in
     return sample_rate, (tone * mask).astype(np.float32)
 
 
+class ActiveTurns:
+    def __init__(self) -> None:
+        self.count = 0
+        self.lock = threading.Lock()
+
+
 class VoiceHandler:
     """FastRTC-compatible audio handler.
 
     FastRTC calls handler.copy() per WebRTC connection and __call__ per segment.
     All heavy objects (STT model, LLM client, TTS model, Pipeline) are shared
-    across copies — they are thread-safe read-only objects. Only the Session is
-    per-connection.
+    across copies. Session history and cancellation state are per-connection.
 
     Args:
         config: Validated AgentConfig.
@@ -106,6 +159,7 @@ class VoiceHandler:
         _pipeline: Pipeline | None = None,
         _barge_in: BargeInController | None = None,
         _semaphore: threading.Semaphore | None = None,
+        _turns: ActiveTurns | None = None,
     ) -> None:
         self._config = config
 
@@ -118,8 +172,7 @@ class VoiceHandler:
             if _semaphore is not None
             else threading.Semaphore(config.max_concurrent_sessions)
         )
-        self._active_turns = 0
-        self._turn_lock = threading.Lock()
+        self._turns = _turns if _turns is not None else ActiveTurns()
 
         # Per-connection state — None on the "template" instance.
         self._session = _session
@@ -139,8 +192,8 @@ class VoiceHandler:
     @property
     def active_turns(self) -> int:
         """Number of active audio pipeline turns currently processing."""
-        with self._turn_lock:
-            return self._active_turns
+        with self._turns.lock:
+            return self._turns.count
 
     # ------------------------------------------------------------------
     # FastRTC protocol: copy() creates a per-connection instance
@@ -184,6 +237,7 @@ class VoiceHandler:
             _pipeline=pipeline,
             _barge_in=barge_in,
             _semaphore=self._semaphore,
+            _turns=self._turns,
         )
 
     # ------------------------------------------------------------------
@@ -209,31 +263,19 @@ class VoiceHandler:
             logger.error("VoiceHandler.__call__ on template (no session). Skipping.")
             return
 
-        if self._semaphore is not None:
-            acquired = self._semaphore.acquire(blocking=False)
-            if not acquired:
-                logger.warning(
-                    f"Max concurrent sessions ({self._config.max_concurrent_sessions}) reached; "
-                    "yielding busy response."
-                )
-                yield make_busy_pcm()
-                return
-            with self._turn_lock:
-                self._active_turns += 1
-            try:
-                yield from self._pipeline.run(self._session, audio)
-            finally:
-                with self._turn_lock:
-                    self._active_turns -= 1
-                self._semaphore.release()
-        else:
-            with self._turn_lock:
-                self._active_turns += 1
-            try:
-                yield from self._pipeline.run(self._session, audio)
-            finally:
-                with self._turn_lock:
-                    self._active_turns -= 1
+        acquired = self._semaphore.acquire(blocking=False)
+        if not acquired:
+            logger.warning("Max concurrent sessions reached; yielding busy response.")
+            yield make_busy_pcm()
+            return
+        with self._turns.lock:
+            self._turns.count += 1
+        try:
+            yield from self._pipeline.run(self._session, audio)
+        finally:
+            with self._turns.lock:
+                self._turns.count -= 1
+            self._semaphore.release()
 
     # ------------------------------------------------------------------
     # FastRTC Stream builder
@@ -344,6 +386,27 @@ def attach_app_endpoints(app: FastAPI, handler: VoiceHandler) -> None:
     def health_check() -> dict[str, str]:
         return {"status": "ok"}
 
+    @app.get("/metrics", response_class=PlainTextResponse)
+    def metrics() -> str:
+        return STORE.metrics()
+
+    @app.get("/traces")
+    def traces() -> list[dict]:
+        return STORE.snapshot()
+
+    @app.get("/configuration")
+    def configuration() -> dict:
+        result = config.model_dump(exclude={"auth_token", "system_prompt", "system_prompt_file"})
+        result["runtime"] = {
+            "os": platform.platform(),
+            "monotonic_clock": time.get_clock_info("perf_counter").implementation,
+        }
+        result["model_info"] = {
+            "stt": getattr(handler._stt, "model_info", None),
+            "tts": getattr(handler._tts, "model_info", None),
+        }
+        return result
+
     @app.get("/ready")
     def ready_check() -> JSONResponse:
         try:
@@ -363,10 +426,11 @@ def attach_app_endpoints(app: FastAPI, handler: VoiceHandler) -> None:
             time.sleep(0.1)
 
 
-def create_app(handler: VoiceHandler) -> FastAPI:
+def create_app(handler: VoiceHandler, stream: Stream | None = None) -> FastAPI:
     """Create FastAPI application with health checks, auth middleware, and WebRTC stream."""
     app = FastAPI(title="vaak voice agent", version="0.5.0")
     attach_app_endpoints(app, handler)
-    stream = handler.build_stream()
+    app.add_middleware(AudioTraceMiddleware)
+    stream = stream or handler.build_stream()
     stream.mount(app)
     return app

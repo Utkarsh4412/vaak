@@ -17,10 +17,16 @@ from __future__ import annotations
 import argparse
 import sys
 
-from loguru import logger
+from vaak.runtime import checkpoint, configure_runtime
 
-from vaak.agent import StartupError, attach_app_endpoints, build_agent
-from vaak.config import load_config
+configure_runtime()
+
+import gradio as gr  # noqa: E402
+import uvicorn  # noqa: E402
+from loguru import logger  # noqa: E402
+
+from vaak.agent import StartupError, build_agent, create_app  # noqa: E402
+from vaak.config import load_config  # noqa: E402
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -108,6 +114,8 @@ def main(argv: list[str] | None = None) -> None:
         cli_overrides["log_level"] = args.log_level
 
     config = load_config(config_path=args.config, cli_overrides=cli_overrides)
+    if sys.platform == "win32":
+        checkpoint("native-model-initialization", "before-heavy")
     try:
         handler = build_agent(config)
         stream = handler.build_stream()
@@ -120,19 +128,21 @@ def main(argv: list[str] | None = None) -> None:
             "STT weights, Kokoro weights and voice, and VAD weights in HF_HOME."
         )
         raise SystemExit(1) from None
+    finally:
+        if sys.platform == "win32":
+            checkpoint("native-model-initialization", "after-heavy")
 
     if config.phone:
         logger.info("Starting phone interface…")
         stream.fastphone()
     else:
         logger.info(f"Starting web interface on {config.host}:{config.port} …")
-        attach_app_endpoints(stream.ui.app, handler)
-        launch_kwargs: dict = {
-            "share": config.share,
-            "server_name": config.host,
-            "server_port": config.port,
-        }
-        stream.ui.launch(**launch_kwargs)
+        if config.share:
+            stream.ui.launch(share=True, server_name=config.host, server_port=config.port)
+        else:
+            app = create_app(handler, stream)
+            app = gr.mount_gradio_app(app, stream.ui, path="/")
+            uvicorn.run(app, host=config.host, port=config.port, timeout_graceful_shutdown=5)
 
 
 if __name__ == "__main__":

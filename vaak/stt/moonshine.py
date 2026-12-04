@@ -29,6 +29,10 @@ class MoonshineSTT(BaseSTT):
     def __init__(self) -> None:
         logger.info("Loading Moonshine STT model…")
         self._model = _get_fastrtc_stt()
+        self.model_info = {
+            "model": "UsefulSensors/moonshine/onnx/merged/base/float",
+            "providers": getattr(self._model, "model").encoder.get_providers(),
+        }
         logger.info("Moonshine STT model loaded.")
 
     # ------------------------------------------------------------------
@@ -62,7 +66,7 @@ class MoonshineSTT(BaseSTT):
 
         # Ensure 1-D (mono)
         if arr.ndim > 1:
-            arr = arr.mean(axis=-1)
+            arr = arr.mean(axis=0 if arr.shape[0] <= 2 else -1)
 
         text: str = self._model.stt((sample_rate, arr))
         return text.strip()

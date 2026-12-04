@@ -3,9 +3,26 @@
 from unittest.mock import MagicMock, patch
 
 import numpy as np
+import pytest
 
 from vaak.stt.faster_whisper import FasterWhisperSTT
 from vaak.stt.lang_detect import LangDetectRouter
+from vaak.stt.moonshine import MoonshineSTT
+
+
+@pytest.mark.parametrize("shape", [(1, 1600), (2, 1600), (1600, 2), (1600,)])
+def test_transport_audio_preserves_sample_count(shape):
+    with (
+        patch("vaak.stt.moonshine._get_fastrtc_stt") as moon,
+        patch("vaak.stt.faster_whisper.WhisperModel") as whisper,
+    ):
+        moon.return_value.stt.return_value = "hello"
+        whisper.return_value.transcribe.return_value = ([], None)
+        audio = (16000, np.ones(shape, dtype=np.int16))
+        MoonshineSTT().transcribe(audio)
+        FasterWhisperSTT().transcribe(audio)
+        assert moon.return_value.stt.call_args.args[0][1].shape == (1600,)
+        assert whisper.return_value.transcribe.call_args.args[0].shape == (1600,)
 
 
 class DummySTT:

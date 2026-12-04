@@ -104,6 +104,10 @@ class KokoroTTS(BaseTTS):
         mp = str(model_path) if model_path else hf_hub_download(_HF_REPO, _MODEL_FILE)
         vp = str(voices_path) if voices_path else hf_hub_download(_HF_REPO, _VOICES_FILE)
         self._model = Kokoro(mp, vp)
+        self.model_info = {
+            "model_file": Path(mp).name,
+            "providers": self._model.sess.get_providers(),
+        }
 
         self._available_voices: set[str] = set(self._model.get_voices())
         logger.info(f"Kokoro TTS loaded. {len(self._available_voices)} voices available.")
@@ -177,7 +181,7 @@ class KokoroTTS(BaseTTS):
             arr = np.asarray(audio, dtype=np.float32)
             yield (sample_rate, arr)
         except Exception as exc:
-            logger.error(f"KokoroTTS synthesis failed: {exc}")
+            raise RuntimeError("Kokoro synthesis failed") from exc
 
     # ------------------------------------------------------------------
     # Helpers

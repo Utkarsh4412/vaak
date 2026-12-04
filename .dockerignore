@@ -1,0 +1,12 @@
+.git
+.venv
+docs
+results
+benchmarks/fixtures
+**/__pycache__
+.env
+config.yaml
+system_prompt.txt
+.mypy_cache
+.pytest_cache
+.ruff_cache

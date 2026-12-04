@@ -145,6 +145,15 @@ def test_audit_log_defaults_to_false():
     assert cfg.audit_log is False
 
 
+def test_active_turn_count_shared_with_template(fake_handler):
+    handler = fake_handler.copy()
+    turn = handler((16000, [0.0] * 1600))
+    next(turn)
+    assert fake_handler.active_turns == handler.active_turns == 1
+    turn.close()
+    assert fake_handler.active_turns == handler.active_turns == 0
+
+
 def test_auth_and_audit_env_overrides(monkeypatch, tmp_path):
     monkeypatch.setenv("VAAK_AUTH_TOKEN", "env-secret")
     monkeypatch.setenv("VAAK_AUDIT_LOG", "true")

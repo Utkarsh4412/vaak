@@ -1,32 +1,48 @@
 services:
   app:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    image: vaak:latest
-    container_name: vaak-app
+    build: .
+    image: vaak:local
     ports:
-      - "7860:7860"
+      - "7861:7860"
     environment:
-      - VAAK_HOST=0.0.0.0
-      - VAAK_PORT=7860
-      - VAAK_LLM_HOST=http://ollama:11434
-      - VAAK_AUTH_TOKEN=${VAAK_AUTH_TOKEN:-}
+      VAAK_LLM_HOST: http://ollama:11434
+      VAAK_LLM_MODEL: ${VAAK_LLM_MODEL:-llama3.2:1b}
+      VAAK_AUTH_TOKEN: ${VAAK_AUTH_TOKEN:-}
+      VAAK_LANGUAGE: ${VAAK_LANGUAGE:-en}
+      VAAK_STT_BACKEND: ${VAAK_STT_BACKEND:-moonshine}
+      HF_HOME: /data/hf
     volumes:
-      - model-cache:/root/.cache
+      - ${HF_HOME:-./docs/runtime/hf}:/data/hf
+      - ${XDG_CACHE_HOME:-./docs/runtime/cache}/docker-runtime:/data/cache
     depends_on:
-      - ollama
-    restart: unless-stopped
-
+      model-init:
+        condition: service_completed_successfully
   ollama:
-    image: ollama/ollama:latest
-    container_name: vaak-ollama
+    image: ollama/ollama:0.40.18
+    environment:
+      OLLAMA_HOST: 0.0.0.0:11434
     ports:
-      - "11434:11434"
+      - "11435:11434"
     volumes:
-      - ollama-models:/root/.ollama
-    restart: unless-stopped
-
-volumes:
-  model-cache:
-  ollama-models:
+      - ${OLLAMA_MODELS:-./docs/runtime/ollama/models}:/root/.ollama/models
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+  model-init:
+    image: ollama/ollama:0.40.18
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["ollama", "pull"]
+    command: ["${VAAK_LLM_MODEL:-llama3.2:1b}"]
+    depends_on:
+      ollama:
+        condition: service_healthy

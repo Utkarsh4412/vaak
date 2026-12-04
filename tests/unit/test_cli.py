@@ -62,8 +62,10 @@ def test_build_parser_custom_args():
 
 
 @patch("vaak.cli.build_agent")
-@patch("vaak.cli.attach_app_endpoints")
-def test_main_web_flow(mock_attach, mock_build_agent):
+@patch("vaak.cli.create_app")
+@patch("vaak.cli.gr.mount_gradio_app")
+@patch("vaak.cli.uvicorn.run")
+def test_main_web_flow(mock_run, mock_mount, mock_app, mock_build_agent):
     mock_handler = MagicMock()
     mock_stream = MagicMock()
     mock_stream.ui.app = MagicMock()
@@ -74,8 +76,10 @@ def test_main_web_flow(mock_attach, mock_build_agent):
 
     assert mock_build_agent.called
     assert mock_handler.build_stream.called
-    assert mock_attach.called
-    assert mock_stream.ui.launch.called
+    mock_app.assert_called_once_with(mock_handler, mock_stream)
+    mock_run.assert_called_once_with(
+        mock_mount.return_value, host="127.0.0.1", port=7860, timeout_graceful_shutdown=5
+    )
 
 
 @patch("vaak.cli.build_agent")
