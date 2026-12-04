@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-04T19:38:49.056118+00:00",
+  "commit": "b42973035efbae8d417651af6df62755a5acf014",
+  "sources": [
+    "results/verification/demo-content-hash-check-20261205.json",
+    "results/verification/demo-source-integrity-20261205.json"
+  ],
+  "checks": {
+    "canonical_content_hash_matches_git_blob_analysis": true,
+    "raw_file_hash_preserved": true,
+    "rendered_gif_unchanged": true,
+    "raw_hash_scope_explicit": true,
+    "tests_passed": true,
+    "lint_passed": true,
+    "format_passed": true,
+    "types_passed": true
+  },
+  "passed": true
+}

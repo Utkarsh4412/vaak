@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-05T01:07:53.345898+05:30",
+  "commit": "b42973035efbae8d417651af6df62755a5acf014",
+  "dirty": " M results/free-space.jsonl\n?? results/verification/demo-content-hash-check-20261205.json\n?? results/verification/format-provenance-correction-20261205.json\n?? results/verification/lint-provenance-correction-20261205.json\n?? results/verification/tests-provenance-correction-20261205.json\n",
+  "command": [
+    "D:\\Local-Voice-AI-Agent\\.venv\\Scripts\\python.exe",
+    "-m",
+    "mypy",
+    "vaak"
+  ],
+  "config": "project bootstrap, D: caches and temp",
+  "dataset": "repository tests and static checks",
+  "models": "test doubles; no inference",
+  "hardware": "Windows RTX 3050 Laptop GPU target",
+  "exit_code": 0,
+  "output": "Success: no issues found in 22 source files\r\n"
+}
