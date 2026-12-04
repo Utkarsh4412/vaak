@@ -27,7 +27,8 @@ import threading
 import time
 import urllib.parse
 import urllib.request
-from collections.abc import Generator
+from collections import deque
+from collections.abc import Callable, Generator
 from typing import cast
 
 import numpy as np
@@ -112,6 +113,52 @@ class SessionReplyOnPause(ReplyOnPause):
 
     _pending_trace: TurnTrace | None = None
     _keep_pending_input: bool = False
+
+    def __init__(self, *args, **kwargs) -> None:
+        super().__init__(*args, **kwargs)
+        self._outgoing_traces: deque[TurnTrace | None] = deque()
+        self._outgoing_lock = threading.Lock()
+
+    @property
+    def clear_queue(self) -> Callable[[], None]:
+        return self._clear_outgoing_queue
+
+    def _clear_outgoing_queue(self) -> None:
+        def clear():
+            if self._clear_queue is not None:
+                self._clear_queue()
+            with self._outgoing_lock:
+                self._outgoing_traces.clear()
+
+        loop = getattr(self, "_loop", None)
+        try:
+            current = asyncio.get_running_loop()
+        except RuntimeError:
+            current = None
+        if loop is not None and loop.is_running() and current is not loop:
+            loop.call_soon_threadsafe(clear)
+        else:
+            clear()
+
+    def emit(self):
+        session = cast("VoiceHandler", self.fn).session
+        trace = session.trace if session is not None else None
+        output = super().emit()
+        if session is not None and session.cancel.is_set():
+            return None
+        if (
+            isinstance(output, tuple)
+            and len(output) >= 2
+            and isinstance(output[1], np.ndarray)
+            and output[1].size
+        ):
+            with self._outgoing_lock:
+                self._outgoing_traces.append(trace)
+        return output
+
+    def pop_output_trace(self) -> TurnTrace | None:
+        with self._outgoing_lock:
+            return self._outgoing_traces.popleft() if self._outgoing_traces else None
 
     def _trace_notice(self, message: str) -> None:
         # Cleanup also invokes reset on the event loop. Waiting for that same
@@ -234,10 +281,22 @@ class SessionReplyOnPause(ReplyOnPause):
                 self.event.set()
         if session is not None:
             session.trace = pending_trace if pending_state is not None else None
+            if session.trace is not None:
+                self._trace_notice(
+                    json.dumps(
+                        {
+                            "type": "vaak_trace",
+                            "trace_id": session.trace.id,
+                            "session_id": session.id,
+                            "language": session.language,
+                        }
+                    )
+                )
 
     def shutdown(self):
         self._keep_pending_input = False
         self._pending_trace = None
+        self.clear_queue()
         session = cast("VoiceHandler", self.fn).session
         if session is not None:
             session.request_cancel()
@@ -424,7 +483,7 @@ class VoiceHandler:
         self._vad_info = vad.model_info
         return Stream(
             SessionReplyOnPause(
-                self,  # type: ignore[arg-type]
+                self,
                 model_options=model_options,
                 can_interrupt=True,
                 model=vad,
@@ -560,8 +619,8 @@ def create_app(handler: VoiceHandler, stream: Stream | None = None) -> FastAPI:
     """Create FastAPI application with health checks, auth middleware, and WebRTC stream."""
     app = FastAPI(title="vaak voice agent", version="0.5.0")
     attach_app_endpoints(app, handler)
-    app.add_middleware(AudioTraceMiddleware)
     stream = stream or handler.build_stream()
     stream.mount(app)
+    app.add_middleware(AudioTraceMiddleware, stream=stream)
     app.add_middleware(StreamCleanupMiddleware, stream=stream)
     return app

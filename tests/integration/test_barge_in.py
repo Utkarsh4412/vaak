@@ -68,6 +68,7 @@ def test_speech_onset_clears_old_audio_and_preserves_interrupt_input():
     assert pause.state.started_talking
     assert not pause.state.responding
     assert handler.session.trace is pending_trace
+    assert json.loads(pause.send_message_sync.call_args.args[0])["trace_id"] == pending_trace.id
 
 
 class DummySTT(BaseSTT):

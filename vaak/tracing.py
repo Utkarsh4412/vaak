@@ -120,35 +120,37 @@ class TurnTrace:
 class AudioTraceMiddleware:
     """Timestamp the first WebSocket audio payload at the ASGI send boundary."""
 
-    def __init__(self, app) -> None:
-        self.app = app
+    def __init__(self, app, stream=None) -> None:
+        self.app, self.stream = app, stream
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "websocket":
             return await self.app(scope, receive, send)
-        trace_info = None
 
         async def traced_send(message):
-            nonlocal trace_info
             if message["type"] == "websocket.send" and message.get("text"):
                 try:
                     payload = json.loads(message["text"])
                 except ValueError:
                     payload = {}
-                if payload.get("type") == "vaak_trace":
-                    trace_info = payload
                 if (
                     payload.get("event") == "media"
                     and payload.get("media", {}).get("payload")
-                    and trace_info
+                    and self.stream is not None
                 ):
-                    STORE.record(
-                        trace_info["trace_id"],
-                        trace_info["session_id"],
-                        trace_info["language"],
-                        "first_audio_byte_out",
-                    )
-                    trace_info = None
+                    for connections in tuple(self.stream.connections.values()):
+                        for connection in connections:
+                            if (
+                                getattr(getattr(connection, "websocket", None), "scope", None)
+                                is scope
+                            ):
+                                pause = getattr(connection, "stream_handler", None)
+                                trace = pause.pop_output_trace() if pause is not None else None
+                                if trace is not None:
+                                    trace.mark("first_audio_byte_out")
+                                    payload["trace_id"] = trace.id
+                                    message = dict(message, text=json.dumps(payload))
+                                break
             await send(message)
 
         await self.app(scope, receive, traced_send)

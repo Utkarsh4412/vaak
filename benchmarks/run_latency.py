@@ -156,8 +156,11 @@ async def trial(
                     if packet:
                         received.append(audioop.ulaw2lin(packet, 2))
                         if not first.is_set():
-                            row["trace_id"] = trace_id
-                            if trace_id in completed_trace_ids:
+                            row["trace_id"] = message.get("trace_id", trace_id)
+                            row["trace_binding"] = (
+                                "audio_payload" if "trace_id" in message else "input_notice"
+                            )
+                            if row["trace_id"] in completed_trace_ids:
                                 done.set()
                             row["first_audio_received_ns"] = now
                             row["response_ms"] = (now - row["speech_end_ns"]) / 1e6
@@ -204,6 +207,8 @@ async def trial(
         row["status"] = "premature_endpoint"
     if received and row["output_nonzero_samples"] == 0:
         row["status"] = "silent_output"
+    if received and row.get("trace_binding") != "audio_payload":
+        row["status"] = "unbound_audio_trace"
     timestamps = {event["event"]: event["monotonic_ns"] for event in row["events"]}
     pairs = {
         "endpoint_to_stt_ms": ("endpoint_decision", "stt_start"),
