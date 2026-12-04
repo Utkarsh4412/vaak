@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import asyncio
+import json
 import threading
 import time
 from collections.abc import Generator
@@ -15,6 +17,32 @@ from vaak.config import AgentConfig
 from vaak.interfaces import BaseLLM, BaseSTT, BaseTTS
 from vaak.pipeline import Pipeline
 from vaak.session import Session
+from vaak.tracing import TurnTrace
+
+
+def test_transport_cleanup_does_not_wait_on_its_own_event_loop():
+    async def exercise():
+        template = VoiceHandler(
+            AgentConfig(), _stt=DummySTT(), _llm=SlowStreamingLLM(["Hello."]), _tts=SlowTTS()
+        )
+        handler = template.copy()
+        handler.session.trace = TurnTrace(handler.session.id, "en")
+        trace_id = handler.session.trace.id
+        pause = SessionReplyOnPause(handler, model=MagicMock())
+        pause._loop = asyncio.get_running_loop()
+        channel = MagicMock(readyState="open")
+        pause.set_channel(channel)
+        pause.send_message_sync = MagicMock(side_effect=AssertionError("Blocking own event loop"))
+        pause.reset()
+        message = json.loads(channel.send.call_args.args[0])
+        assert message == {"type": "vaak_turn_end", "trace_id": trace_id}
+        assert handler.session.trace is None
+        channel.readyState = "closed"
+        handler.session.trace = TurnTrace(handler.session.id, "en")
+        pause.reset()
+        assert channel.send.call_count == 1
+
+    asyncio.run(exercise())
 
 
 class DummySTT(BaseSTT):

@@ -17,6 +17,7 @@ copy() creates a new Session(uuid4()) for every connection.
 
 from __future__ import annotations
 
+import asyncio
 import json
 import os
 import platform
@@ -108,6 +109,18 @@ def prepare_ollama(config: AgentConfig) -> None:
 class SessionReplyOnPause(ReplyOnPause):
     """FastRTC clones the pause handler for each connection."""
 
+    def _trace_notice(self, message: str) -> None:
+        # Cleanup also invokes reset on the event loop. Waiting for that same
+        # loop via send_message_sync deadlocks the entire server.
+        try:
+            asyncio.get_running_loop()
+        except RuntimeError:
+            self.send_message_sync(message)
+        else:
+            channel = self.channel
+            if channel and getattr(channel, "readyState", "open") == "open":
+                channel.send(message)
+
     def copy(self):
         return SessionReplyOnPause(
             cast("VoiceHandler", self.fn).copy(),
@@ -127,7 +140,7 @@ class SessionReplyOnPause(ReplyOnPause):
         if session is not None and session.trace is None:
             session.trace = TurnTrace(session.id, session.language)
             session.trace.mark("audio_in")
-            self.send_message_sync(
+            self._trace_notice(
                 json.dumps(
                     {
                         "type": "vaak_trace",
@@ -164,9 +177,7 @@ class SessionReplyOnPause(ReplyOnPause):
     def reset(self):
         session = cast("VoiceHandler", self.fn).session
         if session is not None and session.trace:
-            self.send_message_sync(
-                json.dumps({"type": "vaak_turn_end", "trace_id": session.trace.id})
-            )
+            self._trace_notice(json.dumps({"type": "vaak_turn_end", "trace_id": session.trace.id}))
         super().reset()
         if session is not None:
             session.trace = None
