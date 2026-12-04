@@ -9,7 +9,7 @@ from unittest.mock import MagicMock
 
 import numpy as np
 
-from vaak.agent import VoiceHandler
+from vaak.agent import SessionReplyOnPause, VoiceHandler
 from vaak.barge_in import BargeInController
 from vaak.config import AgentConfig
 from vaak.interfaces import BaseLLM, BaseSTT, BaseTTS
@@ -148,6 +148,25 @@ def test_build_stream_options(monkeypatch) -> None:
     assert first.fn.session is not second.fn.session
     assert first.fn.session.history is not second.fn.session.history
     assert stream.concurrency_limit == cfg.max_concurrent_sessions
+
+
+def test_endpoint_preserves_prefix_and_waits_for_trailing_silence():
+    cfg = AgentConfig(min_silence_ms=500)
+    handler = VoiceHandler(
+        cfg, _stt=DummySTT(), _llm=SlowStreamingLLM(["hi"]), _tts=SlowTTS()
+    ).copy()
+    model = MagicMock()
+    model.vad.side_effect = [
+        (0, []),
+        (0.6, [{"start": 9600, "end": 19200}]),
+        (0.6, [{"start": 9600, "end": 19200}]),
+    ]
+    pause = SessionReplyOnPause(handler, model=model)
+    assert not pause.determine_pause(np.zeros(9600, dtype=np.int16), 16000, pause.state)
+    assert not pause.determine_pause(np.ones(9600, dtype=np.int16), 16000, pause.state)
+    assert pause.determine_pause(np.zeros(9600, dtype=np.int16), 16000, pause.state)
+    assert pause.state.stream.shape == (28800,)
+    assert np.array_equal(pause.state.stream[9600:19200], np.ones(9600))
 
 
 def test_max_concurrent_sessions_busy_response() -> None:

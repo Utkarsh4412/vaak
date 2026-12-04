@@ -139,10 +139,25 @@ class SessionReplyOnPause(ReplyOnPause):
         super().receive(frame)
 
     def determine_pause(self, audio, sampling_rate, state):
-        paused = super().determine_pause(audio, sampling_rate, state)
-        session = cast("VoiceHandler", self.fn).session
-        if paused and session is not None and session.trace:
-            session.trace.mark("endpoint_decision")
+        # Keep context across VAD windows so quiet syllables are retained for STT.
+        if len(audio) / sampling_rate < self.algo_options.audio_chunk_duration:
+            return False
+        state.buffer = None
+        state.stream = audio if state.stream is None else np.concatenate((state.stream, audio))
+        duration, chunks = self.model.vad((sampling_rate, state.stream), self.model_options)
+        if not np.isfinite(duration):
+            raise RuntimeError("VAD inference failed")
+        if not chunks:
+            # Bound idle input while preserving a pre-roll for speech onset.
+            state.stream = state.stream[-2 * sampling_rate :]
+            return False
+        state.started_talking = True
+        last_speech_end = chunks[-1]["end"] / 16000
+        silence_seconds = len(state.stream) / sampling_rate - last_speech_end
+        handler = cast("VoiceHandler", self.fn)
+        paused = silence_seconds >= handler._config.min_silence_ms / 1000
+        if paused and handler.session is not None and handler.session.trace:
+            handler.session.trace.mark("endpoint_decision")
         return paused
 
     def reset(self):
