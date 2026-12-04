@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-04T19:15:37.304468+00:00",
+  "analysis_commit": "6f632c7b8ce096cc4a09b7a8f770dcb53750a0be",
+  "source": "results\\optimization\\development-loopback-20261205\\summary.json",
+  "retained": false,
+  "reason": "The predeclared byte-identical output guard failed in all three repeats of development clip 2. Six other paired outputs were identical; all 18 measured turns returned speech. Do not change the production default or relax the guard after observing outcomes.",
+  "mean_paired_reduction_ms": 1897.1997888888889,
+  "clip_bootstrap_95_interval_ms": [
+    1805.8146666666664,
+    2001.246366666667
+  ],
+  "nonidentical_pairs": [
+    {
+      "clip": "en_us-validation-2.wav",
+      "repeat": 0,
+      "valid": true,
+      "baseline_status": "audio_received",
+      "candidate_status": "audio_received",
+      "regressed_outcome": false,
+      "reduction_ms": 2051.0980000000004,
+      "same_output": false
+    },
+    {
+      "clip": "en_us-validation-2.wav",
+      "repeat": 1,
+      "valid": true,
+      "baseline_status": "audio_received",
+      "candidate_status": "audio_received",
+      "regressed_outcome": false,
+      "reduction_ms": 1909.3511000000003,
+      "same_output": false
+    },
+    {
+      "clip": "en_us-validation-2.wav",
+      "repeat": 2,
+      "valid": true,
+      "baseline_status": "audio_received",
+      "candidate_status": "audio_received",
+      "regressed_outcome": false,
+      "reduction_ms": 2043.2900000000004,
+      "same_output": false
+    }
+  ],
+  "next": "Run the already frozen comparison on untouched test rows 10-14 for an independent report. This cannot override the failed development retention guard. No tuning or new production setting is introduced."
+}

@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-05T01:00:29.484587+05:30",
+  "commit": "cb01aa278964ce94220e2f603eb17a3206e759ea",
+  "dirty": " M README.md\n M results/free-space.jsonl\n?? assets/demo-heldout.gif\n?? results/load/current-default-20261205/\n?? results/optimization/heldout-decision-20261205.json\n?? results/optimization/heldout-loopback-20261205/\n?? results/verification/current-default-load-job.json\n?? results/verification/demo-heldout-20261205.json\n?? results/verification/engineering-evidence-20261205.json\n?? results/verification/experiment-cleanup-20261205.json\n?? results/verification/heldout-paired-job.json\n?? results/verification/lint-paired-evidence-20261205.json\n?? results/verification/tests-paired-evidence-20261205.json\n",
+  "command": [
+    "D:\\Local-Voice-AI-Agent\\.venv\\Scripts\\python.exe",
+    "-m",
+    "ruff",
+    "format",
+    "--check",
+    "."
+  ],
+  "config": "project bootstrap, D: caches and temp",
+  "dataset": "repository tests and static checks",
+  "models": "test doubles; no inference",
+  "hardware": "Windows RTX 3050 Laptop GPU target",
+  "exit_code": 0,
+  "output": "65 files already formatted\n"
+}

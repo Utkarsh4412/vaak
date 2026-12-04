@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-04T19:27:20.720454+00:00",
+  "analysis_commit": "cb01aa278964ce94220e2f603eb17a3206e759ea",
+  "source": "results/optimization/heldout-loopback-20261205/summary.json",
+  "decision": "reject; keep current default",
+  "development_guard_failed": true,
+  "heldout_guard_failed": true,
+  "heldout_nonidentical_pairs": 12,
+  "heldout_pairs": 15,
+  "mean_paired_reduction_ms": 2054.11232,
+  "clip_bootstrap_95_interval_ms": [
+    1862.0867866666667,
+    2220.19866
+  ],
+  "story_change": {
+    "previous_headline_source": "results/latency/native-v6-20261204/summary.json",
+    "new_default_p50_ms": 5901.0159,
+    "new_default_p95_ms": 9088.27342,
+    "action": "Replace the README development headline with the slower untouched-test result. Keep the earlier baseline, all failures and both candidate reports public. No unsupported low-latency or capacity claim is substituted."
+  },
+  "interpretation": "The measured endpoint connection cost is real; exact waveform preservation was not demonstrated. This does not prove degraded intelligibility or different words. Root cause remains unresolved. Held-out outputs were not used to tune any configuration."
+}

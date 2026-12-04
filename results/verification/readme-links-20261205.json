@@ -1,0 +1,177 @@
+{
+  "date": "2026-12-04T19:31:20.865816+00:00",
+  "commit": "cb01aa278964ce94220e2f603eb17a3206e759ea",
+  "checks": [
+    {
+      "source": "README.md",
+      "target": "assets/demo-heldout.gif",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "results/optimization/heldout-loopback-20261205/manifest.json",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "results/optimization/heldout-loopback-20261205/turns.csv",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "results/optimization/heldout-loopback-20261205/summary.json",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "results/verification/engineering-evidence-20261205.json",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "results/optimization/heldout-loopback-20261205/summary.json",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "results/latency/native-v6-20261204/summary.json",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "assets/demo.gif",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "results/optimization/protocol-20261205.json",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "results/optimization/development-decision-20261205.json",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "results/optimization/development-output-diagnostics-20261205.json",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "results/optimization/connection-probe-20261205/manifest.json",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "results/optimization/heldout-loopback-20261205/summary.json",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "benchmarks/README.md#paired-endpoint-comparison",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "benchmarks/README.md#historical-artifacts",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "results/languages/fleurs-small-20261204/report.json",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "results/languages/french-fixed-20261204/report.json",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "results/languages/fleurs-small-20261204/clips.jsonl",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "results/languages/fleurs-small-20261204/capabilities.json",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "results/load/current-default-protocol-20261205.json",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "results/load/current-default-20261205/manifest.json",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "results/load/current-default-20261205/summary.json",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "results/load/cleanup-fixed-20261204/summary.json",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "results/barge-in/cleanup-fixed-20261204/censoring-report.json",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "results/barge-in/speech-onset-20261204/summary.json",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "results/offline/internal-network-namespace-20261205/commands.json",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "results/offline/internal-network-namespace-20261205/summary.json",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "results/robustness/session-cleanup-20261204/summary.json",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "results/verification/engineering-evidence-20261205.json",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "results/verification/demo-heldout-20261205.json",
+      "exists": true
+    },
+    {
+      "source": "benchmarks\\README.md",
+      "target": "../results/optimization/protocol-20261205.json",
+      "exists": true
+    },
+    {
+      "source": "benchmarks\\README.md",
+      "target": "../results/optimization/development-decision-20261205.json",
+      "exists": true
+    }
+  ],
+  "utf8_checks": [
+    {
+      "path": "README.md",
+      "replacement_characters": 0
+    },
+    {
+      "path": "benchmarks\\README.md",
+      "replacement_characters": 0
+    }
+  ],
+  "passed": true
+}

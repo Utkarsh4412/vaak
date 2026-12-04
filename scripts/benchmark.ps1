@@ -6,10 +6,10 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-Location (Split-Path $PSScriptRoot -Parent)
 . "$PSScriptRoot/environment.ps1"
-& '.venv/Scripts/python.exe' -m vaak.runtime benchmark-setup before-heavy
+Invoke-ProjectCheckpoint benchmark-setup before-heavy
 uv sync --frozen --group benchmark
 $setupExit = $LASTEXITCODE
-& '.venv/Scripts/python.exe' -m vaak.runtime benchmark-setup after-heavy
+Invoke-ProjectCheckpoint benchmark-setup after-heavy
 if ($setupExit -ne 0) { exit $setupExit }
 $modules = @{
     'latency' = 'benchmarks.run_latency'

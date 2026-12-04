@@ -1,0 +1,1843 @@
+{
+  "date": "2026-12-04T19:29:57.557565+00:00",
+  "analysis_commit": "cb01aa278964ce94220e2f603eb17a3206e759ea",
+  "questions": [
+    {
+      "question": "How long from speech end to first received audio, and which stage dominates?",
+      "answer": {
+        "attempted": 15,
+        "completed": 15,
+        "failed": 0,
+        "p50_ms": 5901.0159,
+        "p95_ms": 9088.27342,
+        "min_ms": 4746.1389,
+        "max_ms": 9240.7365,
+        "llm_first_token_p50_ms": 2330.4979,
+        "stages": {
+          "context_ms": {
+            "n": 15,
+            "p50_ms": 1.4636,
+            "p95_ms": 2.2053399999999996,
+            "min_ms": 0.9553,
+            "max_ms": 2.418
+          },
+          "endpoint_to_stt_ms": {
+            "n": 15,
+            "p50_ms": 17.346,
+            "p95_ms": 23.607879999999998,
+            "min_ms": 7.9932,
+            "max_ms": 26.4356
+          },
+          "endpointing_and_transport_ms": {
+            "n": 15,
+            "p50_ms": 616.2692999999999,
+            "p95_ms": 1080.0165700000002,
+            "min_ms": 144.3782999999994,
+            "max_ms": 1082.1689999999999
+          },
+          "first_sentence_ms": {
+            "n": 15,
+            "p50_ms": 219.734,
+            "p95_ms": 413.48816999999985,
+            "min_ms": 163.9205,
+            "max_ms": 502.974
+          },
+          "llm_first_token_ms": {
+            "n": 15,
+            "p50_ms": 2330.4979,
+            "p95_ms": 2360.75612,
+            "min_ms": 2279.0728,
+            "max_ms": 2368.8456
+          },
+          "outbound_handoff_ms": {
+            "n": 15,
+            "p50_ms": 5.0896,
+            "p95_ms": 7.866379999999999,
+            "min_ms": 2.9661,
+            "max_ms": 8.8482
+          },
+          "stt_ms": {
+            "n": 15,
+            "p50_ms": 576.1496,
+            "p95_ms": 761.2716199999999,
+            "min_ms": 217.7354,
+            "max_ms": 854.7464
+          },
+          "tts_first_chunk_ms": {
+            "n": 15,
+            "p50_ms": 2621.3369,
+            "p95_ms": 5332.9621799999995,
+            "min_ms": 1281.5141,
+            "max_ms": 5511.4549
+          }
+        }
+      },
+      "boundary": {
+        "bottleneck": "LLM first token is the largest measured first-release stage",
+        "hypothesis": "explicit IPv4 loopback avoids a native Windows connection delay while reaching the identical local model server",
+        "primary": "mean paired reduction in speech-end-to-first-received-audio milliseconds, with independent-clip bootstrap interval",
+        "schedule": "each clip and repeat paired; AB/BA order alternates; one warm-up per arm excluded; one active turn at a time; shared STT/TTS model objects",
+        "retention": "at least three independent paired-success clips; positive lower endpoint of paired clip-bootstrap 95% interval; no successful baseline turn becomes a candidate failure; no increase in total failures; byte-identical output WAVs for every paired success. Common failures remain in all denominators and are noncomparable latency pairs. Otherwise reject or mark inconclusive and keep the original default",
+        "separation": "development uses validation clips; held-out run uses later test rows never used in language evaluation or tuning; freeze configuration after development",
+        "quality_guard": "byte-identical complete received speech output across arms; this verifies unchanged output and does not assess factual response quality"
+      },
+      "sources": [
+        "results\\optimization\\heldout-loopback-20261205\\manifest.json",
+        "results\\optimization\\heldout-loopback-20261205\\turns.jsonl",
+        "results\\optimization\\heldout-loopback-20261205\\summary.json"
+      ]
+    },
+    {
+      "question": "Which languages work and what are the recognition and speech round-trip errors?",
+      "answer": {
+        "en": {
+          "run": "results\\languages\\fleurs-small-20261204",
+          "report": {
+            "attempted": 10,
+            "completed": 10,
+            "clips_with_errors": 0,
+            "stt_wer": {
+              "clips": 10,
+              "errors": 15,
+              "reference_units": 209,
+              "rate": 0.07177033492822966,
+              "clip_bootstrap_95_interval": [
+                0.023809523809523808,
+                0.12844717958034332
+              ],
+              "bootstrap_draws": 2000,
+              "bootstrap_seed": 4412
+            },
+            "stt_cer": {
+              "clips": 10,
+              "errors": 31,
+              "reference_units": 1007,
+              "rate": 0.030784508440913606,
+              "clip_bootstrap_95_interval": [
+                0.010099993902810805,
+                0.0557776096334733
+              ],
+              "bootstrap_draws": 2000,
+              "bootstrap_seed": 4412
+            },
+            "tts_round_trip_wer": {
+              "clips": 10,
+              "errors": 10,
+              "reference_units": 209,
+              "rate": 0.04784688995215311,
+              "clip_bootstrap_95_interval": [
+                0.0136986301369863,
+                0.09714671814671813
+              ],
+              "bootstrap_draws": 2000,
+              "bootstrap_seed": 4412
+            },
+            "tts_round_trip_cer": {
+              "clips": 10,
+              "errors": 18,
+              "reference_units": 1007,
+              "rate": 0.01787487586891758,
+              "clip_bootstrap_95_interval": [
+                0.0046120430348964795,
+                0.03509097117213793
+              ],
+              "bootstrap_draws": 2000,
+              "bootstrap_seed": 4412
+            },
+            "acoustic_language_id": {
+              "correct": 10,
+              "total": 10,
+              "accuracy": 1.0,
+              "wilson_95_interval": [
+                0.7224672001371109,
+                1
+              ]
+            },
+            "reply_acoustic_language_id": {
+              "correct": 10,
+              "total": 10,
+              "accuracy": 1.0,
+              "wilson_95_interval": [
+                0.7224672001371109,
+                1
+              ]
+            },
+            "buffer_to_first_pcm_ms": {
+              "n": 10,
+              "p50": 5717.217699999999,
+              "p95": 9262.128089999998,
+              "min": 4121.8637,
+              "max": 9560.7633
+            }
+          }
+        },
+        "fr": {
+          "run": "results\\languages\\french-fixed-20261204",
+          "report": {
+            "attempted": 10,
+            "completed": 10,
+            "clips_with_errors": 0,
+            "stt_wer": {
+              "clips": 10,
+              "errors": 44,
+              "reference_units": 288,
+              "rate": 0.1527777777777778,
+              "clip_bootstrap_95_interval": [
+                0.09198647743897903,
+                0.22878562219357132
+              ],
+              "bootstrap_draws": 2000,
+              "bootstrap_seed": 4412
+            },
+            "stt_cer": {
+              "clips": 10,
+              "errors": 103,
+              "reference_units": 1396,
+              "rate": 0.07378223495702006,
+              "clip_bootstrap_95_interval": [
+                0.04008096737517739,
+                0.11237110931430572
+              ],
+              "bootstrap_draws": 2000,
+              "bootstrap_seed": 4412
+            },
+            "tts_round_trip_wer": {
+              "clips": 10,
+              "errors": 28,
+              "reference_units": 288,
+              "rate": 0.09722222222222222,
+              "clip_bootstrap_95_interval": [
+                0.05194134031343334,
+                0.1541098959100506
+              ],
+              "bootstrap_draws": 2000,
+              "bootstrap_seed": 4412
+            },
+            "tts_round_trip_cer": {
+              "clips": 10,
+              "errors": 53,
+              "reference_units": 1396,
+              "rate": 0.03796561604584527,
+              "clip_bootstrap_95_interval": [
+                0.016077911750915566,
+                0.06963428671765255
+              ],
+              "bootstrap_draws": 2000,
+              "bootstrap_seed": 4412
+            },
+            "acoustic_language_id": {
+              "correct": 10,
+              "total": 10,
+              "accuracy": 1.0,
+              "wilson_95_interval": [
+                0.7224672001371109,
+                1
+              ]
+            },
+            "reply_acoustic_language_id": {
+              "correct": 10,
+              "total": 10,
+              "accuracy": 1.0,
+              "wilson_95_interval": [
+                0.7224672001371109,
+                1
+              ]
+            },
+            "buffer_to_first_pcm_ms": {
+              "n": 10,
+              "p50": 5727.821550000001,
+              "p95": 7638.85422,
+              "min": 4863.9911,
+              "max": 7717.3182
+            }
+          }
+        },
+        "hi": {
+          "run": "results\\languages\\fleurs-small-20261204",
+          "report": {
+            "attempted": 10,
+            "completed": 10,
+            "clips_with_errors": 0,
+            "stt_wer": {
+              "clips": 10,
+              "errors": 162,
+              "reference_units": 267,
+              "rate": 0.6067415730337079,
+              "clip_bootstrap_95_interval": [
+                0.555911449325493,
+                0.6527196652719666
+              ],
+              "bootstrap_draws": 2000,
+              "bootstrap_seed": 4412
+            },
+            "stt_cer": {
+              "clips": 10,
+              "errors": 283,
+              "reference_units": 1088,
+              "rate": 0.2601102941176471,
+              "clip_bootstrap_95_interval": [
+                0.2138624710689072,
+                0.2986957428627179
+              ],
+              "bootstrap_draws": 2000,
+              "bootstrap_seed": 4412
+            },
+            "tts_round_trip_wer": {
+              "clips": 10,
+              "errors": 128,
+              "reference_units": 267,
+              "rate": 0.4794007490636704,
+              "clip_bootstrap_95_interval": [
+                0.4026796903283299,
+                0.5625
+              ],
+              "bootstrap_draws": 2000,
+              "bootstrap_seed": 4412
+            },
+            "tts_round_trip_cer": {
+              "clips": 10,
+              "errors": 243,
+              "reference_units": 1088,
+              "rate": 0.22334558823529413,
+              "clip_bootstrap_95_interval": [
+                0.15480204678028353,
+                0.3244559925093632
+              ],
+              "bootstrap_draws": 2000,
+              "bootstrap_seed": 4412
+            },
+            "acoustic_language_id": {
+              "correct": 10,
+              "total": 10,
+              "accuracy": 1.0,
+              "wilson_95_interval": [
+                0.7224672001371109,
+                1
+              ]
+            },
+            "reply_acoustic_language_id": {
+              "correct": 10,
+              "total": 10,
+              "accuracy": 1.0,
+              "wilson_95_interval": [
+                0.7224672001371109,
+                1
+              ]
+            },
+            "buffer_to_first_pcm_ms": {
+              "n": 10,
+              "p50": 9971.9991,
+              "p95": 35747.30902999996,
+              "min": 7205.2515,
+              "max": 52782.0062
+            }
+          }
+        }
+      },
+      "historical_runs_including_failures": [
+        {
+          "run": "results\\languages\\fleurs-small-20261204",
+          "languages": {
+            "en": {
+              "attempted": 10,
+              "completed": 10,
+              "clips_with_errors": 0,
+              "stt_wer": {
+                "clips": 10,
+                "errors": 15,
+                "reference_units": 209,
+                "rate": 0.07177033492822966,
+                "clip_bootstrap_95_interval": [
+                  0.023809523809523808,
+                  0.12844717958034332
+                ],
+                "bootstrap_draws": 2000,
+                "bootstrap_seed": 4412
+              },
+              "stt_cer": {
+                "clips": 10,
+                "errors": 31,
+                "reference_units": 1007,
+                "rate": 0.030784508440913606,
+                "clip_bootstrap_95_interval": [
+                  0.010099993902810805,
+                  0.0557776096334733
+                ],
+                "bootstrap_draws": 2000,
+                "bootstrap_seed": 4412
+              },
+              "tts_round_trip_wer": {
+                "clips": 10,
+                "errors": 10,
+                "reference_units": 209,
+                "rate": 0.04784688995215311,
+                "clip_bootstrap_95_interval": [
+                  0.0136986301369863,
+                  0.09714671814671813
+                ],
+                "bootstrap_draws": 2000,
+                "bootstrap_seed": 4412
+              },
+              "tts_round_trip_cer": {
+                "clips": 10,
+                "errors": 18,
+                "reference_units": 1007,
+                "rate": 0.01787487586891758,
+                "clip_bootstrap_95_interval": [
+                  0.0046120430348964795,
+                  0.03509097117213793
+                ],
+                "bootstrap_draws": 2000,
+                "bootstrap_seed": 4412
+              },
+              "acoustic_language_id": {
+                "correct": 10,
+                "total": 10,
+                "accuracy": 1.0,
+                "wilson_95_interval": [
+                  0.7224672001371109,
+                  1
+                ]
+              },
+              "reply_acoustic_language_id": {
+                "correct": 10,
+                "total": 10,
+                "accuracy": 1.0,
+                "wilson_95_interval": [
+                  0.7224672001371109,
+                  1
+                ]
+              },
+              "buffer_to_first_pcm_ms": {
+                "n": 10,
+                "p50": 5717.217699999999,
+                "p95": 9262.128089999998,
+                "min": 4121.8637,
+                "max": 9560.7633
+              }
+            },
+            "fr": {
+              "attempted": 10,
+              "completed": 0,
+              "clips_with_errors": 10,
+              "stt_wer": {
+                "clips": 10,
+                "errors": 44,
+                "reference_units": 288,
+                "rate": 0.1527777777777778,
+                "clip_bootstrap_95_interval": [
+                  0.09198647743897903,
+                  0.22878562219357132
+                ],
+                "bootstrap_draws": 2000,
+                "bootstrap_seed": 4412
+              },
+              "stt_cer": {
+                "clips": 10,
+                "errors": 103,
+                "reference_units": 1396,
+                "rate": 0.07378223495702006,
+                "clip_bootstrap_95_interval": [
+                  0.04008096737517739,
+                  0.11237110931430572
+                ],
+                "bootstrap_draws": 2000,
+                "bootstrap_seed": 4412
+              },
+              "tts_round_trip_wer": {
+                "clips": 10,
+                "errors": 288,
+                "reference_units": 288,
+                "rate": 1.0,
+                "clip_bootstrap_95_interval": [
+                  1.0,
+                  1.0
+                ],
+                "bootstrap_draws": 2000,
+                "bootstrap_seed": 4412
+              },
+              "tts_round_trip_cer": {
+                "clips": 10,
+                "errors": 1396,
+                "reference_units": 1396,
+                "rate": 1.0,
+                "clip_bootstrap_95_interval": [
+                  1.0,
+                  1.0
+                ],
+                "bootstrap_draws": 2000,
+                "bootstrap_seed": 4412
+              },
+              "acoustic_language_id": {
+                "correct": 10,
+                "total": 10,
+                "accuracy": 1.0,
+                "wilson_95_interval": [
+                  0.7224672001371109,
+                  1
+                ]
+              },
+              "reply_acoustic_language_id": {
+                "correct": 0,
+                "total": 10,
+                "accuracy": 0.0,
+                "wilson_95_interval": [
+                  2.7755575615628914e-17,
+                  0.27753279986288915
+                ]
+              },
+              "buffer_to_first_pcm_ms": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "min": null,
+                "max": null
+              }
+            },
+            "hi": {
+              "attempted": 10,
+              "completed": 10,
+              "clips_with_errors": 0,
+              "stt_wer": {
+                "clips": 10,
+                "errors": 162,
+                "reference_units": 267,
+                "rate": 0.6067415730337079,
+                "clip_bootstrap_95_interval": [
+                  0.555911449325493,
+                  0.6527196652719666
+                ],
+                "bootstrap_draws": 2000,
+                "bootstrap_seed": 4412
+              },
+              "stt_cer": {
+                "clips": 10,
+                "errors": 283,
+                "reference_units": 1088,
+                "rate": 0.2601102941176471,
+                "clip_bootstrap_95_interval": [
+                  0.2138624710689072,
+                  0.2986957428627179
+                ],
+                "bootstrap_draws": 2000,
+                "bootstrap_seed": 4412
+              },
+              "tts_round_trip_wer": {
+                "clips": 10,
+                "errors": 128,
+                "reference_units": 267,
+                "rate": 0.4794007490636704,
+                "clip_bootstrap_95_interval": [
+                  0.4026796903283299,
+                  0.5625
+                ],
+                "bootstrap_draws": 2000,
+                "bootstrap_seed": 4412
+              },
+              "tts_round_trip_cer": {
+                "clips": 10,
+                "errors": 243,
+                "reference_units": 1088,
+                "rate": 0.22334558823529413,
+                "clip_bootstrap_95_interval": [
+                  0.15480204678028353,
+                  0.3244559925093632
+                ],
+                "bootstrap_draws": 2000,
+                "bootstrap_seed": 4412
+              },
+              "acoustic_language_id": {
+                "correct": 10,
+                "total": 10,
+                "accuracy": 1.0,
+                "wilson_95_interval": [
+                  0.7224672001371109,
+                  1
+                ]
+              },
+              "reply_acoustic_language_id": {
+                "correct": 10,
+                "total": 10,
+                "accuracy": 1.0,
+                "wilson_95_interval": [
+                  0.7224672001371109,
+                  1
+                ]
+              },
+              "buffer_to_first_pcm_ms": {
+                "n": 10,
+                "p50": 9971.9991,
+                "p95": 35747.30902999996,
+                "min": 7205.2515,
+                "max": 52782.0062
+              }
+            }
+          }
+        },
+        {
+          "run": "results\\languages\\french-fixed-20261204",
+          "languages": {
+            "fr": {
+              "attempted": 10,
+              "completed": 10,
+              "clips_with_errors": 0,
+              "stt_wer": {
+                "clips": 10,
+                "errors": 44,
+                "reference_units": 288,
+                "rate": 0.1527777777777778,
+                "clip_bootstrap_95_interval": [
+                  0.09198647743897903,
+                  0.22878562219357132
+                ],
+                "bootstrap_draws": 2000,
+                "bootstrap_seed": 4412
+              },
+              "stt_cer": {
+                "clips": 10,
+                "errors": 103,
+                "reference_units": 1396,
+                "rate": 0.07378223495702006,
+                "clip_bootstrap_95_interval": [
+                  0.04008096737517739,
+                  0.11237110931430572
+                ],
+                "bootstrap_draws": 2000,
+                "bootstrap_seed": 4412
+              },
+              "tts_round_trip_wer": {
+                "clips": 10,
+                "errors": 28,
+                "reference_units": 288,
+                "rate": 0.09722222222222222,
+                "clip_bootstrap_95_interval": [
+                  0.05194134031343334,
+                  0.1541098959100506
+                ],
+                "bootstrap_draws": 2000,
+                "bootstrap_seed": 4412
+              },
+              "tts_round_trip_cer": {
+                "clips": 10,
+                "errors": 53,
+                "reference_units": 1396,
+                "rate": 0.03796561604584527,
+                "clip_bootstrap_95_interval": [
+                  0.016077911750915566,
+                  0.06963428671765255
+                ],
+                "bootstrap_draws": 2000,
+                "bootstrap_seed": 4412
+              },
+              "acoustic_language_id": {
+                "correct": 10,
+                "total": 10,
+                "accuracy": 1.0,
+                "wilson_95_interval": [
+                  0.7224672001371109,
+                  1
+                ]
+              },
+              "reply_acoustic_language_id": {
+                "correct": 10,
+                "total": 10,
+                "accuracy": 1.0,
+                "wilson_95_interval": [
+                  0.7224672001371109,
+                  1
+                ]
+              },
+              "buffer_to_first_pcm_ms": {
+                "n": 10,
+                "p50": 5727.821550000001,
+                "p95": 7638.85422,
+                "min": 4863.9911,
+                "max": 7717.3182
+              }
+            }
+          }
+        }
+      ],
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\report.json",
+        "results\\languages\\french-fixed-20261204\\report.json"
+      ]
+    },
+    {
+      "question": "How many sessions meet the prospective latency target, with what memory use?",
+      "answer": {
+        "target_ms": 6000.0,
+        "capacity": 1,
+        "declared_loads": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "tested_loads": [
+          1,
+          2
+        ],
+        "stopped_after_target_miss": true,
+        "loads": [
+          {
+            "load": 1,
+            "requested": 3,
+            "completed": 3,
+            "p50_ms": 4756.6389,
+            "p95_ms": 5819.17782,
+            "min_ms": 4617.237,
+            "max_ms": 5937.2377,
+            "outcomes": {
+              "audio_received": 3
+            },
+            "qualified": true,
+            "resources": {
+              "samples": 69,
+              "start": {
+                "utc": "2026-12-04T19:26:33.479946+00:00",
+                "monotonic_ns": 59311987940400,
+                "system_ram_total_bytes": 16539545600,
+                "system_ram_used_bytes": 13911445504,
+                "configured_period_seconds": 1,
+                "errors": [],
+                "phase": "load1",
+                "app_processes": [
+                  {
+                    "pid": 17316,
+                    "rss_bytes": 4595712
+                  },
+                  {
+                    "pid": 20920,
+                    "rss_bytes": 10928128
+                  },
+                  {
+                    "pid": 6156,
+                    "rss_bytes": 2603249664
+                  }
+                ],
+                "app_tree_rss_bytes": 2618773504,
+                "gpu": [
+                  {
+                    "used_mib": 1761,
+                    "total_mib": 4096,
+                    "utilization_percent": 0
+                  }
+                ],
+                "sample_duration_seconds": 0.05528210000193212
+              },
+              "end": {
+                "utc": "2026-12-04T19:27:41.869039+00:00",
+                "monotonic_ns": 59380377003800,
+                "system_ram_total_bytes": 16539545600,
+                "system_ram_used_bytes": 13981089792,
+                "configured_period_seconds": 1,
+                "errors": [],
+                "phase": "load1",
+                "app_processes": [
+                  {
+                    "pid": 17316,
+                    "rss_bytes": 4595712
+                  },
+                  {
+                    "pid": 20920,
+                    "rss_bytes": 10928128
+                  },
+                  {
+                    "pid": 6156,
+                    "rss_bytes": 2648281088
+                  }
+                ],
+                "app_tree_rss_bytes": 2663804928,
+                "gpu": [
+                  {
+                    "used_mib": 1761,
+                    "total_mib": 4096,
+                    "utilization_percent": 0
+                  }
+                ],
+                "sample_duration_seconds": 0.06082240000250749
+              },
+              "peak_app_tree_rss_bytes": 2663804928,
+              "peak_system_ram_used_bytes": 14133145600,
+              "peak_device_vram_mib": 1761,
+              "error_samples": 0,
+              "scope": "app RSS sums may count shared pages twice; host RAM and device VRAM include other applications; discrete samples can miss brief peaks"
+            }
+          },
+          {
+            "load": 2,
+            "requested": 6,
+            "completed": 6,
+            "p50_ms": 6082.4716,
+            "p95_ms": 7950.977349999999,
+            "min_ms": 4789.3388,
+            "max_ms": 8228.1192,
+            "outcomes": {
+              "audio_received": 6
+            },
+            "qualified": false,
+            "resources": {
+              "samples": 82,
+              "start": {
+                "utc": "2026-12-04T19:27:42.877636+00:00",
+                "monotonic_ns": 59381385515300,
+                "system_ram_total_bytes": 16539545600,
+                "system_ram_used_bytes": 13975642112,
+                "configured_period_seconds": 1,
+                "errors": [],
+                "phase": "load2",
+                "app_processes": [
+                  {
+                    "pid": 17316,
+                    "rss_bytes": 4595712
+                  },
+                  {
+                    "pid": 20920,
+                    "rss_bytes": 10928128
+                  },
+                  {
+                    "pid": 6156,
+                    "rss_bytes": 2648281088
+                  }
+                ],
+                "app_tree_rss_bytes": 2663804928,
+                "gpu": [
+                  {
+                    "used_mib": 1761,
+                    "total_mib": 4096,
+                    "utilization_percent": 0
+                  }
+                ],
+                "sample_duration_seconds": 0.05499860000418266
+              },
+              "end": {
+                "utc": "2026-12-04T19:29:04.369281+00:00",
+                "monotonic_ns": 59462877248100,
+                "system_ram_total_bytes": 16539545600,
+                "system_ram_used_bytes": 14239387648,
+                "configured_period_seconds": 1,
+                "errors": [],
+                "phase": "load2",
+                "app_processes": [
+                  {
+                    "pid": 17316,
+                    "rss_bytes": 4595712
+                  },
+                  {
+                    "pid": 20920,
+                    "rss_bytes": 10928128
+                  },
+                  {
+                    "pid": 6156,
+                    "rss_bytes": 2887061504
+                  }
+                ],
+                "app_tree_rss_bytes": 2902585344,
+                "gpu": [
+                  {
+                    "used_mib": 1761,
+                    "total_mib": 4096,
+                    "utilization_percent": 0
+                  }
+                ],
+                "sample_duration_seconds": 0.06404369999654591
+              },
+              "peak_app_tree_rss_bytes": 2902585344,
+              "peak_system_ram_used_bytes": 14239387648,
+              "peak_device_vram_mib": 1761,
+              "error_samples": 0,
+              "scope": "app RSS sums may count shared pages twice; host RAM and device VRAM include other applications; discrete samples can miss brief peaks"
+            }
+          }
+        ],
+        "resources": {
+          "samples": 169,
+          "start": {
+            "utc": "2026-12-04T19:26:15.394950+00:00",
+            "monotonic_ns": 59293902912900,
+            "system_ram_total_bytes": 16539545600,
+            "system_ram_used_bytes": 14094897152,
+            "configured_period_seconds": 1,
+            "errors": [],
+            "phase": "baseline",
+            "app_processes": [
+              {
+                "pid": 17316,
+                "rss_bytes": 4595712
+              },
+              {
+                "pid": 20920,
+                "rss_bytes": 10928128
+              },
+              {
+                "pid": 6156,
+                "rss_bytes": 2591723520
+              }
+            ],
+            "app_tree_rss_bytes": 2607247360,
+            "gpu": [
+              {
+                "used_mib": 1761,
+                "total_mib": 4096,
+                "utilization_percent": 0
+              }
+            ],
+            "sample_duration_seconds": 0.05334969999967143
+          },
+          "end": {
+            "utc": "2026-12-04T19:29:04.369281+00:00",
+            "monotonic_ns": 59462877248100,
+            "system_ram_total_bytes": 16539545600,
+            "system_ram_used_bytes": 14239387648,
+            "configured_period_seconds": 1,
+            "errors": [],
+            "phase": "load2",
+            "app_processes": [
+              {
+                "pid": 17316,
+                "rss_bytes": 4595712
+              },
+              {
+                "pid": 20920,
+                "rss_bytes": 10928128
+              },
+              {
+                "pid": 6156,
+                "rss_bytes": 2887061504
+              }
+            ],
+            "app_tree_rss_bytes": 2902585344,
+            "gpu": [
+              {
+                "used_mib": 1761,
+                "total_mib": 4096,
+                "utilization_percent": 0
+              }
+            ],
+            "sample_duration_seconds": 0.06404369999654591
+          },
+          "peak_app_tree_rss_bytes": 2902585344,
+          "peak_system_ram_used_bytes": 14239387648,
+          "peak_device_vram_mib": 1761,
+          "error_samples": 0,
+          "scope": "app RSS sums may count shared pages twice; host RAM and device VRAM include other applications; discrete samples can miss brief peaks"
+        }
+      },
+      "sources": [
+        "results\\load\\current-default-20261205\\manifest.json",
+        "results\\load\\current-default-20261205\\turns.jsonl",
+        "results\\load\\current-default-20261205\\resources.jsonl"
+      ]
+    },
+    {
+      "question": "How long does old audio keep playing after an interruption?",
+      "answer": {
+        "attempted_pairs": 3,
+        "qualified_cancellations": 3,
+        "target_stop_ms": 1000,
+        "target_met_pairs": 3,
+        "right_censored_interrupts": 0,
+        "error_or_missing_pairs": 0,
+        "underflow_pairs": 0,
+        "pairs": [
+          {
+            "repeat": 0,
+            "control": {
+              "status": "observed",
+              "last_observed_activity_ms": 5992.399166,
+              "observed_stop_ms": null,
+              "right_censored": true,
+              "silent_tail_ms": 7.600834,
+              "underflows": 0
+            },
+            "interrupt": {
+              "status": "observed",
+              "last_observed_activity_ms": 911.214332,
+              "observed_stop_ms": 911.214332,
+              "right_censored": false,
+              "silent_tail_ms": 5088.785668,
+              "underflows": 0
+            },
+            "earlier_than_control_lower_bound_ms": 5081.184834,
+            "qualified_cancellation": true,
+            "meets_target": true
+          },
+          {
+            "repeat": 1,
+            "control": {
+              "status": "observed",
+              "last_observed_activity_ms": 5982.954232,
+              "observed_stop_ms": null,
+              "right_censored": true,
+              "silent_tail_ms": 17.045768,
+              "underflows": 0
+            },
+            "interrupt": {
+              "status": "observed",
+              "last_observed_activity_ms": 897.716566,
+              "observed_stop_ms": 897.716566,
+              "right_censored": false,
+              "silent_tail_ms": 5102.283434,
+              "underflows": 0
+            },
+            "earlier_than_control_lower_bound_ms": 5085.237666,
+            "qualified_cancellation": true,
+            "meets_target": true
+          },
+          {
+            "repeat": 2,
+            "control": {
+              "status": "observed",
+              "last_observed_activity_ms": 5988.335132,
+              "observed_stop_ms": null,
+              "right_censored": true,
+              "silent_tail_ms": 11.664868,
+              "underflows": 0
+            },
+            "interrupt": {
+              "status": "observed",
+              "last_observed_activity_ms": 704.043699,
+              "observed_stop_ms": 704.043699,
+              "right_censored": false,
+              "silent_tail_ms": 5295.956301,
+              "underflows": 0
+            },
+            "earlier_than_control_lower_bound_ms": 5284.291433,
+            "qualified_cancellation": true,
+            "meets_target": true
+          }
+        ],
+        "p50_ms": 897.716566,
+        "p95_ms": 909.8645554,
+        "min_ms": 704.043699,
+        "max_ms": 911.214332,
+        "statistic_scope": "qualified matched cancellations only, all errors/censoring separately counted; one development interrupt clip repeated; PortAudio DAC timestamp boundary, no acoustic microphone loopback",
+        "censoring": "last active sample is a lower bound when no >=300 ms silent tail is observed; never report observation-window end as actual stop"
+      },
+      "sources": [
+        "results\\barge-in\\speech-onset-20261204\\manifest.json",
+        "results\\barge-in\\speech-onset-20261204\\trials.jsonl",
+        "results\\barge-in\\speech-onset-20261204\\summary.json"
+      ]
+    },
+    {
+      "question": "Does an isolated full turn work offline on this laptop, within its memory budget?",
+      "answer": {
+        "external_connection_blocked": true,
+        "latency": {
+          "attempted": 9,
+          "successful": 9,
+          "failed": 0,
+          "p50_ms": 4120.933215,
+          "p95_ms": 4769.3627792,
+          "min_ms": 2383.50439,
+          "max_ms": 4799.678178,
+          "outcomes": {
+            "audio_received": 9
+          },
+          "stages": {
+            "context_ms": {
+              "n": 9,
+              "p50_ms": 0.349398,
+              "p95_ms": 0.4984406
+            },
+            "endpoint_to_stt_ms": {
+              "n": 9,
+              "p50_ms": 11.147546,
+              "p95_ms": 27.880242199999998
+            },
+            "endpointing_and_transport_ms": {
+              "n": 9,
+              "p50_ms": 527.093875,
+              "p95_ms": 1033.9071598
+            },
+            "first_sentence_ms": {
+              "n": 9,
+              "p50_ms": 178.11618,
+              "p95_ms": 274.038993
+            },
+            "llm_first_token_ms": {
+              "n": 9,
+              "p50_ms": 233.692493,
+              "p95_ms": 260.1908732
+            },
+            "outbound_handoff_ms": {
+              "n": 9,
+              "p50_ms": 2.994657,
+              "p95_ms": 6.503311199999999
+            },
+            "stt_ms": {
+              "n": 9,
+              "p50_ms": 383.320621,
+              "p95_ms": 965.099339
+            },
+            "tts_first_chunk_ms": {
+              "n": 9,
+              "p50_ms": 2165.989618,
+              "p95_ms": 3440.0988674
+            }
+          }
+        },
+        "resources": {
+          "samples": 232,
+          "start": {
+            "utc": "2026-12-04T18:43:21.566628+00:00",
+            "monotonic_ns": 56720075057300,
+            "system_ram_total_bytes": 16539545600,
+            "system_ram_used_bytes": 11868807168,
+            "configured_period_seconds": 1,
+            "errors": [],
+            "phase": "startup",
+            "gpu": [
+              {
+                "used_mib": 0,
+                "total_mib": 4096,
+                "utilization_percent": 0
+              }
+            ],
+            "sample_duration_seconds": 0.08517500000016298
+          },
+          "end": {
+            "utc": "2026-12-04T18:47:13.932615+00:00",
+            "monotonic_ns": 56952440441900,
+            "system_ram_total_bytes": 16539545600,
+            "system_ram_used_bytes": 14002757632,
+            "configured_period_seconds": 1,
+            "errors": [],
+            "phase": "voice-replay",
+            "gpu": [
+              {
+                "used_mib": 1533,
+                "total_mib": 4096,
+                "utilization_percent": 0
+              }
+            ],
+            "sample_duration_seconds": 0.043082399999548215
+          },
+          "peak_app_tree_rss_bytes": null,
+          "peak_system_ram_used_bytes": 14174871552,
+          "peak_device_vram_mib": 1533,
+          "error_samples": 0,
+          "scope": "app RSS sums may count shared pages twice; host RAM and device VRAM include other applications; discrete samples can miss brief peaks"
+        },
+        "images_pulled": false,
+        "network": "vaak-offline-namespace-20261205-internal"
+      },
+      "sources": [
+        "results\\offline\\internal-network-namespace-20261205\\manifest.json",
+        "results\\offline\\internal-network-namespace-20261205\\commands.json",
+        "results\\offline\\internal-network-namespace-20261205\\resources.jsonl",
+        "results\\offline\\internal-network-namespace-20261205\\latency\\manifest.json"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "check": "latency denominators and percentiles recompute",
+      "passed": true,
+      "sources": [
+        "results\\optimization\\heldout-loopback-20261205\\turns.jsonl",
+        "results\\optimization\\heldout-loopback-20261205\\summary.json"
+      ]
+    },
+    {
+      "check": "text edits en_us-validation-0.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits en_us-validation-0.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits en_us-test-0.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits en_us-test-0.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits en_us-test-1.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits en_us-test-1.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits en_us-test-2.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits en_us-test-2.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits en_us-test-3.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits en_us-test-3.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits en_us-test-4.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits en_us-test-4.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits en_us-test-5.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits en_us-test-5.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits en_us-test-6.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits en_us-test-6.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits en_us-test-7.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits en_us-test-7.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits en_us-test-8.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits en_us-test-8.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits en_us-test-9.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits en_us-test-9.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits hi_in-validation-0.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits hi_in-validation-0.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits hi_in-test-0.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits hi_in-test-0.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits hi_in-test-1.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits hi_in-test-1.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits hi_in-test-2.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits hi_in-test-2.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits hi_in-test-3.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits hi_in-test-3.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits hi_in-test-4.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits hi_in-test-4.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits hi_in-test-5.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits hi_in-test-5.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits hi_in-test-6.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits hi_in-test-6.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits hi_in-test-7.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits hi_in-test-7.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits hi_in-test-8.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits hi_in-test-8.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits hi_in-test-9.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits hi_in-test-9.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-validation-0.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-validation-0.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-0.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-0.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-1.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-1.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-2.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-2.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-3.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-3.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-4.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-4.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-5.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-5.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-6.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-6.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-7.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-7.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-8.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-8.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-9.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-9.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "pooled language denominators results\\languages\\fleurs-small-20261204 en",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\report.json",
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "pooled language denominators results\\languages\\fleurs-small-20261204 fr",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\report.json",
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "pooled language denominators results\\languages\\fleurs-small-20261204 hi",
+      "passed": true,
+      "sources": [
+        "results\\languages\\fleurs-small-20261204\\report.json",
+        "results\\languages\\fleurs-small-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-validation-0.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\french-fixed-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-validation-0.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\french-fixed-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-0.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\french-fixed-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-0.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\french-fixed-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-1.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\french-fixed-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-1.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\french-fixed-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-2.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\french-fixed-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-2.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\french-fixed-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-3.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\french-fixed-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-3.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\french-fixed-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-4.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\french-fixed-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-4.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\french-fixed-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-5.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\french-fixed-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-5.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\french-fixed-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-6.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\french-fixed-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-6.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\french-fixed-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-7.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\french-fixed-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-7.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\french-fixed-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-8.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\french-fixed-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-8.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\french-fixed-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-9.wav stt",
+      "passed": true,
+      "sources": [
+        "results\\languages\\french-fixed-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "text edits fr_fr-test-9.wav round_trip",
+      "passed": true,
+      "sources": [
+        "results\\languages\\french-fixed-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "pooled language denominators results\\languages\\french-fixed-20261204 fr",
+      "passed": true,
+      "sources": [
+        "results\\languages\\french-fixed-20261204\\report.json",
+        "results\\languages\\french-fixed-20261204\\clips.jsonl"
+      ]
+    },
+    {
+      "check": "load 1 includes all requested clients",
+      "passed": true,
+      "sources": [
+        "results\\load\\current-default-20261205\\turns.jsonl",
+        "results\\load\\current-default-20261205\\summary.json"
+      ]
+    },
+    {
+      "check": "load 2 includes all requested clients",
+      "passed": true,
+      "sources": [
+        "results\\load\\current-default-20261205\\turns.jsonl",
+        "results\\load\\current-default-20261205\\summary.json"
+      ]
+    },
+    {
+      "check": "capacity follows continuous qualifying prefix",
+      "passed": true,
+      "sources": [
+        "results\\load\\current-default-20261205\\summary.json"
+      ]
+    },
+    {
+      "check": "interruption report handles errors and right-censoring",
+      "passed": true,
+      "sources": [
+        "results\\barge-in\\speech-onset-20261204\\trials.jsonl",
+        "results\\barge-in\\speech-onset-20261204\\summary.json"
+      ]
+    },
+    {
+      "check": "offline isolation and actual voice completion",
+      "passed": true,
+      "sources": [
+        "results\\offline\\internal-network-namespace-20261205\\commands.json",
+        "results\\offline\\internal-network-namespace-20261205\\latency\\turns.jsonl",
+        "results\\offline\\internal-network-namespace-20261205\\summary.json"
+      ]
+    },
+    {
+      "check": "offline resource samples exist",
+      "passed": true,
+      "sources": [
+        "results\\offline\\internal-network-namespace-20261205\\resources.jsonl"
+      ]
+    }
+  ],
+  "passed": true,
+  "limitations": "Small public corpus; detector-derived speech boundaries; loopback latency and device-DAC interruption timing; shared recognizer in speech round trips; sampled host RAM/device VRAM include other applications; Hindi quality remains experimental."
+}

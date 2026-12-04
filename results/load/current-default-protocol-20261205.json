@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-04T19:25:10.282242+00:00",
+  "source_base": "f91dc37c4a20973ce224b9fac842c6a4921b49c0",
+  "purpose": "Revalidate the production default capacity after the session cleanup and queued-PCM trace corrections. The endpoint optimization remains rejected.",
+  "configuration": "unchanged experiment server baseline, localhost:11434, same shared speech models and max_tokens 60 / temperature 0",
+  "dataset": "three FLEURS English validation clips, three cohorts per load, one excluded warm-up",
+  "target_ms": 6000,
+  "loads": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "stop": "stop after the first load misses the target; capacity remains the continuous qualifying prefix, never an estimate of untested loads",
+  "isolation": "start only after held-out paired job exits successfully; no overlapping inference jobs"
+}

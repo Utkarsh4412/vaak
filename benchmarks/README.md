@@ -36,3 +36,25 @@ Current headline measurements use run_latency.py with public recorded speech. Th
 ## Attribution
 
 FLEURS is published by Google under CC BY 4.0. Dataset references and clip hashes are included in each run manifest. [Dataset card](https://huggingface.co/datasets/google/fleurs)
+
+## Paired endpoint comparison
+
+`serve_experiments` shares the speech models across two otherwise identical configurations. The baseline uses localhost:11434 and the candidate uses 127.0.0.1:11434. The protocol was saved before inference in [the prospective record](../results/optimization/protocol-20261205.json). One development warm-up per arm is excluded; clip/repeat pairs alternate AB/BA order. Each attempted turn, complete output WAV hash, source configuration and resource sample is retained. Audio is kept in ignored D: storage.
+
+The [development decision](../results/optimization/development-decision-20261205.json) rejects adoption because three paired output recordings differ. A shorter connection time does not override that guard. The untouched test comparison uses frozen settings solely to report generalization. Its results cannot reverse the failed development gate.
+
+Run the experiment server in one window, then in another:
+
+    . ./scripts/environment.ps1
+    $serverProcessId = (Get-NetTCPConnection -LocalPort 7860 -State Listen | Select-Object -First 1).OwningProcess
+    ./scripts/benchmark.ps1 -Suite paired --dataset docs/runtime/datasets/fleurs/en_us.json --split validation --clips 3 --repeats 3 --server-pid $serverProcessId --output results/optimization/development-reproduction --audio-dir docs/runtime/paired-development-reproduction
+    uv run --group benchmark python -m benchmarks.fetch_fleurs --languages en_us --directory docs/runtime/datasets/fleurs-heldout --development-count 0 --evaluation-count 5 --evaluation-offset 10
+    ./scripts/benchmark.ps1 -Suite paired --dataset docs/runtime/datasets/fleurs-heldout/en_us.json --split test --clips 5 --repeats 3 --warmup-audio docs/runtime/datasets/fleurs/en_us-validation-0.wav --server-pid $serverProcessId --output results/optimization/heldout-reproduction --audio-dir docs/runtime/paired-heldout-reproduction
+
+Use development results to freeze an experiment before observing test outputs. The independent-clip bootstrap is computed from mean paired reductions per clip, with repeated turns nested within each clip. Percentile intervals and all outcomes remain in each summary. Waveform equality checks output preservation, not answer correctness or human speech quality.
+
+## Evidence and demo reproduction
+
+`audit_evidence.py` recomputes the published percentiles, language edit counts, load capacity and censoring-aware interruption report from raw rows. It writes five engineering questions and their source files into a single JSON index. Run with the paths shown in the repository README. It fails if any aggregate disagrees.
+
+`render_replay.py` renders captured input and output waveforms aligned to the recorded first-payload time. It saves clip/audio/result/GIF hashes and the actual source manifest alongside the animation. This is a recorded-audio replay, not a browser microphone or screen capture. Choose a trial explicitly; never choose it by minimum latency.

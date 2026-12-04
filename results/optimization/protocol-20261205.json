@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-04T18:59:19.609704+00:00",
+  "source_base": "a466badf1fb79200da15f738eddea314b2922004",
+  "change": "only native LLM endpoint hostname: localhost -> 127.0.0.1, same port 11434 and server/model",
+  "development": {
+    "dataset": "google/fleurs",
+    "split": "validation",
+    "row_indices": [
+      0,
+      1,
+      2
+    ],
+    "repeats": 3
+  },
+  "heldout": {
+    "dataset": "google/fleurs",
+    "split": "test",
+    "offset": 10,
+    "count": 5,
+    "repeats": 3,
+    "previous_language_evaluation_rows": "test 0 through 9, disjoint from this selection"
+  },
+  "warmup": "separate development audio, excluded and retained",
+  "schedule": "paired alternating AB/BA; one active turn at a time; shared speech models",
+  "primary": "mean per-clip paired speech-end-to-first-payload reduction; independent-clip bootstrap 2000 draws seed 4412, 95% interval",
+  "retain": "at least three independent paired-success clips, positive lower confidence bound, no previously successful turn becomes a failure, no increased failures, exact WAV hashes for all paired successes",
+  "failures": "all attempts remain in denominators; common failures are noncomparable latency pairs, never dropped from reports",
+  "quality_guard_basis": "results/verification/development-output-repeatability.json confirms identical baseline outputs across development repeats; no test output inspected",
+  "next_step": "freeze after development, evaluate untouched clips, retain only if both runs meet declared guards"
+}

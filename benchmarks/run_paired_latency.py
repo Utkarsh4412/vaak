@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import csv
 import json
 from pathlib import Path
 
@@ -41,7 +42,10 @@ async def main():
     parser.add_argument("--output", required=True)
     parser.add_argument("--audio-dir", required=True)
     parser.add_argument("--server-pid", type=int, required=True)
+    parser.add_argument("--warmup-audio")
     args = parser.parse_args()
+    if args.split == "test" and not args.warmup_audio:
+        raise ValueError("Held-out runs require separate development audio for warm-up")
     output, audio = Path(args.output), Path(args.audio_dir)
     output.mkdir(parents=True, exist_ok=False)
     audio.mkdir(parents=True, exist_ok=True)
@@ -61,7 +65,7 @@ async def main():
         "hypothesis": "explicit IPv4 loopback avoids a native Windows connection delay while reaching the identical local model server",
         "primary": "mean paired reduction in speech-end-to-first-received-audio milliseconds, with independent-clip bootstrap interval",
         "schedule": "each clip and repeat paired; AB/BA order alternates; one warm-up per arm excluded; one active turn at a time; shared STT/TTS model objects",
-        "retention": "positive lower endpoint of paired clip-bootstrap 95% interval, no increase in failed turns, all paired output WAV hashes identical; otherwise rejected or inconclusive and keep the original default",
+        "retention": "at least three independent paired-success clips; positive lower endpoint of paired clip-bootstrap 95% interval; no successful baseline turn becomes a candidate failure; no increase in total failures; byte-identical output WAVs for every paired success. Common failures remain in all denominators and are noncomparable latency pairs. Otherwise reject or mark inconclusive and keep the original default",
         "separation": "development uses validation clips; held-out run uses later test rows never used in language evaluation or tuning; freeze configuration after development",
         "quality_guard": "byte-identical complete received speech output across arms; this verifies unchanged output and does not assess factual response quality",
     }
@@ -70,10 +74,13 @@ async def main():
     )
     rows, pairs = [], []
     with ResourceSampler(output / "resources.jsonl", pid=args.server_pid):
+        warmup_path = (
+            Path(args.warmup_audio)
+            if args.warmup_audio
+            else Path(args.dataset).parent / clips[0]["file"]
+        )
         for arm, url in [("baseline", args.baseline), ("candidate", args.candidate)]:
-            row = await trial(
-                url, Path(args.dataset).parent / clips[0]["file"], 60, audio, "warmup-" + arm
-            )
+            row = await trial(url, warmup_path, 60, audio, "warmup-" + arm)
             row.update(arm=arm, warmup=True)
             rows.append(row)
             with (output / "turns.jsonl").open("a", encoding="utf8") as stream:
@@ -119,15 +126,55 @@ async def main():
                         "clip": clip["file"],
                         "repeat": repeat,
                         "valid": valid,
+                        "baseline_status": pair["baseline"]["status"],
+                        "candidate_status": pair["candidate"]["status"],
+                        "regressed_outcome": pair["baseline"]["status"] == "audio_received"
+                        and pair["candidate"]["status"] != "audio_received",
                         "reduction_ms": pair["baseline"]["response_ms"]
                         - pair["candidate"]["response_ms"]
                         if valid
                         else None,
-                        "same_output": valid
-                        and pair["baseline"].get("output_sha256")
-                        == pair["candidate"].get("output_sha256"),
+                        "same_output": pair["baseline"].get("output_sha256")
+                        == pair["candidate"].get("output_sha256")
+                        if valid
+                        else None,
                     }
                 )
+    (output / "turns.json").write_text(
+        json.dumps(rows, indent=2, ensure_ascii=False), encoding="utf8"
+    )
+    stages = sorted({name for row in rows for name in row.get("stages", {})})
+    with (output / "turns.csv").open("w", newline="", encoding="utf8") as stream:
+        writer = csv.DictWriter(
+            stream,
+            fieldnames=[
+                "commit",
+                "trial_id",
+                "clip",
+                "arm",
+                "warmup",
+                "repeat",
+                "status",
+                "response_ms",
+                *stages,
+            ],
+        )
+        writer.writeheader()
+        for row in rows:
+            clip = row["clip"]["file"] if isinstance(row.get("clip"), dict) else row.get("clip")
+            writer.writerow(
+                {
+                    "commit": info["commit"],
+                    "trial_id": row["trial_id"],
+                    "clip": clip,
+                    "arm": row["arm"],
+                    "warmup": row["warmup"],
+                    "repeat": row.get("repeat"),
+                    "status": row["status"],
+                    "response_ms": row.get("response_ms"),
+                    **row.get("stages", {}),
+                }
+            )
     arms = {}
     for arm in ["baseline", "candidate"]:
         selected = [row for row in rows if row["arm"] == arm and not row["warmup"]]
@@ -147,6 +194,22 @@ async def main():
             "max_ms": max(valid) if valid else None,
             "llm_first_token_p50_ms": float(np.percentile(ttft, 50)) if ttft else None,
         }
+        stage_names = {name for row in selected for name in row.get("stages", {})}
+        arms[arm]["stages"] = {}
+        for name in sorted(stage_names):
+            values = [
+                row["stages"][name]
+                for row in selected
+                if row["status"] == "audio_received" and name in row.get("stages", {})
+            ]
+            if values:
+                arms[arm]["stages"][name] = {
+                    "n": len(values),
+                    "p50_ms": float(np.percentile(values, 50)),
+                    "p95_ms": float(np.percentile(values, 95)),
+                    "min_ms": min(values),
+                    "max_ms": max(values),
+                }
     clip_gains = [
         float(
             np.mean(
@@ -168,9 +231,11 @@ async def main():
         interval = [float(v) for v in np.percentile(means, [2.5, 97.5])]
     retained = bool(
         interval
+        and len(clip_gains) >= 3
         and interval[0] > 0
         and arms["candidate"]["failed"] <= arms["baseline"]["failed"]
-        and all(pair["same_output"] for pair in pairs)
+        and not any(pair["regressed_outcome"] for pair in pairs)
+        and all(pair["same_output"] for pair in pairs if pair["valid"])
     )
     summary = {
         "arms": arms,
@@ -180,7 +245,11 @@ async def main():
         "clip_bootstrap_95_interval_ms": interval,
         "bootstrap_draws": 2000,
         "bootstrap_seed": 4412,
-        "all_outputs_identical": all(pair["same_output"] for pair in pairs),
+        "comparable_pairs": sum(pair["valid"] for pair in pairs),
+        "noncomparable_pairs": sum(not pair["valid"] for pair in pairs),
+        "all_comparable_outputs_identical": all(
+            pair["same_output"] for pair in pairs if pair["valid"]
+        ),
         "retain_candidate": retained,
         "resources": summarize_resources(output / "resources.jsonl"),
     }

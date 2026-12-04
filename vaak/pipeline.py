@@ -6,8 +6,8 @@ vaak/pipeline.py — Pipeline.run(session, audio) stitching STT → LLM → TTS.
 3. Sentence chunker: split the token stream on sentence boundaries.
 4. TTS: synthesise each sentence and yield PCM chunks immediately.
 
-First audio reaches the speaker as soon as the LLM finishes its first
-sentence — no need to wait for the complete reply.
+The first synthesized sentence is handed to the transport without waiting
+for the complete reply. Device playback timing is measured separately.
 
 History is appended only on successful completion (not on error or cancel).
 The cancel event is checked between TTS chunks to support barge-in.
@@ -28,9 +28,8 @@ from vaak.interfaces import BaseLLM, BaseSTT, BaseTTS
 from vaak.metrics import LatencyReport, StageTimer
 from vaak.session import Session
 
-# Sentence boundary: split after .!?; followed by whitespace (or end of stream).
-# Avoids splitting abbreviations like "Dr." or "U.S." by requiring the char
-# after the period to be whitespace or end-of-string.
+# Sentence boundary: split after .!?; followed by whitespace. The remaining
+# text is flushed at end of stream. Abbreviations have no special handling.
 _SENTENCE_RE = re.compile(r"(?<=[.!?;])\s+")
 
 

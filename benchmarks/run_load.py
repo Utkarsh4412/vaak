@@ -30,7 +30,10 @@ async def main():
     parser.add_argument("--target-ms", type=float, default=6000)
     parser.add_argument("--loads", nargs="+", type=int, default=[1, 2, 3, 4, 5])
     parser.add_argument("--repeats", type=int, default=3)
+    parser.add_argument("--stop-after-target-miss", action="store_true")
     args = parser.parse_args()
+    if args.loads != list(range(1, max(args.loads) + 1)):
+        raise ValueError("Capacity requires a contiguous ascending sweep starting at one")
     output, audio_dir = Path(args.output), Path(args.audio_dir)
     output.mkdir(parents=True, exist_ok=False)
     audio_dir.mkdir(parents=True, exist_ok=True)
@@ -46,6 +49,9 @@ async def main():
         "workload": "three distinct development clips, one per repeat, same clip sent concurrently within each group; fresh session history; barrier before socket connects; actual send skew saved",
         "qualification": "every requested client completed valid speech and measured p95 <= target; report errors and rejections separately; capacity is the largest continuous qualifying prefix of tested loads",
         "boundary": "detector-derived speech end to first received loopback WebSocket audio payload",
+        "stopping": "stop at first target miss"
+        if args.stop_after_target_miss
+        else "test all declared loads",
     }
     (output / "manifest.json").write_text(
         json.dumps(info, indent=2, ensure_ascii=False), encoding="utf8"
@@ -123,6 +129,8 @@ async def main():
             )
             print(json.dumps(summaries[-1]), flush=True)
             (output / "summary-checkpoint.json").write_text(json.dumps(summaries, indent=2))
+            if args.stop_after_target_miss and not summaries[-1]["qualified"]:
+                break
     capacity = 0
     for row in summaries:
         if not row["qualified"]:
@@ -131,6 +139,10 @@ async def main():
     summary = {
         "target_ms": args.target_ms,
         "capacity": capacity,
+        "declared_loads": args.loads,
+        "tested_loads": [row["load"] for row in summaries],
+        "stopped_after_target_miss": args.stop_after_target_miss
+        and not summaries[-1]["qualified"],
         "loads": summaries,
         "resources": summarize_resources(output / "resources.jsonl"),
     }

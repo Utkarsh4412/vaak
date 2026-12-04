@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-04T19:15:38.673254+00:00",
+  "commit": "6f632c7b8ce096cc4a09b7a8f770dcb53750a0be",
+  "command": [
+    "D:\\Local-Voice-AI-Agent\\.venv\\Scripts\\python.exe",
+    "-m",
+    "benchmarks.run_paired_latency",
+    "--dataset",
+    "docs/runtime/datasets/fleurs-heldout/en_us.json",
+    "--split",
+    "test",
+    "--clips",
+    "5",
+    "--repeats",
+    "3",
+    "--warmup-audio",
+    "docs/runtime/datasets/fleurs/en_us-validation-0.wav",
+    "--output",
+    "results/optimization/heldout-loopback-20261205",
+    "--audio-dir",
+    "docs/runtime/paired-heldout",
+    "--server-pid",
+    "17316"
+  ],
+  "exit_code": 0
+}

@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-04T19:29:52.483835+00:00",
+  "commit": "cb01aa278964ce94220e2f603eb17a3206e759ea",
+  "method": "Windows termination of task-owned experiment process tree, no graceful shutdown claim",
+  "owned_processes": [
+    {
+      "pid": 17316,
+      "command": [
+        "D:\\Local-Voice-AI-Agent\\.venv\\Scripts\\python.exe",
+        "-m",
+        "benchmarks.serve_experiments"
+      ]
+    },
+    {
+      "pid": 20920,
+      "command": [
+        "\\??\\C:\\WINDOWS\\system32\\conhost.exe",
+        "0x4"
+      ]
+    },
+    {
+      "pid": 6156,
+      "command": [
+        "C:\\Users\\Utkarsh\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe",
+        "-m",
+        "benchmarks.serve_experiments"
+      ]
+    }
+  ],
+  "remaining_pids": [],
+  "model_unload": {
+    "status_code": 200,
+    "response": {
+      "model": "llama3.2:1b",
+      "created_at": "2026-12-04T19:29:52.8958918Z",
+      "response": "",
+      "done": true,
+      "done_reason": "unload"
+    }
+  }
+}

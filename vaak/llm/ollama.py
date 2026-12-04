@@ -54,8 +54,8 @@ class OllamaLLM(BaseLLM):
     ) -> str:
         """Generate a complete reply (non-streaming).
 
-        Retries once on transient failures. Returns a fallback error string
-        rather than raising, so the pipeline can still yield a TTS response.
+        Retries once on transient failures, then raises for the pipeline's
+        structured failure reporting.
         """
         options = {
             "num_predict": max_tokens,
@@ -101,8 +101,7 @@ class OllamaLLM(BaseLLM):
     ) -> Generator[str, None, None]:
         """Yield reply tokens one at a time via Ollama's streaming API.
 
-        On failure, yields the full error fallback string as a single token
-        so the pipeline can still produce TTS output.
+        Raises on failure so the pipeline records the failed turn.
         """
         options = {
             "num_predict": max_tokens,
@@ -141,7 +140,7 @@ class OllamaLLM(BaseLLM):
         """Ping Ollama with a minimal prompt to load the model into memory.
 
         This avoids the model-load latency hit on the first real user request.
-        Failure is logged but does not prevent startup.
+        Failure prevents startup with a local dependency error.
         """
         logger.info(f"Warming up OllamaLLM model '{self._model}'…")
         try:

@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-04T19:18:55.118519+00:00",
+  "analysis_commit": "c3f53111e15baadb5bb3cb89f26f45e58753b2fc",
+  "source_run": "results/optimization/development-loopback-20261205",
+  "package_versions": {
+    "numpy": "2.1.3",
+    "soundfile": "0.13.1"
+  },
+  "rows": [
+    {
+      "clip": "en_us-validation-0.wav",
+      "repeat": 0,
+      "baseline_sample_rate": 24000,
+      "candidate_sample_rate": 24000,
+      "baseline_samples": 312320,
+      "candidate_samples": 312320,
+      "equal_sample_prefix": true,
+      "max_absolute_difference_same_index": 0.0,
+      "baseline_sha256": "a086c190e3b8df4f7f9418af7f14e1f93faaedd36dc54c9a6689f7482db8e8d7",
+      "candidate_sha256": "a086c190e3b8df4f7f9418af7f14e1f93faaedd36dc54c9a6689f7482db8e8d7"
+    },
+    {
+      "clip": "en_us-validation-1.wav",
+      "repeat": 0,
+      "baseline_sample_rate": 24000,
+      "candidate_sample_rate": 24000,
+      "baseline_samples": 395776,
+      "candidate_samples": 395776,
+      "equal_sample_prefix": true,
+      "max_absolute_difference_same_index": 0.0,
+      "baseline_sha256": "46c12a7a9240d2c55caa8ad06acd360d1b80677952104f110877fc0f91a13a69",
+      "candidate_sha256": "46c12a7a9240d2c55caa8ad06acd360d1b80677952104f110877fc0f91a13a69"
+    },
+    {
+      "clip": "en_us-validation-2.wav",
+      "repeat": 0,
+      "baseline_sample_rate": 24000,
+      "candidate_sample_rate": 24000,
+      "baseline_samples": 243712,
+      "candidate_samples": 244736,
+      "equal_sample_prefix": false,
+      "max_absolute_difference_same_index": 0.773193359375,
+      "baseline_sha256": "9c4eaaee140f50e355d3653264d45c055fee1df9e136313fe2a478d794b8ebd3",
+      "candidate_sha256": "c0522702b033d159b4a89a26c1f2c35d7cca0b9e2c6714bc27c4674e7d64f7d2"
+    },
+    {
+      "clip": "en_us-validation-0.wav",
+      "repeat": 1,
+      "baseline_sample_rate": 24000,
+      "candidate_sample_rate": 24000,
+      "baseline_samples": 312320,
+      "candidate_samples": 312320,
+      "equal_sample_prefix": true,
+      "max_absolute_difference_same_index": 0.0,
+      "baseline_sha256": "a086c190e3b8df4f7f9418af7f14e1f93faaedd36dc54c9a6689f7482db8e8d7",
+      "candidate_sha256": "a086c190e3b8df4f7f9418af7f14e1f93faaedd36dc54c9a6689f7482db8e8d7"
+    },
+    {
+      "clip": "en_us-validation-1.wav",
+      "repeat": 1,
+      "baseline_sample_rate": 24000,
+      "candidate_sample_rate": 24000,
+      "baseline_samples": 395776,
+      "candidate_samples": 395776,
+      "equal_sample_prefix": true,
+      "max_absolute_difference_same_index": 0.0,
+      "baseline_sha256": "46c12a7a9240d2c55caa8ad06acd360d1b80677952104f110877fc0f91a13a69",
+      "candidate_sha256": "46c12a7a9240d2c55caa8ad06acd360d1b80677952104f110877fc0f91a13a69"
+    },
+    {
+      "clip": "en_us-validation-2.wav",
+      "repeat": 1,
+      "baseline_sample_rate": 24000,
+      "candidate_sample_rate": 24000,
+      "baseline_samples": 244736,
+      "candidate_samples": 243712,
+      "equal_sample_prefix": false,
+      "max_absolute_difference_same_index": 0.773193359375,
+      "baseline_sha256": "c0522702b033d159b4a89a26c1f2c35d7cca0b9e2c6714bc27c4674e7d64f7d2",
+      "candidate_sha256": "9c4eaaee140f50e355d3653264d45c055fee1df9e136313fe2a478d794b8ebd3"
+    },
+    {
+      "clip": "en_us-validation-0.wav",
+      "repeat": 2,
+      "baseline_sample_rate": 24000,
+      "candidate_sample_rate": 24000,
+      "baseline_samples": 312320,
+      "candidate_samples": 312320,
+      "equal_sample_prefix": true,
+      "max_absolute_difference_same_index": 0.0,
+      "baseline_sha256": "a086c190e3b8df4f7f9418af7f14e1f93faaedd36dc54c9a6689f7482db8e8d7",
+      "candidate_sha256": "a086c190e3b8df4f7f9418af7f14e1f93faaedd36dc54c9a6689f7482db8e8d7"
+    },
+    {
+      "clip": "en_us-validation-1.wav",
+      "repeat": 2,
+      "baseline_sample_rate": 24000,
+      "candidate_sample_rate": 24000,
+      "baseline_samples": 395776,
+      "candidate_samples": 395776,
+      "equal_sample_prefix": true,
+      "max_absolute_difference_same_index": 0.0,
+      "baseline_sha256": "46c12a7a9240d2c55caa8ad06acd360d1b80677952104f110877fc0f91a13a69",
+      "candidate_sha256": "46c12a7a9240d2c55caa8ad06acd360d1b80677952104f110877fc0f91a13a69"
+    },
+    {
+      "clip": "en_us-validation-2.wav",
+      "repeat": 2,
+      "baseline_sample_rate": 24000,
+      "candidate_sample_rate": 24000,
+      "baseline_samples": 243712,
+      "candidate_samples": 244736,
+      "equal_sample_prefix": false,
+      "max_absolute_difference_same_index": 0.773193359375,
+      "baseline_sha256": "9c4eaaee140f50e355d3653264d45c055fee1df9e136313fe2a478d794b8ebd3",
+      "candidate_sha256": "c0522702b033d159b4a89a26c1f2c35d7cca0b9e2c6714bc27c4674e7d64f7d2"
+    }
+  ],
+  "interpretation": "The three differing pairs have different waveform samples, not merely WAV container metadata. This does not establish different words or degraded intelligibility. The experiment is rejected under its prospective output-preservation rule; no post-hoc threshold is substituted. Root cause remains unestablished."
+}

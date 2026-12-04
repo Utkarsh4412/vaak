@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-04T19:32:13.424553+00:00",
+  "source": "assets/demo-heldout.gif",
+  "provenance": "results/verification/demo-heldout-20261205.json",
+  "inspection": "Viewed rendered frame at index 48: captured input/output waveforms and cursor visible, measured 9.24 second first-payload caption readable, dataset attribution visible; no simulated UI or microphone claim.",
+  "passed": true
+}
