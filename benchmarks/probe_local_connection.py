@@ -42,7 +42,7 @@ def main():
         for host in hosts:
             events = []
 
-            def trace(event, details):
+            def trace(event, details, events=events):
                 events.append({"event": event, "monotonic_ns": time.perf_counter_ns()})
 
             start = time.perf_counter_ns()
