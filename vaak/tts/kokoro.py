@@ -12,7 +12,7 @@ Language support confirmed:
   es     — Spanish           (ef_*/em_* prefixes)
   fr-fr  — French            (ff_* prefix)
 
-Marathi: no voice in base model. Falls back to Hindi voice with a warning.
+Marathi: no mapped voice; outside the verified language paths.
 Italian / Japanese / Portuguese: voices present (if_*/im_*, jf_*/jm_*, pf_*/pm_*)
   but not in the plan's language set — added to map for future use.
 Chinese: zf_*/zm_* prefix — added to map.

@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-04T19:02:52.230541+00:00",
+  "commit": "6f632c7b8ce096cc4a09b7a8f770dcb53750a0be",
+  "command": [
+    "D:\\Local-Voice-AI-Agent\\.venv\\Scripts\\python.exe",
+    "-m",
+    "benchmarks.run_paired_latency",
+    "--dataset",
+    "docs/runtime/datasets/fleurs/en_us.json",
+    "--split",
+    "validation",
+    "--clips",
+    "3",
+    "--repeats",
+    "3",
+    "--output",
+    "results/optimization/development-loopback-20261205",
+    "--audio-dir",
+    "docs/runtime/paired-development",
+    "--server-pid",
+    "17316"
+  ],
+  "exit_code": 0
+}
