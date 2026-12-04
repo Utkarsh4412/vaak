@@ -2,13 +2,13 @@
 
 A local voice agent using speech detection, Moonshine or Faster-Whisper, Ollama, and Kokoro. Models and inference run on the laptop.
 
-Recorded-speech baseline on an RTX 3050 laptop — **4.62 s p50** and **5.70 s p95** from detected speech end to the first received audio payload. **9/9 successful measured turns.**
+Untouched English recorded-speech test on an RTX 3050 laptop: **5.90 s p50**, **9.09 s p95** from detected speech end to first received audio, **15/15 successful turns**. Offline replay completes 9/9 turns with sampled peak VRAM of 1533 MiB. Hindi remains experimental.
 
-![Recorded input and agent audio replay](assets/demo.gif)
+![Recorded input and agent audio replay](assets/demo-heldout.gif)
 
     ./scripts/run.ps1
 
-[Raw turns and configuration](results/latency/native-v6-20261204/manifest.json) · [Per-turn CSV](results/latency/native-v6-20261204/turns.csv) · [Summary](results/latency/native-v6-20261204/summary.json)
+[Raw test turns and configuration](results/optimization/heldout-loopback-20261205/manifest.json) · [Per-turn CSV](results/optimization/heldout-loopback-20261205/turns.csv) · [Summary](results/optimization/heldout-loopback-20261205/summary.json) · [Five engineering evidence answers](results/verification/engineering-evidence-20261205.json)
 
 ## Run locally
 
@@ -51,27 +51,40 @@ Each connection owns its conversation history and cancellation state. Models and
 
 ## Recorded-speech results
 
-The baseline uses the first three English FLEURS validation clips, one warm-up replay, and three repeats per clip. The client sends recorded audio at its original pace over the local WebSocket path. Speech end is derived by Silero v6 with padding disabled.
+The current native default is evaluated on five untouched English FLEURS test clips (rows 10–14), each repeated three times. These clips are disjoint from the language evaluation and development inputs. Each arm has a separate development-audio warm-up, retained and excluded. The client paces recorded audio over loopback WebSocket; Silero v6 derives speech end with padding disabled.
 
-Configuration uses llama3.2:1b, max_tokens 60, temperature 0, Moonshine base float on CPU, and Kokoro af_heart on CPU. Package versions, model revisions, model placement, hardware and the source commit are recorded in the manifest.
+Configuration: llama3.2:1b, max_tokens 60, temperature 0, Moonshine base float CPU and Kokoro af_heart CPU. Manifests include exact source, versions, model identity, hardware and clip hashes.
 
-| Measurement | p50 ms | p95 ms |
+| Current default stage | p50 ms | p95 ms |
 |---|---:|---:|
-| Speech end to first audio payload | 4624.4 | 5701.0 |
-| Context assembly | 1.0 | 1.8 |
-| Endpoint to STT start | 15.7 | 28.9 |
-| Endpointing and transport remainder | 529.8 | 1045.4 |
-| First-token to sentence ready | 174.7 | 252.3 |
-| LLM first token | 2358.9 | 2399.7 |
-| PCM to outbound payload | 3.7 | 5.1 |
-| STT | 326.4 | 872.9 |
-| First sentence TTS | 1292.9 | 1686.0 |
+| Speech end to first received audio | 5901.0 | 9088.3 |
+| Context assembly | 1.5 | 2.2 |
+| Endpoint to STT start | 17.3 | 23.6 |
+| Endpointing and transport remainder | 616.3 | 1080.0 |
+| First token to sentence ready | 219.7 | 413.5 |
+| LLM first token | 2330.5 | 2360.8 |
+| PCM to outbound payload | 5.1 | 7.9 |
+| STT | 576.1 | 761.3 |
+| First sentence TTS | 2621.3 | 5333.0 |
 
-Observed end-to-end range is 4388.7–5714.8 ms. Failed measured turns total 0. Warm-up rows are retained in turns.json and excluded from these aggregate percentiles.
+Observed range: 4746.1–9240.7 ms. Failed measured turns: 0/15. [Raw stages, all outcomes and resource samples](results/optimization/heldout-loopback-20261205/summary.json).
 
-Earlier failed real-audio probes are preserved under results/latency/native-smoke-20261204, native-isolated-smoke-20261204 and native-context-smoke-20261204. They document empty transcripts and premature endpoint decisions before the fixes.
+The first-release development baseline was 4624.4 ms p50 and 5701.0 ms p95 over nine successful turns on three validation clips. It remains in [its original report](results/latency/native-v6-20261204/summary.json), with the [original replay](assets/demo.gif). The headline now uses the untouched test set rather than those development clips.
 
-The historical concurrency harness uses sleep-based adapters and its fixture WAVs are harmonics. Earlier pipeline and language reports have incomplete run provenance. These artifacts are retained under benchmarks/ and described in benchmarks/README.md.
+### A measured optimization that was rejected
+
+The largest first-release stage was LLM first-token latency. A fresh-connection probe found a localhost connection delay; the paired experiment changes only the hostname to 127.0.0.1, with identical models and shared speech objects. AB/BA order alternates within clip and repeat. The [retention protocol](results/optimization/protocol-20261205.json) was saved before inference observations.
+
+| Held-out arm | Successful/requested | p50 ms | p95 ms |
+|---|---:|---:|---:|
+| localhost, current default | 15/15 | 5901.0 | 9088.3 |
+| explicit IPv4, rejected candidate | 15/15 | 3876.6 | 7016.6 |
+
+Held-out mean paired reduction is 2054.1 ms, with independent-clip bootstrap 95% interval [1862.1, 2220.2] ms. The production default stays unchanged: the development experiment failed its predeclared exact-output guard in three of nine pairs. Waveform differences do not establish different words or degraded intelligibility; no post-hoc guard replaces the original rule. The independent test report cannot reverse that failed development gate.
+
+[Development decision and raw pairs](results/optimization/development-decision-20261205.json) · [Waveform diagnostics](results/optimization/development-output-diagnostics-20261205.json) · [Connection probe](results/optimization/connection-probe-20261205/manifest.json) · [Held-out outcomes](results/optimization/heldout-loopback-20261205/summary.json) · [Reproduction commands](benchmarks/README.md#paired-endpoint-comparison).
+
+Earlier failed real-audio probes remain under results/latency/native-smoke-20261204, native-isolated-smoke-20261204 and native-context-smoke-20261204. The historical sleep-adapter concurrency runs, harmonic fixtures and incomplete-provenance quality reports remain under benchmarks/, labeled in [the experiment guide](benchmarks/README.md#historical-artifacts).
 
 ## Language evaluation
 
@@ -99,17 +112,16 @@ Reproduce with
 
 ## Capacity, interruption and offline checks
 
-The resource-instrumented native load sweep qualifies **0 sessions** under its predeclared **6 s p95** target. This run is slower than the earlier latency baseline. All requested clients remain in the denominator.
+The current-default capacity check qualifies **1 sessions** under the predeclared **6 s p95** target. It uses three development clips, three cohorts per load, an excluded warm-up, and ascending loads that stop after the first target miss. Capacity is the largest tested continuous qualifying prefix; untested higher loads are not estimated. All requested clients remain in the denominator.
 
 | Concurrent sessions | Requested turns | Complete turns | p95 ms | Meets target |
 |---|---:|---:|---:|---|
-| 1 | 3 | 3 | 7758.0 | No |
-| 2 | 6 | 6 | 9682.9 | No |
-| 3 | 9 | 9 | 11931.1 | No |
-| 4 | 12 | 12 | 13871.7 | No |
-| 5 | 15 | 12 | 20940.2 | No |
+| 1 | 3 | 3 | 5819.2 | Yes |
+| 2 | 6 | 6 | 7951.0 | No |
 
-[Load manifest, raw turns and resource samples](results/load/cleanup-fixed-20261204/manifest.json) · [Load report](results/load/cleanup-fixed-20261204/summary.json)
+[Current protocol](results/load/current-default-protocol-20261205.json) · [Current manifest and raw turns](results/load/current-default-20261205/manifest.json) · [Current report and resources](results/load/current-default-20261205/summary.json). The earlier full sweep tested one through five sessions, qualified zero, and completed 12/15 turns at load five. [Full earlier curve, failures and memory use](results/load/cleanup-fixed-20261204/summary.json).
+
+At the qualifying one-session level, sampled peak app-process-tree RSS is 2.48 GiB, total host RAM used is 13.16 GiB, and device VRAM is 1761 MiB. Resource scope is defined in Limitations and the raw report.
 
 Interruption tests replay user speech over WebRTC while the laptop output device plays the agent. Each interruption is paired with a no-interruption control, with alternating order. Queue clearing now occurs on detected speech onset, and pending interrupt audio survives generator reset. A disconnect regression cancels abandoned work and releases its session slot.
 
@@ -142,7 +154,7 @@ Reproduce the session checks with the experiment server and a separate PowerShel
     uv run --group benchmark python -m benchmarks.serve_experiments
 
     $serverProcessId = (Get-NetTCPConnection -LocalPort 7860 -State Listen | Select-Object -First 1).OwningProcess
-    ./scripts/benchmark.ps1 -Suite load --url http://127.0.0.1:7860/baseline --server-pid $serverProcessId --output results/load/reproduction --audio-dir docs/runtime/load-reproduction
+    ./scripts/benchmark.ps1 -Suite load --stop-after-target-miss --url http://127.0.0.1:7860/baseline --server-pid $serverProcessId --output results/load/reproduction --audio-dir docs/runtime/load-reproduction
     ./scripts/benchmark.ps1 -Suite barge-in --url http://127.0.0.1:7860/baseline --device 8 --output results/barge-in/reproduction --audio-dir docs/runtime/barge-reproduction
     ./scripts/benchmark.ps1 -Suite robustness --output results/robustness/reproduction --audio-dir docs/runtime/robust-reproduction
 
@@ -164,6 +176,20 @@ Output directories are created once. Each run saves its manifest, checkpointed r
 
 FLEURS is distributed by Google under CC BY 4.0. The downloader pins the published Parquet revision and records clip identifiers and SHA-256 hashes. [Google FLEURS dataset and license](https://huggingface.co/datasets/google/fleurs).
 
+## Inspect and reproduce the evidence
+
+The [engineering evidence index](results/verification/engineering-evidence-20261205.json) answers the first five review questions: response latency and its bottleneck, supported-language errors, session capacity and memory, interruption delay, and isolated offline execution. It recomputes the aggregates from raw records, including failed French synthesis and every requested load client.
+
+    . ./scripts/environment.ps1
+    uv run --group benchmark python -m benchmarks.audit_evidence --latency results/optimization/heldout-loopback-20261205 --arm baseline --languages results/languages/fleurs-small-20261204 results/languages/french-fixed-20261204 --load results/load/current-default-20261205 --barge-in results/barge-in/speech-onset-20261204 --offline results/offline/internal-network-namespace-20261205 --output results/verification/evidence-reproduction.json
+    uv run --group benchmark python -m benchmarks.render_replay --run results/optimization/heldout-loopback-20261205 --dataset-dir docs/runtime/datasets/fleurs-heldout --audio-dir docs/runtime/paired-heldout --trial-id repeat0-clip0-baseline --output assets/demo-reproduction.gif --provenance results/verification/demo-reproduction.json
+
+The demo selects the first measured baseline turn, without ranking by latency. It is a waveform replay aligned to the captured payload timestamp. [Source, audio hashes and rendering configuration](results/verification/demo-heldout-20261205.json).
+
+## Next steps
+
+Diagnose the paired waveform differences before adopting the faster connection setting. Expand the untouched speech corpus and add independent human or recognizer checks for Hindi. Improve noisy-speech handling and resolve the forced container stop, then repeat the fixed-target capacity test. Measure microphone-to-speaker behavior and nonlocal WebRTC separately.
+
 ## Development
 
     . ./scripts/environment.ps1
@@ -176,7 +202,7 @@ Tests have a per-test deadline covering setup, execution and teardown. CI runs t
 
 ## Limitations
 
-The latency sample covers English development audio and local WebSocket transport. Speech boundaries are detector-derived. Browser microphone capture, acoustic loopback and nonlocal WebRTC network jitter have not been measured. Stage percentiles are computed independently. The language evaluation has ten test clips per path and uses the same recognizer for reference-speech TTS round trips. It does not establish human intelligibility or factual answer quality. Live routing uses the configured session language and requires explicit multilingual STT selection. Barge-in timing uses the PortAudio-reported device DAC clock and one development utterance with three matched repeats. Host RAM and device VRAM are sampled and include other applications. The native load profile misses its prospective latency target. Noisy speech may receive no reply. The offline app reports graceful server shutdown but requires forced container termination after the stop deadline; its post-stop log and state are retained. Spanish and Hinglish have routing/voice mappings but are outside this dataset evaluation. Current evidence and failed attempts are linked above.
+The latency sample covers five English test utterances with three repeats and local WebSocket transport. Speech boundaries are detector-derived. Browser microphone capture, acoustic loopback and nonlocal WebRTC network jitter have not been measured. Stage percentiles are computed independently. The language evaluation has ten test clips per path and uses the same recognizer for reference-speech TTS round trips. It does not establish human intelligibility or factual answer quality. Live routing uses the configured session language and requires explicit multilingual STT selection. Barge-in timing uses the PortAudio-reported device DAC clock and one development utterance with three matched repeats. Host RAM and device VRAM are sampled and include other applications. Small per-load cohorts constrain the capacity conclusion. Noisy speech may receive no reply. The offline app reports graceful server shutdown but requires forced container termination after the stop deadline; its post-stop log and state are retained. Spanish and Hinglish have routing/voice mappings but are outside this dataset evaluation. Current evidence and failed attempts are linked above.
 
 ## License
 

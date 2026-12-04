@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-04T19:26:10.790799+00:00",
+  "commit": "cb01aa278964ce94220e2f603eb17a3206e759ea",
+  "command": [
+    "D:\\Local-Voice-AI-Agent\\.venv\\Scripts\\python.exe",
+    "-m",
+    "benchmarks.run_load",
+    "--url",
+    "http://127.0.0.1:7860/baseline",
+    "--server-pid",
+    "17316",
+    "--output",
+    "results/load/current-default-20261205",
+    "--audio-dir",
+    "docs/runtime/load-current",
+    "--target-ms",
+    "6000",
+    "--loads",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "--repeats",
+    "3",
+    "--stop-after-target-miss"
+  ],
+  "prerequisite": "results/verification/heldout-paired-job.json",
+  "exit_code": 0
+}

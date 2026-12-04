@@ -1,0 +1,260 @@
+{
+  "target_ms": 6000.0,
+  "capacity": 1,
+  "declared_loads": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "tested_loads": [
+    1,
+    2
+  ],
+  "stopped_after_target_miss": true,
+  "loads": [
+    {
+      "load": 1,
+      "requested": 3,
+      "completed": 3,
+      "p50_ms": 4756.6389,
+      "p95_ms": 5819.17782,
+      "min_ms": 4617.237,
+      "max_ms": 5937.2377,
+      "outcomes": {
+        "audio_received": 3
+      },
+      "qualified": true,
+      "resources": {
+        "samples": 69,
+        "start": {
+          "utc": "2026-12-04T19:26:33.479946+00:00",
+          "monotonic_ns": 59311987940400,
+          "system_ram_total_bytes": 16539545600,
+          "system_ram_used_bytes": 13911445504,
+          "configured_period_seconds": 1,
+          "errors": [],
+          "phase": "load1",
+          "app_processes": [
+            {
+              "pid": 17316,
+              "rss_bytes": 4595712
+            },
+            {
+              "pid": 20920,
+              "rss_bytes": 10928128
+            },
+            {
+              "pid": 6156,
+              "rss_bytes": 2603249664
+            }
+          ],
+          "app_tree_rss_bytes": 2618773504,
+          "gpu": [
+            {
+              "used_mib": 1761,
+              "total_mib": 4096,
+              "utilization_percent": 0
+            }
+          ],
+          "sample_duration_seconds": 0.05528210000193212
+        },
+        "end": {
+          "utc": "2026-12-04T19:27:41.869039+00:00",
+          "monotonic_ns": 59380377003800,
+          "system_ram_total_bytes": 16539545600,
+          "system_ram_used_bytes": 13981089792,
+          "configured_period_seconds": 1,
+          "errors": [],
+          "phase": "load1",
+          "app_processes": [
+            {
+              "pid": 17316,
+              "rss_bytes": 4595712
+            },
+            {
+              "pid": 20920,
+              "rss_bytes": 10928128
+            },
+            {
+              "pid": 6156,
+              "rss_bytes": 2648281088
+            }
+          ],
+          "app_tree_rss_bytes": 2663804928,
+          "gpu": [
+            {
+              "used_mib": 1761,
+              "total_mib": 4096,
+              "utilization_percent": 0
+            }
+          ],
+          "sample_duration_seconds": 0.06082240000250749
+        },
+        "peak_app_tree_rss_bytes": 2663804928,
+        "peak_system_ram_used_bytes": 14133145600,
+        "peak_device_vram_mib": 1761,
+        "error_samples": 0,
+        "scope": "app RSS sums may count shared pages twice; host RAM and device VRAM include other applications; discrete samples can miss brief peaks"
+      }
+    },
+    {
+      "load": 2,
+      "requested": 6,
+      "completed": 6,
+      "p50_ms": 6082.4716,
+      "p95_ms": 7950.977349999999,
+      "min_ms": 4789.3388,
+      "max_ms": 8228.1192,
+      "outcomes": {
+        "audio_received": 6
+      },
+      "qualified": false,
+      "resources": {
+        "samples": 82,
+        "start": {
+          "utc": "2026-12-04T19:27:42.877636+00:00",
+          "monotonic_ns": 59381385515300,
+          "system_ram_total_bytes": 16539545600,
+          "system_ram_used_bytes": 13975642112,
+          "configured_period_seconds": 1,
+          "errors": [],
+          "phase": "load2",
+          "app_processes": [
+            {
+              "pid": 17316,
+              "rss_bytes": 4595712
+            },
+            {
+              "pid": 20920,
+              "rss_bytes": 10928128
+            },
+            {
+              "pid": 6156,
+              "rss_bytes": 2648281088
+            }
+          ],
+          "app_tree_rss_bytes": 2663804928,
+          "gpu": [
+            {
+              "used_mib": 1761,
+              "total_mib": 4096,
+              "utilization_percent": 0
+            }
+          ],
+          "sample_duration_seconds": 0.05499860000418266
+        },
+        "end": {
+          "utc": "2026-12-04T19:29:04.369281+00:00",
+          "monotonic_ns": 59462877248100,
+          "system_ram_total_bytes": 16539545600,
+          "system_ram_used_bytes": 14239387648,
+          "configured_period_seconds": 1,
+          "errors": [],
+          "phase": "load2",
+          "app_processes": [
+            {
+              "pid": 17316,
+              "rss_bytes": 4595712
+            },
+            {
+              "pid": 20920,
+              "rss_bytes": 10928128
+            },
+            {
+              "pid": 6156,
+              "rss_bytes": 2887061504
+            }
+          ],
+          "app_tree_rss_bytes": 2902585344,
+          "gpu": [
+            {
+              "used_mib": 1761,
+              "total_mib": 4096,
+              "utilization_percent": 0
+            }
+          ],
+          "sample_duration_seconds": 0.06404369999654591
+        },
+        "peak_app_tree_rss_bytes": 2902585344,
+        "peak_system_ram_used_bytes": 14239387648,
+        "peak_device_vram_mib": 1761,
+        "error_samples": 0,
+        "scope": "app RSS sums may count shared pages twice; host RAM and device VRAM include other applications; discrete samples can miss brief peaks"
+      }
+    }
+  ],
+  "resources": {
+    "samples": 169,
+    "start": {
+      "utc": "2026-12-04T19:26:15.394950+00:00",
+      "monotonic_ns": 59293902912900,
+      "system_ram_total_bytes": 16539545600,
+      "system_ram_used_bytes": 14094897152,
+      "configured_period_seconds": 1,
+      "errors": [],
+      "phase": "baseline",
+      "app_processes": [
+        {
+          "pid": 17316,
+          "rss_bytes": 4595712
+        },
+        {
+          "pid": 20920,
+          "rss_bytes": 10928128
+        },
+        {
+          "pid": 6156,
+          "rss_bytes": 2591723520
+        }
+      ],
+      "app_tree_rss_bytes": 2607247360,
+      "gpu": [
+        {
+          "used_mib": 1761,
+          "total_mib": 4096,
+          "utilization_percent": 0
+        }
+      ],
+      "sample_duration_seconds": 0.05334969999967143
+    },
+    "end": {
+      "utc": "2026-12-04T19:29:04.369281+00:00",
+      "monotonic_ns": 59462877248100,
+      "system_ram_total_bytes": 16539545600,
+      "system_ram_used_bytes": 14239387648,
+      "configured_period_seconds": 1,
+      "errors": [],
+      "phase": "load2",
+      "app_processes": [
+        {
+          "pid": 17316,
+          "rss_bytes": 4595712
+        },
+        {
+          "pid": 20920,
+          "rss_bytes": 10928128
+        },
+        {
+          "pid": 6156,
+          "rss_bytes": 2887061504
+        }
+      ],
+      "app_tree_rss_bytes": 2902585344,
+      "gpu": [
+        {
+          "used_mib": 1761,
+          "total_mib": 4096,
+          "utilization_percent": 0
+        }
+      ],
+      "sample_duration_seconds": 0.06404369999654591
+    },
+    "peak_app_tree_rss_bytes": 2902585344,
+    "peak_system_ram_used_bytes": 14239387648,
+    "peak_device_vram_mib": 1761,
+    "error_samples": 0,
+    "scope": "app RSS sums may count shared pages twice; host RAM and device VRAM include other applications; discrete samples can miss brief peaks"
+  }
+}

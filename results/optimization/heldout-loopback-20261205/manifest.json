@@ -1,0 +1,374 @@
+{
+  "date": "2026-12-04T19:15:44.073163+00:00",
+  "commit": "6f632c7b8ce096cc4a09b7a8f770dcb53750a0be",
+  "dirty": "M results/free-space.jsonl\n?? benchmarks/audit_evidence.py\n?? benchmarks/render_replay.py\n?? results/optimization/connection-probe-20261205/\n?? results/optimization/development-decision-20261205.json\n?? results/optimization/development-loopback-20261205/\n?? results/verification/development-paired-job.json",
+  "configuration": {
+    "baseline": "http://127.0.0.1:7860/baseline",
+    "candidate": "http://127.0.0.1:7860/loopback",
+    "ollama_url": "http://127.0.0.1:11434",
+    "dataset": "docs/runtime/datasets/fleurs-heldout/en_us.json",
+    "split": "test",
+    "clips": 5,
+    "repeats": 3,
+    "output": "results/optimization/heldout-loopback-20261205",
+    "audio_dir": "docs/runtime/paired-heldout",
+    "server_pid": 17316,
+    "warmup_audio": "docs/runtime/datasets/fleurs/en_us-validation-0.wav"
+  },
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.13",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "ram_bytes": 16539545600,
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096 MiB, 566.07"
+  },
+  "versions": {
+    "fastrtc": "0.0.19",
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.8.3",
+    "kokoro-onnx": "0.4.7",
+    "onnxruntime": "1.21.0",
+    "ollama": "0.4.7",
+    "numpy": "2.1.3",
+    "psutil": "7.2.2",
+    "aiortc": "1.11.0",
+    "av": "14.2.0",
+    "scipy": "1.15.2",
+    "sounddevice": "0.5.6",
+    "websockets": "15.0.1"
+  },
+  "model_revisions": {
+    "models--BAAI--bge-small-en-v1.5/refs/main": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "models--fastrtc--kokoro-onnx/refs/main": "8d07950c9b6c87ce6809e9bba7bd494336217c2a",
+    "models--freddyaboulton--silero-vad/refs/main": "f342a2697e1047b05938eac8fef1ad3b8183fb37",
+    "models--Systran--faster-whisper-small/refs/main": "536b0662742c02347bc0e980a01041f333bce120",
+    "models--UsefulSensors--moonshine/refs/main": "48b4e427b587bcf67797a5be706d6ddc4a298149"
+  },
+  "ollama": {
+    "version": {
+      "version": "0.23.1"
+    },
+    "tags": {
+      "models": [
+        {
+          "name": "llama3.2:1b",
+          "model": "llama3.2:1b",
+          "modified_at": "2026-12-04T19:17:50.8976837+05:30",
+          "size": 1321099189,
+          "digest": "728ac54eed40c4c447b407828c1f1c633033657245fe8fd42931efc7eab30743",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "llama",
+            "families": [
+              "llama"
+            ],
+            "parameter_size": "1.2B",
+            "quantization_level": "Q8_0"
+          }
+        },
+        {
+          "name": "mistral:latest",
+          "model": "mistral:latest",
+          "modified_at": "2026-01-03T16:19:01.8649595+05:30",
+          "size": 4372824384,
+          "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "llama",
+            "families": [
+              "llama"
+            ],
+            "parameter_size": "7.2B",
+            "quantization_level": "Q4_K_M"
+          }
+        }
+      ]
+    },
+    "ps": {
+      "models": [
+        {
+          "name": "llama3.2:1b",
+          "model": "llama3.2:1b",
+          "size": 1741072384,
+          "digest": "728ac54eed40c4c447b407828c1f1c633033657245fe8fd42931efc7eab30743",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "llama",
+            "families": [
+              "llama"
+            ],
+            "parameter_size": "1.2B",
+            "quantization_level": "Q8_0"
+          },
+          "expires_at": "2026-12-05T00:49:55.9115532+05:30",
+          "size_vram": 1741072384,
+          "context_length": 4096
+        }
+      ]
+    }
+  },
+  "dataset": {
+    "dataset": "google/fleurs",
+    "revision": "168de341b3db6859a9bac1c50a2ef5e3b47647e0",
+    "license": "CC-BY-4.0",
+    "source": "https://huggingface.co/datasets/google/fleurs",
+    "date": "2026-12-04T19:00:17.856259+00:00",
+    "selection": "dataset order; validation first rows for development; test rows from evaluation_offset held for evaluation",
+    "evaluation_offset": 10,
+    "clips": [
+      {
+        "file": "en_us-test-10.wav",
+        "sha256": "0471eb4c8306e143524c09a45c2b4137204ac2a19fc7ed896ed8391ac864347c",
+        "id": 1776,
+        "row_index": 10,
+        "split": "test",
+        "config": "en_us",
+        "reference": "through the night between 150 and 200 copies were made now known as dunlap broadsides",
+        "raw_reference": "Through the night between 150 and 200 copies were made, now known as \"Dunlap broadsides\".",
+        "num_samples": 76800,
+        "gender": 1
+      },
+      {
+        "file": "en_us-test-11.wav",
+        "sha256": "76e349546fc73bf40326c0ac33d62b87ffe7b5455afd825f431494e2f7690a8c",
+        "id": 1729,
+        "row_index": 11,
+        "split": "test",
+        "config": "en_us",
+        "reference": "for example each year students from bennet school in north carolina design a website about their trip to the state capital each year the website gets remodeled but old versions are kept online to serve as a scrapbook",
+        "raw_reference": "For example, each year students from Bennet School in North Carolina design a website about their trip to the State Capital, each year the website gets remodeled, but old versions are kept online to serve as a scrapbook.",
+        "num_samples": 180480,
+        "gender": 1
+      },
+      {
+        "file": "en_us-test-12.wav",
+        "sha256": "cd878b528dca67fdf3754d07a5d43c64dc3577e2105966ba529267d35dc5968b",
+        "id": 1855,
+        "row_index": 12,
+        "split": "test",
+        "config": "en_us",
+        "reference": "lion prides act much like packs of wolves or dogs animals surprisingly similar to lions but not other big cats in behavior and also very deadly to their prey",
+        "raw_reference": "Lion prides act much like packs of wolves or dogs, animals surprisingly similar to lions (but not other big cats) in behavior, and also very deadly to their prey.",
+        "num_samples": 174720,
+        "gender": 1
+      },
+      {
+        "file": "en_us-test-13.wav",
+        "sha256": "f93693f080704373d85c2761a4fe12c2a2a4a6ea721576c5c3bf4226dfefa44c",
+        "id": 1919,
+        "row_index": 13,
+        "split": "test",
+        "config": "en_us",
+        "reference": "the city is also the base to climb the nyiragongo volcano along with some of the cheapest mountain gorilla tracking in africa",
+        "raw_reference": "The city is also the base to climb the Nyiragongo volcano along with some of the cheapest Mountain Gorilla tracking in Africa.",
+        "num_samples": 180480,
+        "gender": 1
+      },
+      {
+        "file": "en_us-test-14.wav",
+        "sha256": "80c74220cd80f918367c517e5ddff1ea9b2d366b7711b83a276a828564cfcc49",
+        "id": 1802,
+        "row_index": 14,
+        "split": "test",
+        "config": "en_us",
+        "reference": "the internet combines elements of both mass and interpersonal communication",
+        "raw_reference": "The Internet combines elements of both mass and interpersonal communication.",
+        "num_samples": 91520,
+        "gender": 0
+      }
+    ]
+  },
+  "agent_configurations": {
+    "baseline": {
+      "language": "en",
+      "llm_error_reply": "I'm having trouble thinking right now. Please try again later.",
+      "stt": {
+        "backend": "moonshine",
+        "faster_whisper_model": "small",
+        "faster_whisper_compute_type": "int8"
+      },
+      "llm": {
+        "model": "llama3.2:1b",
+        "max_tokens": 60,
+        "temperature": 0.0,
+        "top_p": 0.9,
+        "keep_alive": "10m",
+        "ollama_host": "http://localhost:11434"
+      },
+      "tts": {
+        "voice": null,
+        "speed": 1.0,
+        "skip_voice_check": false
+      },
+      "memory": {
+        "memory_turns": 4,
+        "summarize_threshold": 6
+      },
+      "host": "127.0.0.1",
+      "port": 7860,
+      "share": false,
+      "phone": false,
+      "log_level": "INFO",
+      "vad_threshold": 0.5,
+      "min_silence_ms": 500,
+      "max_concurrent_sessions": 4,
+      "audit_log": false,
+      "runtime": {
+        "os": "Windows-11-10.0.26300-SP0",
+        "monotonic_clock": "QueryPerformanceCounter()"
+      },
+      "model_info": {
+        "stt": {
+          "model": "UsefulSensors/moonshine/onnx/merged/base/float",
+          "providers": [
+            "CPUExecutionProvider"
+          ]
+        },
+        "tts": {
+          "model_file": "kokoro-v1.0.onnx",
+          "providers": [
+            "CPUExecutionProvider"
+          ]
+        },
+        "vad": {
+          "model": "Silero v6 bundled with faster-whisper",
+          "package_version": "1.2.1",
+          "sha256": "4cbf549b8326f60f80f2536d9eefeb450a9abe83365a098031c89719f1be17d2"
+        }
+      },
+      "experiment_source": {
+        "startup_commit": "6f632c7b8ce096cc4a09b7a8f770dcb53750a0be",
+        "startup_dirty": "M results/free-space.jsonl\n?? benchmarks/audit_evidence.py\n?? benchmarks/render_replay.py\n?? results/optimization/connection-probe-20261205/",
+        "source_sha256": {
+          "vaak/agent.py": "5f0d262b284fd647f4eeebfb5018772ed27b9caf232079e01eaf328aa080f1b5",
+          "vaak/barge_in.py": "a77b2bb71c268d7c5e5ec6323df36708f239e055f9400e68552d9f619c4e1d4e",
+          "vaak/cli.py": "41294c5fd80bc39dd7f470378232cb009bfbf09782ec628ee176c3a8bef19d97",
+          "vaak/config.py": "f99960fb1266b87a9da273a0ead7c6de2f811d58aeb2467713937168a767f137",
+          "vaak/interfaces.py": "13f32fa9d7e406bd6461fc7a438f8aa43647ac41bef8428d8cb38a32ca633140",
+          "vaak/memory.py": "3d27f844a9991138b38289c7d2e149947accaa9ee1a45fec80a6a8d9018ff580",
+          "vaak/metrics.py": "a735108ab6049b2c482c76d00f984a0d1a32944313cf6fb34281c7343505ba31",
+          "vaak/pipeline.py": "32ed65099bd863c0d6664266c80619a7d2c0f55cc3b28c194d0080e88d20182b",
+          "vaak/runtime.py": "5ad63893dba7b61528642d1189edbe1062addaf77f1c394a135ba6af3fdd50a7",
+          "vaak/session.py": "de1e17e49bbb96174da9c5b9b05014476eecc6df38c4ecccafd6513121b26d4d",
+          "vaak/tracing.py": "b331e2a89e9e44855b4f0e7989b8608f390f13ae5c626ee3116956d55b6c2fd6",
+          "vaak/transport.py": "1639d6dc234173fdb8921cacc3eff8ce946d1caf92b801f2be8200c217ddaae1",
+          "vaak/vad.py": "6817d9963db6f196eaaa5250e7a8fb0abb68c105d340d6367cd2536841aeaa47",
+          "vaak/__init__.py": "7e4c0a8803b38ae346978b95301163013a4bca2d1377e6d4583c5a6a75cfcbc3",
+          "vaak/llm/ollama.py": "423a521fd28f660f44cbed89b4080c19399bf44a43625df84d96ea29c5eda175",
+          "vaak/llm/__init__.py": "13bf3aa7a4ffba37281185f387405787f0b3d6ad91ab384640e11e23c97d1028",
+          "vaak/stt/faster_whisper.py": "ef6510c1fc6b0f276451b9dc1c8902a8dafebbf4d642535a2981a5bd0753a1b1",
+          "vaak/stt/lang_detect.py": "88873febc0f91bcfd9b452f0a4ca5477a5e66d250279d96bf910d6a5869db15a",
+          "vaak/stt/moonshine.py": "a7831a584a187bb3af4a5bdb8fd6e2d9c50aa9b269224fd9ca379a81fbf86ffb",
+          "vaak/stt/__init__.py": "1b24a738ae7953d8c208225640706dc3418a1888624b3e8c665c9d8f15cd9b30",
+          "vaak/tts/kokoro.py": "24286bcc0cf25e1629b00700e8595818a7bb7c90cbf93d41c3368e366d3190ea",
+          "vaak/tts/__init__.py": "0dafdbc31ab4bcf581b10f12e611cc33ceb0961fc2958501284826e4634c9adc"
+        }
+      }
+    },
+    "candidate": {
+      "language": "en",
+      "llm_error_reply": "I'm having trouble thinking right now. Please try again later.",
+      "stt": {
+        "backend": "moonshine",
+        "faster_whisper_model": "small",
+        "faster_whisper_compute_type": "int8"
+      },
+      "llm": {
+        "model": "llama3.2:1b",
+        "max_tokens": 60,
+        "temperature": 0.0,
+        "top_p": 0.9,
+        "keep_alive": "10m",
+        "ollama_host": "http://127.0.0.1:11434"
+      },
+      "tts": {
+        "voice": null,
+        "speed": 1.0,
+        "skip_voice_check": false
+      },
+      "memory": {
+        "memory_turns": 4,
+        "summarize_threshold": 6
+      },
+      "host": "127.0.0.1",
+      "port": 7860,
+      "share": false,
+      "phone": false,
+      "log_level": "INFO",
+      "vad_threshold": 0.5,
+      "min_silence_ms": 500,
+      "max_concurrent_sessions": 4,
+      "audit_log": false,
+      "runtime": {
+        "os": "Windows-11-10.0.26300-SP0",
+        "monotonic_clock": "QueryPerformanceCounter()"
+      },
+      "model_info": {
+        "stt": {
+          "model": "UsefulSensors/moonshine/onnx/merged/base/float",
+          "providers": [
+            "CPUExecutionProvider"
+          ]
+        },
+        "tts": {
+          "model_file": "kokoro-v1.0.onnx",
+          "providers": [
+            "CPUExecutionProvider"
+          ]
+        },
+        "vad": {
+          "model": "Silero v6 bundled with faster-whisper",
+          "package_version": "1.2.1",
+          "sha256": "4cbf549b8326f60f80f2536d9eefeb450a9abe83365a098031c89719f1be17d2"
+        }
+      },
+      "experiment_source": {
+        "startup_commit": "6f632c7b8ce096cc4a09b7a8f770dcb53750a0be",
+        "startup_dirty": "M results/free-space.jsonl\n?? benchmarks/audit_evidence.py\n?? benchmarks/render_replay.py\n?? results/optimization/connection-probe-20261205/",
+        "source_sha256": {
+          "vaak/agent.py": "5f0d262b284fd647f4eeebfb5018772ed27b9caf232079e01eaf328aa080f1b5",
+          "vaak/barge_in.py": "a77b2bb71c268d7c5e5ec6323df36708f239e055f9400e68552d9f619c4e1d4e",
+          "vaak/cli.py": "41294c5fd80bc39dd7f470378232cb009bfbf09782ec628ee176c3a8bef19d97",
+          "vaak/config.py": "f99960fb1266b87a9da273a0ead7c6de2f811d58aeb2467713937168a767f137",
+          "vaak/interfaces.py": "13f32fa9d7e406bd6461fc7a438f8aa43647ac41bef8428d8cb38a32ca633140",
+          "vaak/memory.py": "3d27f844a9991138b38289c7d2e149947accaa9ee1a45fec80a6a8d9018ff580",
+          "vaak/metrics.py": "a735108ab6049b2c482c76d00f984a0d1a32944313cf6fb34281c7343505ba31",
+          "vaak/pipeline.py": "32ed65099bd863c0d6664266c80619a7d2c0f55cc3b28c194d0080e88d20182b",
+          "vaak/runtime.py": "5ad63893dba7b61528642d1189edbe1062addaf77f1c394a135ba6af3fdd50a7",
+          "vaak/session.py": "de1e17e49bbb96174da9c5b9b05014476eecc6df38c4ecccafd6513121b26d4d",
+          "vaak/tracing.py": "b331e2a89e9e44855b4f0e7989b8608f390f13ae5c626ee3116956d55b6c2fd6",
+          "vaak/transport.py": "1639d6dc234173fdb8921cacc3eff8ce946d1caf92b801f2be8200c217ddaae1",
+          "vaak/vad.py": "6817d9963db6f196eaaa5250e7a8fb0abb68c105d340d6367cd2536841aeaa47",
+          "vaak/__init__.py": "7e4c0a8803b38ae346978b95301163013a4bca2d1377e6d4583c5a6a75cfcbc3",
+          "vaak/llm/ollama.py": "423a521fd28f660f44cbed89b4080c19399bf44a43625df84d96ea29c5eda175",
+          "vaak/llm/__init__.py": "13bf3aa7a4ffba37281185f387405787f0b3d6ad91ab384640e11e23c97d1028",
+          "vaak/stt/faster_whisper.py": "ef6510c1fc6b0f276451b9dc1c8902a8dafebbf4d642535a2981a5bd0753a1b1",
+          "vaak/stt/lang_detect.py": "88873febc0f91bcfd9b452f0a4ca5477a5e66d250279d96bf910d6a5869db15a",
+          "vaak/stt/moonshine.py": "a7831a584a187bb3af4a5bdb8fd6e2d9c50aa9b269224fd9ca379a81fbf86ffb",
+          "vaak/stt/__init__.py": "1b24a738ae7953d8c208225640706dc3418a1888624b3e8c665c9d8f15cd9b30",
+          "vaak/tts/kokoro.py": "24286bcc0cf25e1629b00700e8595818a7bb7c90cbf93d41c3368e366d3190ea",
+          "vaak/tts/__init__.py": "0dafdbc31ab4bcf581b10f12e611cc33ceb0961fc2958501284826e4634c9adc"
+        }
+      }
+    }
+  },
+  "changes": [
+    {
+      "field": "/llm/ollama_host",
+      "baseline": "http://localhost:11434",
+      "candidate": "http://127.0.0.1:11434"
+    }
+  ],
+  "protocol": {
+    "bottleneck": "LLM first token is the largest measured first-release stage",
+    "hypothesis": "explicit IPv4 loopback avoids a native Windows connection delay while reaching the identical local model server",
+    "primary": "mean paired reduction in speech-end-to-first-received-audio milliseconds, with independent-clip bootstrap interval",
+    "schedule": "each clip and repeat paired; AB/BA order alternates; one warm-up per arm excluded; one active turn at a time; shared STT/TTS model objects",
+    "retention": "at least three independent paired-success clips; positive lower endpoint of paired clip-bootstrap 95% interval; no successful baseline turn becomes a candidate failure; no increase in total failures; byte-identical output WAVs for every paired success. Common failures remain in all denominators and are noncomparable latency pairs. Otherwise reject or mark inconclusive and keep the original default",
+    "separation": "development uses validation clips; held-out run uses later test rows never used in language evaluation or tuning; freeze configuration after development",
+    "quality_guard": "byte-identical complete received speech output across arms; this verifies unchanged output and does not assess factual response quality"
+  }
+}
