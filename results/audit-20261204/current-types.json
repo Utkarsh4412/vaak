@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-04T14:21:43.984386+05:30",
+  "commit": "7b670ebff4731c0fbb97d417c2e8e3c77c3becb1",
+  "dirty": " M Dockerfile\n M docker-compose.yml\n M tests/unit/test_cli.py\n M tests/unit/test_stt.py\n M vaak/agent.py\n M vaak/cli.py\n M vaak/llm/ollama.py\n M vaak/pipeline.py\n M vaak/session.py\n M vaak/stt/faster_whisper.py\n M vaak/stt/moonshine.py\n M vaak/tts/kokoro.py\n?? .dockerignore\n?? results/audit-20261204/current-tests.json\n?? results/provision-20261204/\n?? vaak/tracing.py\n",
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-m",
+    "mypy",
+    "vaak"
+  ],
+  "free_bytes": {
+    "C": 17379532800,
+    "D": 61850263552
+  },
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "gpu": "RTX 3050 Laptop GPU 4096 MiB"
+  },
+  "versions": {
+    "fastrtc": "0.0.19",
+    "kokoro-onnx": "0.4.7",
+    "ollama": "0.4.7",
+    "pytest": "9.1.1"
+  },
+  "models": "cached Moonshine, Kokoro, Silero; LLM depends on command",
+  "dataset": "repository tests or startup",
+  "config": "repository defaults; offline HF on D:",
+  "exit_code": 0,
+  "output": "Success: no issues found in 19 source files\r\n"
+}

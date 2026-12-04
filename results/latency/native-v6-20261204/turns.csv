@@ -1,0 +1,11 @@
+commit,trial_id,clip,repeat,status,response_ms,context_ms,endpoint_to_stt_ms,endpointing_and_transport_ms,first_sentence_ms,llm_first_token_ms,outbound_handoff_ms,stt_ms,tts_first_chunk_ms
+207d66063cb86fa4aa1b209af7e00736bf2475bc,repeat-1-en_us-validation-0,en_us-validation-0.wav,-1,audio_received,4287.407,0.9315,13.2771,1042.7869,42.3669,2320.4596,2.4165,214.9426,650.2259
+207d66063cb86fa4aa1b209af7e00736bf2475bc,repeat0-en_us-validation-0,en_us-validation-0.wav,0,audio_received,4432.7595,0.8719,12.7864,1045.9229000000005,185.3382,2324.3956,5.5442,204.5165,653.3838
+207d66063cb86fa4aa1b209af7e00736bf2475bc,repeat0-en_us-validation-1,en_us-validation-1.wav,0,audio_received,5680.3594,0.9786,28.0164,538.7790999999997,153.8002,2391.8334,4.5455,862.4265,1699.9797
+207d66063cb86fa4aa1b209af7e00736bf2475bc,repeat0-en_us-validation-2,en_us-validation-2.wav,0,audio_received,4540.6275,1.0161,15.8378,419.33469999999943,119.6101,2343.0827,2.6159,346.2334,1292.8968
+207d66063cb86fa4aa1b209af7e00736bf2475bc,repeat1-en_us-validation-0,en_us-validation-0.wav,1,audio_received,4477.4888,0.9212,12.557,1037.2368000000001,136.3284,2365.9955,3.1573,233.7012,687.5914
+207d66063cb86fa4aa1b209af7e00736bf2475bc,repeat1-en_us-validation-1,en_us-validation-1.wav,1,audio_received,5714.7597,1.6682,29.294,529.7826999999997,213.9065,2391.2281,3.9202,879.8347,1665.1253
+207d66063cb86fa4aa1b209af7e00736bf2475bc,repeat1-en_us-validation-2,en_us-validation-2.wav,1,audio_received,4624.3929,1.6887,14.6548,418.27250000000004,258.427,2354.9013,2.8122,326.361,1247.2754
+207d66063cb86fa4aa1b209af7e00736bf2475bc,repeat2-en_us-validation-0,en_us-validation-0.wav,2,audio_received,4388.746,0.9553,13.6541,1044.5923000000003,46.7614,2358.9407,2.8709,246.482,674.4893
+207d66063cb86fa4aa1b209af7e00736bf2475bc,repeat2-en_us-validation-1,en_us-validation-1.wav,2,audio_received,5637.2435,0.9189,28.2877,517.5796,174.7244,2404.9428,4.3391,851.6176,1654.8334
+207d66063cb86fa4aa1b209af7e00736bf2475bc,repeat2-en_us-validation-2,en_us-validation-2.wav,2,audio_received,4683.4027,1.8616,15.7138,426.0685999999996,243.0632,2356.347,3.747,322.4961,1314.1054

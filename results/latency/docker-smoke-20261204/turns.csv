@@ -1,0 +1,3 @@
+commit,trial_id,clip,repeat,status,response_ms,context_ms,endpoint_to_stt_ms,endpointing_and_transport_ms,first_sentence_ms,llm_first_token_ms,outbound_handoff_ms,stt_ms,tts_first_chunk_ms
+207d66063cb86fa4aa1b209af7e00736bf2475bc,repeat-1-en_us-validation-0,en_us-validation-0.wav,-1,audio_received,2792.2871,0.408936,17.067489,1039.382082,69.267838,278.270333,3.320864,342.402394,1042.167164
+207d66063cb86fa4aa1b209af7e00736bf2475bc,repeat0-en_us-validation-0,en_us-validation-0.wav,0,audio_received,2867.01,0.300555,11.338497,1043.9691180000002,159.60688,193.550871,1.893746,263.873876,1192.476457

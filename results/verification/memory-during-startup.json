@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-04T18:48:48.9087793+05:30",
+  "pagefiles": [
+    {
+      "Name": "C:\\pagefile.sys",
+      "AllocatedBaseSize": 14900,
+      "CurrentUsage": 1667,
+      "PeakUsage": 3252
+    }
+  ],
+  "memory": {
+    "TotalVisibleMemorySize": 16151900,
+    "FreePhysicalMemory": 410180,
+    "TotalVirtualMemorySize": 31409856,
+    "FreeVirtualMemory": 1271048
+  },
+  "top_processes": [
+    {
+      "ProcessName": "vmmemWSL",
+      "Id": 21848,
+      "WorkingSet64": 3178835968,
+      "PrivateMemorySize64": 4328652800
+    },
+    {
+      "ProcessName": "ollama",
+      "Id": 15280,
+      "WorkingSet64": 696176640,
+      "PrivateMemorySize64": 4178571264
+    },
+    {
+      "ProcessName": "python",
+      "Id": 28420,
+      "WorkingSet64": 1727864832,
+      "PrivateMemorySize64": 3081453568
+    },
+    {
+      "ProcessName": "ollama",
+      "Id": 26016,
+      "WorkingSet64": 120205312,
+      "PrivateMemorySize64": 1625956352
+    },
+    {
+      "ProcessName": "python",
+      "Id": 30528,
+      "WorkingSet64": 387616768,
+      "PrivateMemorySize64": 1074491392
+    },
+    {
+      "ProcessName": "Code",
+      "Id": 16544,
+      "WorkingSet64": 276107264,
+      "PrivateMemorySize64": 823095296
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 22040,
+      "WorkingSet64": 4308992,
+      "PrivateMemorySize64": 577118208
+    },
+    {
+      "ProcessName": "ChatGPT",
+      "Id": 17868,
+      "WorkingSet64": 510275584,
+      "PrivateMemorySize64": 573751296
+    }
+  ]
+}

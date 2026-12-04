@@ -1,0 +1,9 @@
+{
+  "commit": "dac7fb93cc2d59e93f5f976b1a90535df404bd3f",
+  "command": [
+    "docker",
+    "compose",
+    "build"
+  ],
+  "exit_code": 0
+}

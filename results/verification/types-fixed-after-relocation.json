@@ -1,0 +1,6 @@
+{
+  "exit_code": 0,
+  "output": "Success: no issues found in 20 source files\r\n",
+  "date": "2026-12-04T17:29:53.8274890+05:30",
+  "command": ".venv/Scripts/python.exe -m mypy vaak"
+}

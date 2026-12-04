@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-04T14:17:08.397302+05:30",
+  "commit": "7b670ebff4731c0fbb97d417c2e8e3c77c3becb1",
+  "command": [
+    "ollama",
+    "pull",
+    "llama3.2:1b"
+  ],
+  "free_bytes": {
+    "C": 11957444608,
+    "D": 64270897152
+  },
+  "config": "model store D:/.ollama/models; Docker VHDX D:/WSL-Docker/DockerDesktopWSL/disk/docker_data.vhdx",
+  "dataset": null,
+  "model": "llama3.2:1b",
+  "hardware": "Windows RTX 3050 Laptop GPU",
+  "exit_code": 0,
+  "free_bytes_after": {
+    "C": 11998236672,
+    "D": 62949306368
+  }
+}

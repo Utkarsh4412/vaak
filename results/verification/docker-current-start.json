@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-04T19:17:30.299457+05:30",
+  "commit": "207d66063cb86fa4aa1b209af7e00736bf2475bc",
+  "command": [
+    "docker",
+    "compose",
+    "up",
+    "--build",
+    "-d"
+  ],
+  "exit_code": 0
+}

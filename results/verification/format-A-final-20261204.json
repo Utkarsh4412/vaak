@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-04T19:17:48.323195+05:30",
+  "commit": "207d66063cb86fa4aa1b209af7e00736bf2475bc",
+  "dirty": " M README.md\n M results/free-space.jsonl\n?? assets/\n?? results/audit-20261204/current-tests.json\n?? results/audit-20261204/current-types.json\n?? results/latency/\n?? results/provision-20261204/\n?? results/verification/audio-path-diagnosis.json\n?? results/verification/demo.json\n?? results/verification/docker-build.json\n?? results/verification/format-after-relocation.json\n?? results/verification/lint-A-final-20261204.json\n?? results/verification/lint-after-relocation.json\n?? results/verification/lint-protocol-access-failure.json\n?? results/verification/memory-during-startup.json\n?? results/verification/native-entrypoint.json\n?? results/verification/prefix-audio-diagnosis.json\n?? results/verification/tests-A-final-20261204.json\n?? results/verification/tests-after-relocation.json\n?? results/verification/types-after-relocation.json\n?? results/verification/types-fixed-after-relocation.json\n?? results/verification/types-fixed-after-relocation.txt\n?? results/verification/vad-prefix-diagnosis.json\n?? results/verification/vad-v6-diagnosis.json\n",
+  "command": [
+    "D:\\Local-Voice-AI-Agent\\.venv\\Scripts\\python.exe",
+    "-m",
+    "ruff",
+    "format",
+    "--check",
+    "."
+  ],
+  "config": "project bootstrap, D: caches and temp",
+  "dataset": "repository tests and static checks",
+  "models": "test doubles; no inference",
+  "hardware": "Windows RTX 3050 Laptop GPU target",
+  "exit_code": 0,
+  "output": "43 files already formatted\n"
+}

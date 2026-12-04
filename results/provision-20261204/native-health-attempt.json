@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-04T14:22:35.232791+05:30",
+  "responses": {
+    "http://127.0.0.1:7860/health": {
+      "status": 200,
+      "body": "{\"status\":\"ok\"}"
+    },
+    "http://127.0.0.1:7860/ready": {
+      "status": 200,
+      "body": "{\"status\":\"ready\"}"
+    }
+  }
+}

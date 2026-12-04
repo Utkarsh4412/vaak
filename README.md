@@ -1,177 +1,104 @@
-# Voice AI Agent
+# vaak
 
-[![CI](https://github.com/Utkarsh4412/vaak/actions/workflows/ci.yml/badge.svg)](https://github.com/Utkarsh4412/vaak/actions/workflows/ci.yml)
+A local voice agent using speech detection, Moonshine or Faster-Whisper, Ollama, and Kokoro. Models and inference run on the laptop.
 
-An object-oriented, local voice chat agent built on FastRTC, Ollama, and Kokoro. 
-This agent acts as a virtual conversational partner that runs 100% locally on your machine.
+Recorded-speech baseline on an RTX 3050 laptop — **4.62 s p50** and **5.70 s p95** from detected speech end to the first received audio payload. **9/9 successful measured turns.**
 
-## Multilingual Support
+![Recorded input and agent audio replay](assets/demo.gif)
 
-vaak supports multi-turn conversations in English, Hindi, Hinglish, Spanish, and French with automatic voice selection and language routing:
+    ./scripts/run.ps1
 
-| Language | Code | Default STT | Default TTS Voice | Notes |
-|---|---|---|---|---|
-| English (US) | `en` | Moonshine (fast path) | `af_heart` | Low-latency English baseline |
-| English (UK) | `en-gb` | Moonshine | `bf_emma` | British English female voice |
-| Hindi | `hi` | Faster-Whisper (`small` int8) | `hf_alpha` | Full Hindi STT + Kokoro Hindi TTS |
-| Hinglish | `hi-en` | Moonshine / Faster-Whisper | `hf_alpha` | Conversational Latin-script Hinglish with Hindi TTS |
-| Spanish | `es` | Faster-Whisper | `ef_dora` | Spanish female voice |
-| French | `fr` | Faster-Whisper | `ff_siwis` | French female voice |
+[Raw turns and configuration](results/latency/native-v6-20261204/manifest.json) · [Per-turn CSV](results/latency/native-v6-20261204/turns.csv) · [Summary](results/latency/native-v6-20261204/summary.json)
 
-### Running in Hindi or Hinglish
+## Run locally
 
-```powershell
-# Hindi conversation (Faster-Whisper STT + Kokoro Hindi voice)
-uv run vaak --language hi
+Install uv and Ollama, clone the repository onto D:, then run the command above in PowerShell. Setup installs the locked dependencies, starts the local Ollama service when needed, provisions the selected model, warms the speech stack, and serves the UI at [http://127.0.0.1:7860](http://127.0.0.1:7860).
 
-# Hinglish conversation (Natural Latin-script mix of Hindi & English)
-uv run vaak --language hi-en
+The target benchmark configuration is reproduced with
+
+    ./scripts/run.ps1 --max-tokens 60 --temperature 0
+
+The bootstrap selects D:/vaak-data for tool caches and temporary data and the existing D:/.ollama/models store. Disk boundaries are saved to results/free-space.jsonl. The guard stops below 5 GB on C: or 10 GB on D:. Below 8 GB on C:, it reports monitored folder growth.
+
+### Docker
+
+With Docker Desktop and NVIDIA GPU support available, start the app and Ollama with
+
+    ./scripts/compose.ps1 up --build -d
+
+The Docker UI is at [http://127.0.0.1:7861](http://127.0.0.1:7861). Compose provisions the model and mounts the configured D: caches. On Linux, docker compose up --build -d uses the relative cache directories shown in docker-compose.yml.
+
+Health and dependency readiness are available at /health and /ready. /metrics exposes event counters, /traces exposes bounded turn timestamps, and /configuration exposes nonsecret runtime configuration.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  A[Browser or WebSocket audio] --> B[Silero v6 endpoint detector]
+  B --> C[STT]
+  C --> D[Ollama token stream]
+  D --> E[Sentence chunker]
+  E --> F[Kokoro PCM]
+  F --> G[Audio transport]
+  B -.-> H[Structured traces and metrics]
+  C -.-> H
+  D -.-> H
+  F -.-> H
+  G -.-> H
 ```
 
-## Architecture Highlights
-- **Object-Oriented Design**: Encapsulates state into a session handler to safely support multiple concurrent WebRTC stream sessions without memory bleed.
-- **Streaming Pipeline & Barge-In**: Sentence-chunked token streaming ensures first audio plays before LLM reply finishes; mid-turn barge-in detection cancels TTS immediately.
-- **Summarizing Memory**: Automatically condenses older conversation turns into structured summaries (`summarize_threshold`, default 6) to prevent context overflow.
-- **Concurrency & Capacity Control**: Thread-safe semaphore enforces `max_concurrent_sessions`, returning an immediate pulsed busy response when at capacity.
-- **Robust Configuration**: Supports overlapping configuration through defaults, YAML config files, and CLI arguments.
-- **Performance Logging**: Implements precise `perf_counter` timing for STT, LLM TTFT, and TTS chunks.
+Each connection owns its conversation history and cancellation state. Models and capacity counters are shared. Endpointing retains speech context across input windows. Empty or failed turns remain visible in the experiment artifacts.
 
-## Concurrency & Load Benchmarks
+## Recorded-speech results
 
-vaak manages multi-user WebRTC calls with a thread-safe concurrency semaphore (`max_concurrent_sessions`, default 4). When capacity is saturated, incoming calls receive an immediate busy response within 200 ms to protect audio stream latency.
+The baseline uses the first three English FLEURS validation clips, one warm-up replay, and three repeats per clip. The client sends recorded audio at its original pace over the local WebSocket path. Speech end is derived by Silero v6 with padding disabled.
 
-Historical simulated Time-To-First-Audio (TTFA) timings from
-`benchmarks/results/load_20261015.json` are preserved below. The driver in
-`benchmarks/bench_concurrent.py` uses fixed sleeps in simulated STT, LLM and TTS
-adapters with dummy audio. Real-model latency and capacity remain unmeasured.
+Configuration uses llama3.2:1b, max_tokens 60, temperature 0, Moonshine base float on CPU, and Kokoro af_heart on CPU. Package versions, model revisions, model placement, hardware and the source commit are recorded in the manifest.
 
-| Concurrent Sessions (N) | TTFA p50 | TTFA p95 | Result |
-|---|---|---|---|
-| 1 | 151.8 ms | 151.8 ms | Serving |
-| 2 | 151.8 ms | 152.0 ms | Serving |
-| 4 | 152.2 ms | 152.6 ms | Serving |
-| > 4 (at capacity) | < 5 ms | < 10 ms | Busy tone response |
+| Measurement | p50 ms | p95 ms |
+|---|---:|---:|
+| Speech end to first audio payload | 4624.4 | 5701.0 |
+| Context assembly | 1.0 | 1.8 |
+| Endpoint to STT start | 15.7 | 28.9 |
+| Endpointing and transport remainder | 529.8 | 1045.4 |
+| First-token to sentence ready | 174.7 | 252.3 |
+| LLM first token | 2358.9 | 2399.7 |
+| PCM to outbound payload | 3.7 | 5.1 |
+| STT | 326.4 | 872.9 |
+| First sentence TTS | 1292.9 | 1686.0 |
 
-Run the simulated concurrency harness:
-```powershell
-uv run python benchmarks/bench_concurrent.py --n 1 2 4 --reps 3
-```
+Observed end-to-end range is 4388.7–5714.8 ms. Failed measured turns total 0. Warm-up rows are retained in turns.json and excluded from these aggregate percentiles.
 
-## Setup
+Earlier failed real-audio probes are preserved under results/latency/native-smoke-20261204, native-isolated-smoke-20261204 and native-context-smoke-20261204. They document empty transcripts and premature endpoint decisions before the fixes.
 
-1. Install [uv](https://github.com/astral-sh/uv) and [Ollama](https://ollama.ai/).
-2. Clone the repo and navigate to the directory.
-3. Install dependencies:
-   ```powershell
-   uv sync
-   ```
-4. Download the base language model:
-   ```powershell
-   ollama pull llama3.2:1b
-   ```
+The historical concurrency harness uses sleep-based adapters and its fixture WAVs are harmonics. Earlier pipeline and language reports have incomplete run provenance. These artifacts are retained under benchmarks/ and described in benchmarks/README.md.
 
-## Usage
+## Reproduce the benchmark
 
-```powershell
-# Standard local web UI
-uv run vaak
+Keep the native server running with the benchmark configuration, then use another PowerShell window
 
-# Public sharing via Gradio
-uv run vaak --share
+    . ./scripts/environment.ps1
+    uv sync --frozen --group benchmark
+    uv run --group benchmark python benchmarks/fetch_fleurs.py --languages en_us
+    ./scripts/benchmark.ps1 --dataset docs/runtime/datasets/fleurs/en_us.json --output results/latency/reproduction --audio-dir docs/runtime/reproduction
 
-# Phone interface (experimental)
-uv run vaak --phone
-```
+Output directories are created once. Each run saves its manifest, checkpointed raw turns, JSON and CSV records, failed outcomes and aggregate stage statistics. Captured audio stays in ignored local storage.
 
-### Advanced Configuration
-
-You can provide a `config.yaml` file (see `config.example.yaml`) or use CLI flags to override behavior:
-
-| Flag | Description |
-|---|---|
-| `--model` | Ollama model to use (default: llama3.2:1b) |
-| `--config` | Path to YAML config |
-| `--language` | Language code (`en`, `hi`, `hi-en`, `es`, `fr`) |
-| `--system-prompt` | Path to system prompt txt |
-| `--max-tokens` | Max completion tokens |
-| `--temperature` | Sampling temperature |
-| `--log-level` | Console logging verbosity |
-
-## Docker Deployment Runbook
-
-Deploy the complete stack (vaak app + Ollama) with Docker and Docker Compose:
-
-### 1. Start Services
-```bash
-docker compose up -d
-```
-
-### 2. Pull Language Models into Ollama
-```bash
-docker exec -it vaak-ollama ollama pull llama3.2:1b
-```
-
-### 3. Verify Health & Readiness
-```bash
-# Health check (unconditional liveness)
-curl -s http://localhost:7860/health
-# Response: {"status":"ok"}
-
-# Readiness check (verifies Ollama connectivity)
-curl -s http://localhost:7860/ready
-# Response: {"status":"ready"}
-```
-
-### 4. Configuration via Environment Variables
-
-All settings can be configured via environment variables:
-- `VAAK_AUTH_TOKEN`: Optional Bearer token for API protection. When set, requests must pass `Authorization: Bearer <token>`.
-- `VAAK_HOST`: Listen interface (default `0.0.0.0`).
-- `VAAK_PORT`: Listen port (default `7860`).
-- `VAAK_LLM_HOST`: Ollama server URL (e.g. `http://ollama:11434`).
-- `VAAK_AUDIT_LOG`: Set to `true` to persist audio transcripts (default `false` for privacy).
-- `VAAK_MAX_CONCURRENT`: Maximum concurrent WebRTC sessions (default `4`).
-
-### 5. Graceful Shutdown
-```bash
-docker compose stop
-```
-The application drains in-flight audio turns (up to 5 seconds) before terminating.
-
-
+FLEURS is distributed by Google under CC BY 4.0. The downloader pins the published Parquet revision and records clip identifiers and SHA-256 hashes. [Google FLEURS dataset and license](https://huggingface.co/datasets/google/fleurs).
 
 ## Development
 
-Install dev dependencies and pre-commit hooks:
-```powershell
-uv sync
-uv run pre-commit install
-```
+    uv run pytest
+    uv run ruff check .
+    uv run ruff format --check .
+    uv run mypy vaak
 
-Lint:
-```powershell
-uv run ruff check .
-```
+Tests have a per-test deadline covering setup, execution and teardown. CI runs the full suite under a job timeout. Set VAAK_AUTH_TOKEN for HTTP API bearer authentication. Audit transcript logging is disabled by default.
 
-Format:
-```powershell
-uv run ruff format .
-```
+## Limitations
 
-Type-check:
-```powershell
-uv run mypy vaak
-```
-
-Run tests:
-```powershell
-uv run pytest
-```
-
-Run tests with coverage:
-```powershell
-uv run pytest --cov=vaak --cov-report=term-missing
-```
+The latency sample covers English development audio and local WebSocket transport. Speech boundaries are detector-derived. Browser microphone capture, audible playback and WebRTC network jitter need separate measurements. Stage percentiles are computed independently. Language quality, concurrent capacity, barge-in playout time and isolated offline resource measurements are follow-up work. Hindi, Hinglish, Spanish and French routes are implemented and require explicit multilingual STT configuration. Current evidence and failed attempts are linked above.
 
 ## License
-MIT License
+
+MIT. See LICENSE and LICENSES.md for upstream and model attribution.

@@ -1,0 +1,15 @@
+{
+  "source_result": "results\\latency\\native-v6-20261204\\turns.json",
+  "trial_id": "repeat0-en_us-validation-0",
+  "input_sha256": "048169439c0328b758349af74aeb54a82a7a476e309709eb791dced06db25d48",
+  "output_sha256": "a086c190e3b8df4f7f9418af7f14e1f93faaedd36dc54c9a6689f7482db8e8d7",
+  "render_config": {
+    "width": 800,
+    "height": 360,
+    "fps": 8,
+    "size_limit_bytes": 10000000
+  },
+  "size_bytes": 111263,
+  "frames": 186,
+  "caption": "Replay of captured audio with the measured first-payload timestamp; generated from a successful recorded-speech trial."
+}

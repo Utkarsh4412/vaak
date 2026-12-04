@@ -1,0 +1,33 @@
+{
+  "purpose": "isolated STT input diagnosis; no LLM or TTS run",
+  "rows": [
+    {
+      "kind": "original-prefix",
+      "rate": 16000,
+      "samples": 48000,
+      "transcript": "",
+      "peak": 0.0236244797706604
+    },
+    {
+      "kind": "original-full",
+      "rate": 16000,
+      "samples": 104640,
+      "transcript": "When you call someone who is thousands of miles away, you are using a satellite.",
+      "peak": 0.0236244797706604
+    },
+    {
+      "kind": "per-packet-prefix",
+      "rate": 48000,
+      "samples": 144000,
+      "transcript": "",
+      "peak": 781.0
+    },
+    {
+      "kind": "per-packet-full",
+      "rate": 48000,
+      "samples": 313920,
+      "transcript": "When you call someone who is thousands of miles away, you are using a satellite.",
+      "peak": 781.0
+    }
+  ]
+}
