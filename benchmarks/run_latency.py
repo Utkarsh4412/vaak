@@ -7,6 +7,7 @@ import argparse
 import asyncio
 import audioop
 import base64
+import csv
 import hashlib
 import json
 import os
@@ -259,6 +260,9 @@ async def main() -> None:
         for line in (output / "turns.jsonl").read_text(encoding="utf8").splitlines()
     ]
     measured = [r for r in rows if r["repeat"] >= 0]
+    (output / "turns.json").write_text(
+        json.dumps(rows, indent=2, ensure_ascii=False), encoding="utf8"
+    )
     good = [r["response_ms"] for r in measured if r["status"] == "audio_received"]
     summary = {
         "attempted": len(measured),
@@ -268,6 +272,10 @@ async def main() -> None:
         "p95_ms": float(np.percentile(good, 95)) if good else None,
         "min_ms": min(good) if good else None,
         "max_ms": max(good) if good else None,
+        "outcomes": {
+            status: sum(row["status"] == status for row in measured)
+            for status in sorted({row["status"] for row in measured})
+        },
     }
     stage_names = {name for row in measured for name in row.get("stages", {})}
     summary["stages"] = {}
@@ -284,6 +292,23 @@ async def main() -> None:
                 "p95_ms": float(np.percentile(values, 95)),
             }
     (output / "summary.json").write_text(json.dumps(summary, indent=2))
+    with (output / "turns.csv").open("w", newline="", encoding="utf8") as stream:
+        columns = [
+            "commit",
+            "trial_id",
+            "clip",
+            "repeat",
+            "status",
+            "response_ms",
+            *sorted(stage_names),
+        ]
+        writer = csv.DictWriter(stream, fieldnames=columns)
+        writer.writeheader()
+        for row in rows:
+            flat = {key: row.get(key) for key in columns if key != "commit"}
+            flat["commit"] = info["commit"]
+            flat.update(row.get("stages", {}))
+            writer.writerow(flat)
     print(summary)
 
 
