@@ -11,3 +11,4 @@ foreach ($entry in $settings.PSObject.Properties) {
 $env:GRADIO_ANALYTICS_ENABLED = 'False'
 $env:NO_PROXY = 'localhost,127.0.0.1'
 $env:PYTHONIOENCODING = 'utf-8'
+. "$PSScriptRoot/check-space.ps1"

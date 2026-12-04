@@ -1,0 +1,39 @@
+{
+  "checks": [
+    {
+      "check": "fresh checkout logs C and D without a virtual environment",
+      "passed": true
+    },
+    {
+      "check": "a failed Python checkpoint stops the wrapper",
+      "passed": true
+    },
+    {
+      "check": "PowerShell syntax scripts/check-space.ps1",
+      "passed": true
+    },
+    {
+      "check": "PowerShell syntax scripts/environment.ps1",
+      "passed": true
+    },
+    {
+      "check": "PowerShell syntax scripts/run.ps1",
+      "passed": true
+    },
+    {
+      "check": "PowerShell syntax scripts/benchmark.ps1",
+      "passed": true
+    },
+    {
+      "check": "PowerShell syntax scripts/compose.ps1",
+      "passed": true
+    }
+  ],
+  "models": "none",
+  "commit": "c3f53111e15baadb5bb3cb89f26f45e58753b2fc",
+  "date": "2026-12-04T19:22:06.1638884Z",
+  "dataset": "launcher regression checks",
+  "hardware": "Microsoft Windows NT 10.0.26300.0",
+  "passed": true,
+  "config": "D: runtime environment; fresh-checkout scratch under ignored docs/; deliberately invalid revision tests error propagation"
+}
