@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-04T19:32:31.392055+05:30",
+  "commit": "7838df3928058f2ac49cd1a5d11042ad9a9f904e",
+  "dirty": " M results/free-space.jsonl\n M vaak/agent.py\n?? results/verification/release-gates-20261204T140046Z/\n?? results/verification/tests-release-linux-20261204.json\n",
+  "command": [
+    "D:\\Local-Voice-AI-Agent\\.venv\\Scripts\\python.exe",
+    "-m",
+    "ruff",
+    "check",
+    "."
+  ],
+  "config": "project bootstrap, D: caches and temp",
+  "dataset": "repository tests and static checks",
+  "models": "test doubles; no inference",
+  "hardware": "Windows RTX 3050 Laptop GPU target",
+  "exit_code": 0,
+  "output": "All checks passed!\n"
+}

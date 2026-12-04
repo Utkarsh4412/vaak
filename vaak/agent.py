@@ -91,7 +91,7 @@ def prepare_ollama(config: AgentConfig) -> None:
             [executable, "serve"],
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
-            creationflags=subprocess.CREATE_NO_WINDOW,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
         time.sleep(3)
         try:
