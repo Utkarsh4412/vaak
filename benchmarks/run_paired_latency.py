@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import csv
 import json
 from pathlib import Path
 
@@ -139,6 +140,41 @@ async def main():
                         else None,
                     }
                 )
+    (output / "turns.json").write_text(
+        json.dumps(rows, indent=2, ensure_ascii=False), encoding="utf8"
+    )
+    stages = sorted({name for row in rows for name in row.get("stages", {})})
+    with (output / "turns.csv").open("w", newline="", encoding="utf8") as stream:
+        writer = csv.DictWriter(
+            stream,
+            fieldnames=[
+                "commit",
+                "trial_id",
+                "clip",
+                "arm",
+                "warmup",
+                "repeat",
+                "status",
+                "response_ms",
+                *stages,
+            ],
+        )
+        writer.writeheader()
+        for row in rows:
+            clip = row["clip"]["file"] if isinstance(row.get("clip"), dict) else row.get("clip")
+            writer.writerow(
+                {
+                    "commit": info["commit"],
+                    "trial_id": row["trial_id"],
+                    "clip": clip,
+                    "arm": row["arm"],
+                    "warmup": row["warmup"],
+                    "repeat": row.get("repeat"),
+                    "status": row["status"],
+                    "response_ms": row.get("response_ms"),
+                    **row.get("stages", {}),
+                }
+            )
     arms = {}
     for arm in ["baseline", "candidate"]:
         selected = [row for row in rows if row["arm"] == arm and not row["warmup"]]
