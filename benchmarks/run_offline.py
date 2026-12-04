@@ -9,6 +9,7 @@ import os
 import subprocess
 import sys
 import time
+from datetime import UTC, datetime
 from pathlib import Path
 
 from vaak.runtime import checkpoint, configure_runtime
@@ -17,6 +18,7 @@ configure_runtime()
 
 import httpx
 
+from benchmarks.evidence import sha256
 from benchmarks.resources import ResourceSampler, summarize_resources
 
 
@@ -52,14 +54,28 @@ def main():
     app, model = args.name + "-app", args.name + "-model"
     network = args.name + "-internal"
     info = {
+        "date": datetime.now(UTC).isoformat(),
         "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         "dirty": subprocess.check_output(["git", "status", "--porcelain"], text=True),
         "protocol": "cached app and model images, dedicated Docker internal bridge with no external gateway, local inference endpoints, no image pulls; continuous host RAM/device VRAM samples; containers stopped after experiment and retained",
         "measurement_scope": "host RAM and device VRAM include other applications; Docker memory snapshots are retained separately; only this project's normal containers must be stopped before this run",
+        "source_sha256": {
+            str(path).replace("\\", "/"): sha256(path) for path in Path("vaak").rglob("*.py")
+        },
     }
     (output / "manifest.json").write_text(json.dumps(info, indent=2))
     created = []
     try:
+        run(
+            [
+                "docker",
+                "info",
+                "--format",
+                "{{json .NCPU}} {{json .MemTotal}} {{json .Driver}} {{json .DockerRootDir}}",
+            ]
+        )
+        for image in ["vaak:local", "ollama/ollama:0.40.18"]:
+            run(["docker", "image", "inspect", "--format", "{{.Id}} {{json .RepoDigests}}", image])
         run(["docker", "network", "create", "--internal", network])
         run(
             [

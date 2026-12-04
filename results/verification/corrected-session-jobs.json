@@ -1,0 +1,32 @@
+[
+  {
+    "date": "2026-12-04T15:28:43.742489+00:00",
+    "commit": "d0eba1ca263c1a96e9af759c5a22a2b4424682ef",
+    "command": [
+      "D:\\Local-Voice-AI-Agent\\.venv\\Scripts\\python.exe",
+      "-m",
+      "benchmarks.run_barge_in",
+      "--url",
+      "http://127.0.0.1:7860/baseline",
+      "--output",
+      "results/barge-in/speech-onset-20261204",
+      "--audio-dir",
+      "docs/runtime/barge-onset"
+    ],
+    "exit_code": 0
+  },
+  {
+    "date": "2026-12-04T15:32:43.946968+00:00",
+    "commit": "d0eba1ca263c1a96e9af759c5a22a2b4424682ef",
+    "command": [
+      "D:\\Local-Voice-AI-Agent\\.venv\\Scripts\\python.exe",
+      "-m",
+      "benchmarks.run_robustness",
+      "--output",
+      "results/robustness/session-cleanup-20261204",
+      "--audio-dir",
+      "docs/runtime/robust-after"
+    ],
+    "exit_code": 0
+  }
+]

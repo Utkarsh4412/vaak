@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-04T15:37:10.230892+00:00",
+  "commit": "d0eba1ca263c1a96e9af759c5a22a2b4424682ef",
+  "configuration": {
+    "language": "en",
+    "llm_error_reply": "I'm having trouble thinking right now. Please try again later.",
+    "stt": {
+      "backend": "moonshine",
+      "faster_whisper_model": "small",
+      "faster_whisper_compute_type": "int8"
+    },
+    "llm": {
+      "model": "llama3.2:1b",
+      "max_tokens": 60,
+      "temperature": 0.0,
+      "top_p": 0.9,
+      "keep_alive": "10m",
+      "ollama_host": "http://localhost:11434"
+    },
+    "tts": {
+      "voice": null,
+      "speed": 1.0,
+      "skip_voice_check": false
+    },
+    "memory": {
+      "memory_turns": 4,
+      "summarize_threshold": 6
+    },
+    "host": "127.0.0.1",
+    "port": 7860,
+    "share": false,
+    "phone": false,
+    "log_level": "INFO",
+    "vad_threshold": 0.5,
+    "min_silence_ms": 500,
+    "max_concurrent_sessions": 4,
+    "audit_log": false,
+    "runtime": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "monotonic_clock": "QueryPerformanceCounter()"
+    },
+    "model_info": {
+      "stt": {
+        "model": "UsefulSensors/moonshine/onnx/merged/base/float",
+        "providers": [
+          "CPUExecutionProvider"
+        ]
+      },
+      "tts": {
+        "model_file": "kokoro-v1.0.onnx",
+        "providers": [
+          "CPUExecutionProvider"
+        ]
+      },
+      "vad": {
+        "model": "Silero v6 bundled with faster-whisper",
+        "package_version": "1.2.1",
+        "sha256": "4cbf549b8326f60f80f2536d9eefeb450a9abe83365a098031c89719f1be17d2"
+      }
+    }
+  },
+  "metrics": "vaak_events_total{event=\"audio_in\"} 31\nvaak_events_total{event=\"audio_queue_cleared\"} 14\nvaak_events_total{event=\"barge_in_detected\"} 3\nvaak_events_total{event=\"client_disconnected\"} 3\nvaak_events_total{event=\"endpoint_decision\"} 14\nvaak_events_total{event=\"first_audio_byte_out\"} 3\nvaak_events_total{event=\"first_tts_chunk\"} 9\nvaak_events_total{event=\"llm_first_token\"} 7\nvaak_events_total{event=\"llm_start\"} 12\nvaak_events_total{event=\"speech_start_decision\"} 14\nvaak_events_total{event=\"stt_final\"} 13\nvaak_events_total{event=\"stt_start\"} 13\nvaak_events_total{event=\"tts_start\"} 9\nvaak_events_total{event=\"turn_completed\"} 4\nvaak_events_total{event=\"turn_failed_or_cancelled\"} 9\n# HELP vaak_stage_duration_seconds Measured server stage intervals; endpoint timing excludes user endpoint delay.\n# TYPE vaak_stage_duration_seconds histogram\nvaak_stage_duration_seconds_bucket{stage=\"endpoint_to_first_audio\",le=\"0.001\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"endpoint_to_first_audio\",le=\"0.005\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"endpoint_to_first_audio\",le=\"0.01\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"endpoint_to_first_audio\",le=\"0.05\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"endpoint_to_first_audio\",le=\"0.1\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"endpoint_to_first_audio\",le=\"0.5\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"endpoint_to_first_audio\",le=\"1.0\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"endpoint_to_first_audio\",le=\"2.5\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"endpoint_to_first_audio\",le=\"5.0\"} 2\nvaak_stage_duration_seconds_bucket{stage=\"endpoint_to_first_audio\",le=\"10.0\"} 3\nvaak_stage_duration_seconds_bucket{stage=\"endpoint_to_first_audio\",le=\"30.0\"} 3\nvaak_stage_duration_seconds_bucket{stage=\"endpoint_to_first_audio\",le=\"60.0\"} 3\nvaak_stage_duration_seconds_bucket{stage=\"endpoint_to_first_audio\",le=\"+Inf\"} 3\nvaak_stage_duration_seconds_sum{stage=\"endpoint_to_first_audio\"} 15.407059799999999\nvaak_stage_duration_seconds_count{stage=\"endpoint_to_first_audio\"} 3\nvaak_stage_duration_seconds_bucket{stage=\"endpoint_to_stt\",le=\"0.001\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"endpoint_to_stt\",le=\"0.005\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"endpoint_to_stt\",le=\"0.01\"} 5\nvaak_stage_duration_seconds_bucket{stage=\"endpoint_to_stt\",le=\"0.05\"} 8\nvaak_stage_duration_seconds_bucket{stage=\"endpoint_to_stt\",le=\"0.1\"} 13\nvaak_stage_duration_seconds_bucket{stage=\"endpoint_to_stt\",le=\"0.5\"} 13\nvaak_stage_duration_seconds_bucket{stage=\"endpoint_to_stt\",le=\"1.0\"} 13\nvaak_stage_duration_seconds_bucket{stage=\"endpoint_to_stt\",le=\"2.5\"} 13\nvaak_stage_duration_seconds_bucket{stage=\"endpoint_to_stt\",le=\"5.0\"} 13\nvaak_stage_duration_seconds_bucket{stage=\"endpoint_to_stt\",le=\"10.0\"} 13\nvaak_stage_duration_seconds_bucket{stage=\"endpoint_to_stt\",le=\"30.0\"} 13\nvaak_stage_duration_seconds_bucket{stage=\"endpoint_to_stt\",le=\"60.0\"} 13\nvaak_stage_duration_seconds_bucket{stage=\"endpoint_to_stt\",le=\"+Inf\"} 13\nvaak_stage_duration_seconds_sum{stage=\"endpoint_to_stt\"} 0.4197806\nvaak_stage_duration_seconds_count{stage=\"endpoint_to_stt\"} 13\nvaak_stage_duration_seconds_bucket{stage=\"llm_first_token\",le=\"0.001\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"llm_first_token\",le=\"0.005\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"llm_first_token\",le=\"0.01\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"llm_first_token\",le=\"0.05\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"llm_first_token\",le=\"0.1\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"llm_first_token\",le=\"0.5\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"llm_first_token\",le=\"1.0\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"llm_first_token\",le=\"2.5\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"llm_first_token\",le=\"5.0\"} 7\nvaak_stage_duration_seconds_bucket{stage=\"llm_first_token\",le=\"10.0\"} 7\nvaak_stage_duration_seconds_bucket{stage=\"llm_first_token\",le=\"30.0\"} 7\nvaak_stage_duration_seconds_bucket{stage=\"llm_first_token\",le=\"60.0\"} 7\nvaak_stage_duration_seconds_bucket{stage=\"llm_first_token\",le=\"+Inf\"} 7\nvaak_stage_duration_seconds_sum{stage=\"llm_first_token\"} 22.2156968\nvaak_stage_duration_seconds_count{stage=\"llm_first_token\"} 7\nvaak_stage_duration_seconds_bucket{stage=\"outbound_handoff\",le=\"0.001\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"outbound_handoff\",le=\"0.005\"} 1\nvaak_stage_duration_seconds_bucket{stage=\"outbound_handoff\",le=\"0.01\"} 1\nvaak_stage_duration_seconds_bucket{stage=\"outbound_handoff\",le=\"0.05\"} 1\nvaak_stage_duration_seconds_bucket{stage=\"outbound_handoff\",le=\"0.1\"} 3\nvaak_stage_duration_seconds_bucket{stage=\"outbound_handoff\",le=\"0.5\"} 3\nvaak_stage_duration_seconds_bucket{stage=\"outbound_handoff\",le=\"1.0\"} 3\nvaak_stage_duration_seconds_bucket{stage=\"outbound_handoff\",le=\"2.5\"} 3\nvaak_stage_duration_seconds_bucket{stage=\"outbound_handoff\",le=\"5.0\"} 3\nvaak_stage_duration_seconds_bucket{stage=\"outbound_handoff\",le=\"10.0\"} 3\nvaak_stage_duration_seconds_bucket{stage=\"outbound_handoff\",le=\"30.0\"} 3\nvaak_stage_duration_seconds_bucket{stage=\"outbound_handoff\",le=\"60.0\"} 3\nvaak_stage_duration_seconds_bucket{stage=\"outbound_handoff\",le=\"+Inf\"} 3\nvaak_stage_duration_seconds_sum{stage=\"outbound_handoff\"} 0.1156717\nvaak_stage_duration_seconds_count{stage=\"outbound_handoff\"} 3\nvaak_stage_duration_seconds_bucket{stage=\"sentence_ready\",le=\"0.001\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"sentence_ready\",le=\"0.005\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"sentence_ready\",le=\"0.01\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"sentence_ready\",le=\"0.05\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"sentence_ready\",le=\"0.1\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"sentence_ready\",le=\"0.5\"} 7\nvaak_stage_duration_seconds_bucket{stage=\"sentence_ready\",le=\"1.0\"} 7\nvaak_stage_duration_seconds_bucket{stage=\"sentence_ready\",le=\"2.5\"} 7\nvaak_stage_duration_seconds_bucket{stage=\"sentence_ready\",le=\"5.0\"} 7\nvaak_stage_duration_seconds_bucket{stage=\"sentence_ready\",le=\"10.0\"} 7\nvaak_stage_duration_seconds_bucket{stage=\"sentence_ready\",le=\"30.0\"} 7\nvaak_stage_duration_seconds_bucket{stage=\"sentence_ready\",le=\"60.0\"} 7\nvaak_stage_duration_seconds_bucket{stage=\"sentence_ready\",le=\"+Inf\"} 7\nvaak_stage_duration_seconds_sum{stage=\"sentence_ready\"} 3.0808310999999997\nvaak_stage_duration_seconds_count{stage=\"sentence_ready\"} 7\nvaak_stage_duration_seconds_bucket{stage=\"stt\",le=\"0.001\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"stt\",le=\"0.005\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"stt\",le=\"0.01\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"stt\",le=\"0.05\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"stt\",le=\"0.1\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"stt\",le=\"0.5\"} 11\nvaak_stage_duration_seconds_bucket{stage=\"stt\",le=\"1.0\"} 13\nvaak_stage_duration_seconds_bucket{stage=\"stt\",le=\"2.5\"} 13\nvaak_stage_duration_seconds_bucket{stage=\"stt\",le=\"5.0\"} 13\nvaak_stage_duration_seconds_bucket{stage=\"stt\",le=\"10.0\"} 13\nvaak_stage_duration_seconds_bucket{stage=\"stt\",le=\"30.0\"} 13\nvaak_stage_duration_seconds_bucket{stage=\"stt\",le=\"60.0\"} 13\nvaak_stage_duration_seconds_bucket{stage=\"stt\",le=\"+Inf\"} 13\nvaak_stage_duration_seconds_sum{stage=\"stt\"} 5.3843646\nvaak_stage_duration_seconds_count{stage=\"stt\"} 13\nvaak_stage_duration_seconds_bucket{stage=\"tts_first_chunk\",le=\"0.001\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"tts_first_chunk\",le=\"0.005\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"tts_first_chunk\",le=\"0.01\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"tts_first_chunk\",le=\"0.05\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"tts_first_chunk\",le=\"0.1\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"tts_first_chunk\",le=\"0.5\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"tts_first_chunk\",le=\"1.0\"} 0\nvaak_stage_duration_seconds_bucket{stage=\"tts_first_chunk\",le=\"2.5\"} 3\nvaak_stage_duration_seconds_bucket{stage=\"tts_first_chunk\",le=\"5.0\"} 3\nvaak_stage_duration_seconds_bucket{stage=\"tts_first_chunk\",le=\"10.0\"} 9\nvaak_stage_duration_seconds_bucket{stage=\"tts_first_chunk\",le=\"30.0\"} 9\nvaak_stage_duration_seconds_bucket{stage=\"tts_first_chunk\",le=\"60.0\"} 9\nvaak_stage_duration_seconds_bucket{stage=\"tts_first_chunk\",le=\"+Inf\"} 9\nvaak_stage_duration_seconds_sum{stage=\"tts_first_chunk\"} 42.311332199999995\nvaak_stage_duration_seconds_count{stage=\"tts_first_chunk\"} 9\n"
+}
