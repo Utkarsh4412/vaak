@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-04T14:10:05.286806+05:30",
+  "commit": "1b5d208c646532f3e68ad2c653257936bd4ea957",
+  "dirty": " M .github/workflows/ci.yml\n M .gitignore\n M README.md\n M tests/integration/test_barge_in.py\n M tests/unit/test_deployment.py\n M vaak/agent.py\n M vaak/cli.py\n?? .env.example\n?? results/\n?? scripts/\n?? tests/conftest.py\n",
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-m",
+    "mypy",
+    "vaak"
+  ],
+  "free_bytes": {
+    "C": 17598947328,
+    "D": 64272740352
+  },
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "gpu": "RTX 3050 Laptop GPU 4096 MiB"
+  },
+  "versions": {
+    "fastrtc": "0.0.19",
+    "kokoro-onnx": "0.4.7",
+    "ollama": "0.4.7",
+    "pytest": "9.1.1"
+  },
+  "models": "cached Moonshine, Kokoro, Silero; LLM depends on command",
+  "dataset": "repository tests or startup",
+  "config": "repository defaults; offline HF on D:",
+  "exit_code": 0,
+  "output": "Success: no issues found in 18 source files\r\n"
+}

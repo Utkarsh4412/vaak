@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-04T19:32:20.309229+05:30",
+  "commit": "7838df3928058f2ac49cd1a5d11042ad9a9f904e",
+  "dirty": " M results/free-space.jsonl\n M vaak/agent.py\n?? results/verification/release-gates-20261204T140046Z/\n",
+  "command": [
+    "D:\\Local-Voice-AI-Agent\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "config": "project bootstrap, D: caches and temp",
+  "dataset": "repository tests and static checks",
+  "models": "test doubles; no inference",
+  "hardware": "Windows RTX 3050 Laptop GPU target",
+  "exit_code": 0,
+  "output": "........................................................................ [ 60%]\r\n...............................................                          [100%]\r\n============================== warnings summary ===============================\r\n.venv\\Lib\\site-packages\\pydub\\utils.py:14\r\n  D:\\Local-Voice-AI-Agent\\.venv\\Lib\\site-packages\\pydub\\utils.py:14: DeprecationWarning: 'audioop' is deprecated and slated for removal in Python 3.13\r\n    import audioop\r\n\r\n.venv\\Lib\\site-packages\\pydub\\utils.py:170\r\n  D:\\Local-Voice-AI-Agent\\.venv\\Lib\\site-packages\\pydub\\utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work\r\n    warn(\"Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work\", RuntimeWarning)\r\n\r\n.venv\\Lib\\site-packages\\websockets\\legacy\\__init__.py:6\r\n  D:\\Local-Voice-AI-Agent\\.venv\\Lib\\site-packages\\websockets\\legacy\\__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions\r\n    warnings.warn(  # deprecated in 14.0 - 2024-11-09\r\n\r\ntests/integration/test_barge_in.py::test_build_stream_options\r\n  D:\\Local-Voice-AI-Agent\\.venv\\Lib\\site-packages\\gradio\\utils.py:103: DeprecationWarning: There is no current event loop\r\n    asyncio.get_event_loop()\r\n\r\ntests/unit/test_deployment.py::test_health_endpoint_returns_200\r\ntests/unit/test_deployment.py::test_attach_app_endpoints_directly\r\ntests/unit/test_deployment.py::test_ready_endpoint_success\r\ntests/unit/test_deployment.py::test_ready_endpoint_ollama_unreachable\r\ntests/unit/test_deployment.py::test_ready_rejects_missing_model\r\ntests/unit/test_deployment.py::test_auth_disabled_by_default\r\ntests/unit/test_deployment.py::test_auth_token_enforcement\r\n  D:\\Local-Voice-AI-Agent\\vaak\\agent.py:485: DeprecationWarning: \r\n          on_event is deprecated, use lifespan event handlers instead.\r\n  \r\n          Read more about it in the\r\n          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).\r\n          \r\n    @app.on_event(\"shutdown\")\r\n\r\ntests/unit/test_deployment.py::test_health_endpoint_returns_200\r\ntests/unit/test_deployment.py::test_attach_app_endpoints_directly\r\ntests/unit/test_deployment.py::test_ready_endpoint_success\r\ntests/unit/test_deployment.py::test_ready_endpoint_ollama_unreachable\r\ntests/unit/test_deployment.py::test_ready_rejects_missing_model\r\ntests/unit/test_deployment.py::test_auth_disabled_by_default\r\ntests/unit/test_deployment.py::test_auth_token_enforcement\r\n  D:\\Local-Voice-AI-Agent\\.venv\\Lib\\site-packages\\fastapi\\applications.py:4495: DeprecationWarning: \r\n          on_event is deprecated, use lifespan event handlers instead.\r\n  \r\n          Read more about it in the\r\n          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).\r\n          \r\n    return self.router.on_event(event_type)\r\n\r\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\r\n119 passed, 18 warnings in 7.73s\r\n"
+}

@@ -1,3 +1,4 @@
+# ruff: noqa: E402
 """
 benchmarks/bench_concurrent.py — Concurrency load benchmark for vaak.
 
@@ -17,6 +18,10 @@ import subprocess
 import threading
 import time
 from pathlib import Path
+
+from vaak.runtime import checkpoint, configure_runtime
+
+configure_runtime()
 
 import numpy as np
 
@@ -149,6 +154,8 @@ def main() -> int:
     args = parser.parse_args()
 
     results: dict[str, object] = {
+        "mode": "simulation",
+        "adapters": "fixed-sleep STT, LLM and TTS with dummy audio",
         "timestamp": datetime.datetime.now(datetime.UTC).isoformat(),
         "hardware": get_hardware_info(),
         "load_levels": {},
@@ -178,4 +185,8 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    checkpoint("bench_concurrent", "before-heavy")
+    try:
+        raise SystemExit(main())
+    finally:
+        checkpoint("bench_concurrent", "after-heavy")

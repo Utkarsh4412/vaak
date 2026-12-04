@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-04T14:12:31.639160+05:30",
+  "commit": "e1467040a8d12c4a7210a4ed7f138c71943923d7",
+  "branch": "fix-startup-and-test-timeouts",
+  "status": "A incomplete; awaiting external prerequisite authorization",
+  "sources": [
+    "docker-inventory.json",
+    "local-model-inventory.json",
+    "missing-default-model.json",
+    "native-local-mistral.json",
+    "final-startup-tests.json",
+    "final-startup-types.json",
+    "final-startup-format.json",
+    "lint-after-startup-fixes.json"
+  ],
+  "required_external_assets": [
+    "Docker app base/build images absent locally",
+    "configured llama3.2:1b model absent locally",
+    "multilingual recognition weights and transcript-bearing public evaluation data for D"
+  ],
+  "native_override": "mistral:latest chosen because already installed; model warmups completed; web launch reached; bounded attempt timed out; HTTP health and voice turn unverified",
+  "free_bytes": {
+    "C": 11763978240,
+    "D": 64270966784
+  },
+  "config": "no external downloads authorized at this checkpoint",
+  "dataset": "local inventory and repository tests",
+  "models": "see source artifacts",
+  "hardware": "RTX 3050 Laptop GPU, 4096 MiB; see checkout.json"
+}

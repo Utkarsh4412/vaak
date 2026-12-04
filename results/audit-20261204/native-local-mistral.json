@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-04T14:10:12.671024+05:30",
+  "commit": "1b5d208c646532f3e68ad2c653257936bd4ea957",
+  "dirty": " M .github/workflows/ci.yml\n M .gitignore\n M README.md\n M tests/integration/test_barge_in.py\n M tests/unit/test_deployment.py\n M vaak/agent.py\n M vaak/cli.py\n?? .env.example\n?? results/\n?? scripts/\n?? tests/conftest.py\n",
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-m",
+    "vaak.cli",
+    "--model",
+    "mistral:latest",
+    "--max-tokens",
+    "30"
+  ],
+  "free_bytes": {
+    "C": 17599107072,
+    "D": 64272723968
+  },
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "gpu": "RTX 3050 Laptop GPU 4096 MiB"
+  },
+  "versions": {
+    "fastrtc": "0.0.19",
+    "kokoro-onnx": "0.4.7",
+    "ollama": "0.4.7",
+    "pytest": "9.1.1"
+  },
+  "models": "cached Moonshine, Kokoro, Silero; LLM depends on command",
+  "dataset": "repository tests or startup",
+  "config": "repository defaults; offline HF on D:",
+  "status": "timeout",
+  "output": "D:\\Local-Voice-AI-Agent\\.venv\\Lib\\site-packages\\pydub\\utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work\r\n  warn(\"Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work\", RuntimeWarning)\r\n\u001b[32m2026-12-04 14:10:17.440\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.agent\u001b[0m:\u001b[36mbuild_agent\u001b[0m:\u001b[36m281\u001b[0m - \u001b[1mBuilding vaak agent\u2026\u001b[0m\r\n\u001b[32m2026-12-04 14:10:17.456\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.stt.moonshine\u001b[0m:\u001b[36m__init__\u001b[0m:\u001b[36m30\u001b[0m - \u001b[1mLoading Moonshine STT model\u2026\u001b[0m\r\n\u001b[32m2026-12-04 14:10:24.991\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.stt.moonshine\u001b[0m:\u001b[36m__init__\u001b[0m:\u001b[36m32\u001b[0m - \u001b[1mMoonshine STT model loaded.\u001b[0m\r\n\u001b[32m2026-12-04 14:10:24.991\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.stt.moonshine\u001b[0m:\u001b[36mwarmup\u001b[0m:\u001b[36m72\u001b[0m - \u001b[1mWarming up Moonshine STT\u2026\u001b[0m\r\n\u001b[32m2026-12-04 14:10:25.012\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.stt.moonshine\u001b[0m:\u001b[36mwarmup\u001b[0m:\u001b[36m75\u001b[0m - \u001b[1mMoonshine STT warmed up.\u001b[0m\r\n\u001b[32m2026-12-04 14:10:25.031\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.llm.ollama\u001b[0m:\u001b[36mwarmup\u001b[0m:\u001b[36m146\u001b[0m - \u001b[1mWarming up OllamaLLM model 'mistral:latest'\u2026\u001b[0m\r\n\u001b[32m2026-12-04 14:10:35.038\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.llm.ollama\u001b[0m:\u001b[36mwarmup\u001b[0m:\u001b[36m154\u001b[0m - \u001b[1mOllamaLLM 'mistral:latest' warm-up complete.\u001b[0m\r\n\u001b[32m2026-12-04 14:10:35.038\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.tts.kokoro\u001b[0m:\u001b[36m__init__\u001b[0m:\u001b[36m103\u001b[0m - \u001b[1mLoading Kokoro TTS model\u2026\u001b[0m\r\n\u001b[32m2026-12-04 14:10:37.134\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.tts.kokoro\u001b[0m:\u001b[36m__init__\u001b[0m:\u001b[36m109\u001b[0m - \u001b[1mKokoro TTS loaded. 54 voices available.\u001b[0m\r\n\u001b[32m2026-12-04 14:10:37.134\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.tts.kokoro\u001b[0m:\u001b[36mwarmup\u001b[0m:\u001b[36m206\u001b[0m - \u001b[1mWarming up Kokoro TTS\u2026\u001b[0m\r\n\u001b[32m2026-12-04 14:10:39.375\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.tts.kokoro\u001b[0m:\u001b[36mwarmup\u001b[0m:\u001b[36m209\u001b[0m - \u001b[1mKokoro TTS warmed up.\u001b[0m\r\n\u001b[32m2026-12-04 14:10:39.377\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.agent\u001b[0m:\u001b[36mbuild_agent\u001b[0m:\u001b[36m322\u001b[0m - \u001b[1mvaak agent ready.\u001b[0m\r\n\u001b[32m2026-12-04 14:10:39.862\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36m__main__\u001b[0m:\u001b[36mmain\u001b[0m:\u001b[36m128\u001b[0m - \u001b[1mStarting web interface on 127.0.0.1:7860 \u2026\u001b[0m\r\n"
+}

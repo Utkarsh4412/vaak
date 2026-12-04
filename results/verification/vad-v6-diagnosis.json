@@ -1,0 +1,102 @@
+[
+  {
+    "kind": "original",
+    "audio_seconds": 3.0,
+    "chunks": [
+      {
+        "start": 18944,
+        "end": 48000
+      }
+    ]
+  },
+  {
+    "kind": "original",
+    "audio_seconds": 3.6,
+    "chunks": [
+      {
+        "start": 18944,
+        "end": 57600
+      }
+    ]
+  },
+  {
+    "kind": "original",
+    "audio_seconds": 4.2,
+    "chunks": [
+      {
+        "start": 18944,
+        "end": 67200
+      }
+    ]
+  },
+  {
+    "kind": "original",
+    "audio_seconds": 6.54,
+    "chunks": [
+      {
+        "start": 18944,
+        "end": 89088
+      }
+    ]
+  },
+  {
+    "kind": "original",
+    "audio_seconds": 7.8,
+    "chunks": [
+      {
+        "start": 18944,
+        "end": 89088
+      }
+    ]
+  },
+  {
+    "kind": "wire",
+    "audio_seconds": 3.0,
+    "chunks": [
+      {
+        "start": 18944,
+        "end": 48000
+      }
+    ]
+  },
+  {
+    "kind": "wire",
+    "audio_seconds": 3.6,
+    "chunks": [
+      {
+        "start": 18944,
+        "end": 57600
+      }
+    ]
+  },
+  {
+    "kind": "wire",
+    "audio_seconds": 4.2,
+    "chunks": [
+      {
+        "start": 18944,
+        "end": 67200
+      }
+    ]
+  },
+  {
+    "kind": "wire",
+    "audio_seconds": 6.54,
+    "chunks": [
+      {
+        "start": 18944,
+        "end": 89088
+      }
+    ]
+  },
+  {
+    "kind": "wire",
+    "audio_seconds": 7.8,
+    "chunks": [
+      {
+        "start": 18944,
+        "end": 89088
+      }
+    ]
+  }
+]

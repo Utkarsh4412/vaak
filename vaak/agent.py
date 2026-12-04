@@ -17,14 +17,22 @@ copy() creates a new Session(uuid4()) for every connection.
 
 from __future__ import annotations
 
+import json
+import os
+import platform
+import shutil
+import subprocess
 import threading
 import time
+import urllib.parse
 import urllib.request
 from collections.abc import Generator
+from typing import cast
 
 import numpy as np
+import ollama
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, PlainTextResponse
 from fastrtc import ReplyOnPause, Stream
 from loguru import logger
 
@@ -37,7 +45,138 @@ from vaak.session import Session
 from vaak.stt.faster_whisper import FasterWhisperSTT
 from vaak.stt.lang_detect import LangDetectRouter
 from vaak.stt.moonshine import MoonshineSTT
+from vaak.tracing import STORE, AudioTraceMiddleware, TurnTrace
 from vaak.tts.kokoro import KokoroTTS
+from vaak.vad import LocalVad
+
+
+class StartupError(RuntimeError):
+    """An actionable local dependency error safe to display at startup."""
+
+
+def check_ollama(config: AgentConfig) -> None:
+    """Require the configured model before loading speech models."""
+    url = f"{config.llm.ollama_host.rstrip('/')}/api/tags"
+    try:
+        with urllib.request.urlopen(url, timeout=2.0) as response:
+            models = json.load(response).get("models", [])
+    except Exception as exc:
+        raise StartupError("Cannot reach Ollama. Start the local Ollama service.") from exc
+    model = config.llm.model
+    expected = model if ":" in model else f"{model}:latest"
+    if expected not in {entry.get("name") for entry in models}:
+        raise StartupError(
+            f"Ollama model {model!r} is missing. Provision it before starting vaak."
+        )
+
+
+def prepare_ollama(config: AgentConfig) -> None:
+    """Provision the selected model for the explicit one-command setup path."""
+    try:
+        check_ollama(config)
+        return
+    except StartupError:
+        pass
+    host = urllib.parse.urlparse(config.llm.ollama_host).hostname
+    if host not in {"localhost", "127.0.0.1", "::1"}:
+        raise StartupError("Automatic setup requires a loopback Ollama endpoint.")
+    client = ollama.Client(host=config.llm.ollama_host, timeout=120)
+    try:
+        client.list()
+    except Exception as exc:
+        executable = shutil.which("ollama")
+        if os.name != "nt" or executable is None:
+            raise StartupError("Install and start the local Ollama service before setup.") from exc
+        subprocess.Popen(
+            [executable, "serve"],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
+        time.sleep(3)
+        try:
+            client.list()
+        except Exception as startup_exc:
+            raise StartupError("The local Ollama service did not become ready.") from startup_exc
+    try:
+        check_ollama(config)
+    except StartupError:
+        client.pull(config.llm.model)
+    check_ollama(config)
+
+
+class SessionReplyOnPause(ReplyOnPause):
+    """FastRTC clones the pause handler for each connection."""
+
+    def copy(self):
+        return SessionReplyOnPause(
+            cast("VoiceHandler", self.fn).copy(),
+            self.startup_fn,
+            self.algo_options,
+            self.model_options,
+            self.can_interrupt,
+            self.expected_layout,
+            self.output_sample_rate,
+            self.output_frame_size,
+            self.input_sample_rate,
+            self.model,
+        )
+
+    def receive(self, frame):
+        session = cast("VoiceHandler", self.fn).session
+        if session is not None and session.trace is None:
+            session.trace = TurnTrace(session.id, session.language)
+            session.trace.mark("audio_in")
+            self.send_message_sync(
+                json.dumps(
+                    {
+                        "type": "vaak_trace",
+                        "trace_id": session.trace.id,
+                        "session_id": session.id,
+                        "language": session.language,
+                    }
+                )
+            )
+        super().receive(frame)
+
+    def determine_pause(self, audio, sampling_rate, state):
+        # Keep context across VAD windows so quiet syllables are retained for STT.
+        if len(audio) / sampling_rate < self.algo_options.audio_chunk_duration:
+            return False
+        state.buffer = None
+        state.stream = audio if state.stream is None else np.concatenate((state.stream, audio))
+        duration, chunks = self.model.vad((sampling_rate, state.stream), self.model_options)
+        if not np.isfinite(duration):
+            raise RuntimeError("VAD inference failed")
+        if not chunks:
+            # Bound idle input while preserving a pre-roll for speech onset.
+            state.stream = state.stream[-2 * sampling_rate :]
+            return False
+        state.started_talking = True
+        last_speech_end = chunks[-1]["end"] / 16000
+        silence_seconds = len(state.stream) / sampling_rate - last_speech_end
+        handler = cast("VoiceHandler", self.fn)
+        paused = silence_seconds >= handler._config.min_silence_ms / 1000
+        if paused and handler.session is not None and handler.session.trace:
+            handler.session.trace.mark("endpoint_decision")
+        return paused
+
+    def reset(self):
+        session = cast("VoiceHandler", self.fn).session
+        if session is not None and session.trace:
+            self.send_message_sync(
+                json.dumps({"type": "vaak_turn_end", "trace_id": session.trace.id})
+            )
+        super().reset()
+        if session is not None:
+            session.trace = None
+
+    def shutdown(self):
+        session = cast("VoiceHandler", self.fn).session
+        if session is not None:
+            session.request_cancel()
+        self._close_generator()
+        super().shutdown()
 
 
 def make_busy_pcm(sample_rate: int = 24000, duration_s: float = 0.5) -> tuple[int, np.ndarray]:
@@ -48,13 +187,18 @@ def make_busy_pcm(sample_rate: int = 24000, duration_s: float = 0.5) -> tuple[in
     return sample_rate, (tone * mask).astype(np.float32)
 
 
+class ActiveTurns:
+    def __init__(self) -> None:
+        self.count = 0
+        self.lock = threading.Lock()
+
+
 class VoiceHandler:
     """FastRTC-compatible audio handler.
 
     FastRTC calls handler.copy() per WebRTC connection and __call__ per segment.
     All heavy objects (STT model, LLM client, TTS model, Pipeline) are shared
-    across copies — they are thread-safe read-only objects. Only the Session is
-    per-connection.
+    across copies. Session history and cancellation state are per-connection.
 
     Args:
         config: Validated AgentConfig.
@@ -75,6 +219,7 @@ class VoiceHandler:
         _pipeline: Pipeline | None = None,
         _barge_in: BargeInController | None = None,
         _semaphore: threading.Semaphore | None = None,
+        _turns: ActiveTurns | None = None,
     ) -> None:
         self._config = config
 
@@ -87,8 +232,7 @@ class VoiceHandler:
             if _semaphore is not None
             else threading.Semaphore(config.max_concurrent_sessions)
         )
-        self._active_turns = 0
-        self._turn_lock = threading.Lock()
+        self._turns = _turns if _turns is not None else ActiveTurns()
 
         # Per-connection state — None on the "template" instance.
         self._session = _session
@@ -108,8 +252,8 @@ class VoiceHandler:
     @property
     def active_turns(self) -> int:
         """Number of active audio pipeline turns currently processing."""
-        with self._turn_lock:
-            return self._active_turns
+        with self._turns.lock:
+            return self._turns.count
 
     # ------------------------------------------------------------------
     # FastRTC protocol: copy() creates a per-connection instance
@@ -153,6 +297,7 @@ class VoiceHandler:
             _pipeline=pipeline,
             _barge_in=barge_in,
             _semaphore=self._semaphore,
+            _turns=self._turns,
         )
 
     # ------------------------------------------------------------------
@@ -178,31 +323,19 @@ class VoiceHandler:
             logger.error("VoiceHandler.__call__ on template (no session). Skipping.")
             return
 
-        if self._semaphore is not None:
-            acquired = self._semaphore.acquire(blocking=False)
-            if not acquired:
-                logger.warning(
-                    f"Max concurrent sessions ({self._config.max_concurrent_sessions}) reached; "
-                    "yielding busy response."
-                )
-                yield make_busy_pcm()
-                return
-            with self._turn_lock:
-                self._active_turns += 1
-            try:
-                yield from self._pipeline.run(self._session, audio)
-            finally:
-                with self._turn_lock:
-                    self._active_turns -= 1
-                self._semaphore.release()
-        else:
-            with self._turn_lock:
-                self._active_turns += 1
-            try:
-                yield from self._pipeline.run(self._session, audio)
-            finally:
-                with self._turn_lock:
-                    self._active_turns -= 1
+        acquired = self._semaphore.acquire(blocking=False)
+        if not acquired:
+            logger.warning("Max concurrent sessions reached; yielding busy response.")
+            yield make_busy_pcm()
+            return
+        with self._turns.lock:
+            self._turns.count += 1
+        try:
+            yield from self._pipeline.run(self._session, audio)
+        finally:
+            with self._turns.lock:
+                self._turns.count -= 1
+            self._semaphore.release()
 
     # ------------------------------------------------------------------
     # FastRTC Stream builder
@@ -221,14 +354,18 @@ class VoiceHandler:
         except Exception as exc:
             logger.warning(f"Could not initialize SileroVadOptions: {exc}")
 
+        vad = LocalVad()
+        self._vad_info = vad.model_info
         return Stream(
-            ReplyOnPause(
+            SessionReplyOnPause(
                 self,  # type: ignore[arg-type]
                 model_options=model_options,
                 can_interrupt=True,
+                model=vad,
             ),
             modality="audio",
             mode="send-receive",
+            concurrency_limit=self._config.max_concurrent_sessions,
         )
 
 
@@ -247,6 +384,7 @@ def build_agent(config: AgentConfig) -> VoiceHandler:
         A VoiceHandler template; FastRTC will call .copy() per connection.
     """
     logger.info("Building vaak agent…")
+    check_ollama(config)
 
     # STT
     stt: BaseSTT
@@ -311,19 +449,33 @@ def attach_app_endpoints(app: FastAPI, handler: VoiceHandler) -> None:
     def health_check() -> dict[str, str]:
         return {"status": "ok"}
 
+    @app.get("/metrics", response_class=PlainTextResponse)
+    def metrics() -> str:
+        return STORE.metrics()
+
+    @app.get("/traces")
+    def traces() -> list[dict]:
+        return STORE.snapshot()
+
+    @app.get("/configuration")
+    def configuration() -> dict:
+        result = config.model_dump(exclude={"auth_token", "system_prompt", "system_prompt_file"})
+        result["runtime"] = {
+            "os": platform.platform(),
+            "monotonic_clock": time.get_clock_info("perf_counter").implementation,
+        }
+        result["model_info"] = {
+            "stt": getattr(handler._stt, "model_info", None),
+            "tts": getattr(handler._tts, "model_info", None),
+            "vad": getattr(handler, "_vad_info", None),
+        }
+        return result
+
     @app.get("/ready")
     def ready_check() -> JSONResponse:
-        ollama_host = config.llm.ollama_host.rstrip("/")
-        tags_url = f"{ollama_host}/api/tags"
         try:
-            req = urllib.request.Request(tags_url)
-            with urllib.request.urlopen(req, timeout=2.0) as resp:
-                if resp.status == 200:
-                    return JSONResponse(status_code=200, content={"status": "ready"})
-                return JSONResponse(
-                    status_code=503,
-                    content={"status": "not ready", "error": f"ollama returned {resp.status}"},
-                )
+            check_ollama(config)
+            return JSONResponse(status_code=200, content={"status": "ready"})
         except Exception as exc:
             return JSONResponse(
                 status_code=503,
@@ -338,10 +490,11 @@ def attach_app_endpoints(app: FastAPI, handler: VoiceHandler) -> None:
             time.sleep(0.1)
 
 
-def create_app(handler: VoiceHandler) -> FastAPI:
+def create_app(handler: VoiceHandler, stream: Stream | None = None) -> FastAPI:
     """Create FastAPI application with health checks, auth middleware, and WebRTC stream."""
     app = FastAPI(title="vaak voice agent", version="0.5.0")
     attach_app_endpoints(app, handler)
-    stream = handler.build_stream()
+    app.add_middleware(AudioTraceMiddleware)
+    stream = stream or handler.build_stream()
     stream.mount(app)
     return app

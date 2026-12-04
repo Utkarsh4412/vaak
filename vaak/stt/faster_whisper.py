@@ -42,6 +42,11 @@ class FasterWhisperSTT(BaseSTT):
             compute_type=compute_type,
         )
         self._default_language = default_language
+        self.model_info = {
+            "model": model_size_or_path,
+            "device": getattr(self._model.model, "device", None),
+            "compute_type": getattr(self._model.model, "compute_type", None),
+        }
         logger.info("FasterWhisper STT model loaded.")
 
     def transcribe(
@@ -68,7 +73,7 @@ class FasterWhisperSTT(BaseSTT):
             arr = arr.astype(np.float32)
 
         if arr.ndim > 1:
-            arr = arr.mean(axis=-1)
+            arr = arr.mean(axis=0 if arr.shape[0] <= 2 else -1)
 
         # Resample to 16 kHz if needed
         if sample_rate != 16000 and len(arr) > 0:

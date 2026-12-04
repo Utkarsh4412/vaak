@@ -1,0 +1,37 @@
+{
+  "commit": "768b77f9fc8be3687129ab46c750bb959c161011",
+  "source": "docs\\runtime\\datasets\\fleurs\\en_us-validation-0.wav",
+  "rows": [
+    {
+      "path": "original",
+      "sample_rate": 16000,
+      "shape": [
+        104640
+      ],
+      "peak": 0.0236244797706604,
+      "transcript": "When you call someone who is thousands of miles away, you are using a satellite.",
+      "elapsed_ms": 258.1741999965743
+    },
+    {
+      "path": "channel-first",
+      "sample_rate": 16000,
+      "shape": [
+        1,
+        104640
+      ],
+      "peak": 0.0236244797706604,
+      "transcript": "When you call someone who is thousands of miles away, you are using a satellite.",
+      "elapsed_ms": 274.1002999973716
+    },
+    {
+      "path": "mu-law-round-trip",
+      "sample_rate": 48000,
+      "shape": [
+        313920
+      ],
+      "peak": 783,
+      "transcript": "When you call someone who is thousands who miles away, you are using a satellite.",
+      "elapsed_ms": 258.2046999959857
+    }
+  ]
+}

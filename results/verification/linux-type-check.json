@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-04T14:03:06.210730+00:00",
+  "commit": "7838df3928058f2ac49cd1a5d11042ad9a9f904e",
+  "dirty": [
+    "results/free-space.jsonl",
+    "vaak/agent.py"
+  ],
+  "command": [
+    "python",
+    "-m",
+    "mypy",
+    "--platform",
+    "linux",
+    "vaak"
+  ],
+  "exit_code": 0,
+  "output": "Success: no issues found in 21 source files",
+  "source": "completed local Linux-platform stub check after CI portability correction"
+}

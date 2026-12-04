@@ -1,0 +1,37 @@
+{
+  "commit": "1b5d208c646532f3e68ad2c653257936bd4ea957",
+  "date": "2026-12-04T13:54:41.359554+05:30",
+  "command": [
+    "D:\\Local-Voice-AI-Agent\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "-v",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "timeout_seconds": 75,
+  "free_bytes": {
+    "C": 19542982656,
+    "D": 64871383040
+  },
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "vram_mib": 4096,
+    "driver": "566.07",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "os": "Windows-11-10.0.26300-SP0"
+  },
+  "versions": {
+    "fastrtc": "0.0.19",
+    "faster-whisper": "1.2.1",
+    "kokoro-onnx": "0.4.7",
+    "ollama": "0.4.7",
+    "pytest": "9.1.1"
+  },
+  "python": "3.12.13 (main, Apr 14 2026, 14:31:26) [MSC v.1944 64 bit (AMD64)]",
+  "config": "repository defaults, offline HF, D: cache, external HTTP proxy disabled via closed loopback port",
+  "model": "configured llama3.2:1b; runtime model versions unverified",
+  "dataset": "repository tests",
+  "status": "timeout",
+  "output": "============================= test session starts =============================\r\nplatform win32 -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0 -- D:\\Local-Voice-AI-Agent\\.venv\\Scripts\\python.exe\r\nrootdir: D:\\Local-Voice-AI-Agent\r\nconfigfile: pyproject.toml\r\ntestpaths: tests\r\nplugins: anyio-4.9.0, cov-7.1.0\r\ncollecting ... collected 111 items\r\n\r\ntests/integration/test_barge_in.py::test_barge_in_controller_lifecycle PASSED [  0%]\r\ntests/integration/test_barge_in.py::test_voice_handler_handle_barge_in PASSED [  1%]\r\ntests/integration/test_barge_in.py::test_barge_in_stops_streaming_pipeline_within_window PASSED [  2%]\r\ntests/integration/test_barge_in.py::test_build_stream_options FAILED     [  3%]\r\ntests/integration/test_barge_in.py::test_max_concurrent_sessions_busy_response PASSED [  4%]\r\ntests/integration/test_streaming_pipeline.py::test_first_chunk_before_full_reply PASSED [  5%]\r\ntests/integration/test_stt_faster_whisper.py::test_hindi_pipeline_e2e PASSED [  6%]\r\ntests/integration/test_stt_faster_whisper.py::test_hinglish_pipeline_e2e_prompt_and_voice PASSED [  7%]\r\ntests/unit/test_cli.py::test_build_parser_defaults PASSED                [  8%]\r\ntests/unit/test_cli.py::test_build_parser_custom_args PASSED             [  9%]\r\ntests/unit/test_cli.py::test_main_web_flow PASSED                        [  9%]\r\ntests/unit/test_cli.py::test_main_phone_flow PASSED                      [ 10%]\r\ntests/unit/test_config.py::TestAgentConfigDefaults::test_default_language_is_english PASSED [ 11%]\r\ntests/unit/test_config.py::TestAgentConfigDefaults::test_default_llm_model PASSED [ 12%]\r\ntests/unit/test_config.py::TestAgentConfigDefaults::test_default_stt_backend PASSED [ 13%]\r\ntests/unit/test_config.py::TestAgentConfigDefaults::test_default_memory_turns PASSED [ 14%]\r\ntests/unit/test_config.py::TestAgentConfigDefaults::test_default_share_is_false PASSED [ 15%]\r\ntests/unit/test_config.py::TestAgentConfigDefaults::test_default_vad_threshold PASSED [ 16%]\r\ntests/unit/test_config.py::TestAgentConfigDefaults::test_default_min_silence_ms PASSED [ 17%]\r\ntests/unit/test_config.py::TestAgentConfigDefaults::test_default_max_concurrent_sessions PASSED [ 18%]\r\ntests/unit/test_config.py::TestAgentConfigDefaults::test_default_auth_token_is_none PASSED [ 18%]\r\ntests/unit/test_config.py::TestAgentConfigDefaults::test_default_audit_log_is_false PASSED [ 19%]\r\ntests/unit/test_config.py::TestAgentConfigValidation::test_invalid_language_rejected PASSED [ 20%]\r\ntests/unit/test_config.py::TestAgentConfigValidation::test_invalid_log_level_rejected PASSED [ 21%]\r\ntests/unit/test_config.py::TestAgentConfigValidation::test_max_tokens_must_be_positive PASSED [ 22%]\r\ntests/unit/test_config.py::TestAgentConfigValidation::test_max_tokens_upper_bound PASSED [ 23%]\r\ntests/unit/test_config.py::TestAgentConfigValidation::test_temperature_out_of_range PASSED [ 24%]\r\ntests/unit/test_config.py::TestAgentConfigValidation::test_tts_speed_lower_bound PASSED [ 25%]\r\ntests/unit/test_config.py::TestAgentConfigValidation::test_memory_turns_non_negative PASSED [ 26%]\r\ntests/unit/test_config.py::TestAgentConfigValidation::test_port_out_of_range PASSED [ 27%]\r\ntests/unit/test_config.py::TestAgentConfigValidation::test_vad_threshold_out_of_range PASSED [ 27%]\r\ntests/unit/test_config.py::TestAgentConfigValidation::test_min_silence_ms_out_of_range PASSED [ 28%]\r\ntests/unit/test_config.py::TestAgentConfigValidation::test_max_concurrent_sessions_must_be_positive PASSED [ 29%]\r\ntests/unit/test_config.py::TestAgentConfigAcceptsValid::test_all_supported_languages PASSED [ 30%]\r\ntests/unit/test_config.py::TestAgentConfigAcceptsValid::test_zero_memory_turns_allowed PASSED [ 31%]\r\ntests/unit/test_config.py::TestAgentConfigAcceptsValid::test_faster_whisper_backend PASSED [ 32%]\r\ntests/unit/test_config.py::TestAgentConfigAcceptsValid::test_vad_threshold_and_min_silence_valid PASSED [ 33%]\r\ntests/unit/test_config.py::TestLoadConfig::test_returns_agent_config_with_defaults PASSED [ 34%]\r\ntests/unit/test_config.py::TestLoadConfig::test_yaml_file_overrides_default PASSED [ 35%]\r\ntests/unit/test_config.py::TestLoadConfig::test_cli_overrides_yaml PASSED [ 36%]\r\ntests/unit/test_config.py::TestLoadConfig::test_nested_cli_override PASSED [ 36%]\r\ntests/unit/test_config.py::TestLoadConfig::test_env_var_overrides_default PASSED [ 37%]\r\ntests/unit/test_config.py::TestLoadConfig::test_system_prompt_file_loaded PASSED [ 38%]\r\ntests/unit/test_config.py::TestLoadConfig::test_missing_system_prompt_file_falls_back PASSED [ 39%]\r\ntests/unit/test_deployment.py::test_health_endpoint_returns_200 FAILED   [ 40%]\r\ntests/unit/test_deployment.py::test_attach_app_endpoints_directly "
+}

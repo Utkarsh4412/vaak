@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-04T13:55:29.0474362+05:30",
+  "commit": "1b5d208c646532f3e68ad2c653257936bd4ea957",
+  "path": "D:\\Local-Voice-AI-Agent",
+  "remote": "https://github.com/Utkarsh4412/vaak.git",
+  "branch": "main",
+  "initial_status": "clean; tracking origin/main",
+  "last_commits": [
+    "1b5d208 2026-10-19 Merge pull request #13 from Utkarsh4412/complete-remaining-deliverables",
+    "ab95c40 2026-10-19 add benchmarks audit logging and entrypoint tests",
+    "2d5d032 2026-10-16 update changelog version headers for releases",
+    "0583491 2026-10-16 Merge pull request #12 from Utkarsh4412/add-deployment-readiness",
+    "abc776b 2026-10-16 update changelog for deployment readiness"
+  ],
+  "initial_file_count": 23474,
+  "initial_bytes": 1010852831,
+  "initial_free_bytes": {
+    "D": 64871383040,
+    "C": 17762635776
+  },
+  "contents": [
+    "vaak",
+    "tests",
+    "Dockerfile",
+    "docker-compose.yml",
+    ".github/workflows/ci.yml"
+  ],
+  "docs": "ignored by .gitignore line 5; no tracked files",
+  "copy": "D:/porfolio/.qa/interview-prep/sources/vaak-1b5d208c646532f3e68ad2c653257936bd4ea957",
+  "comparison": "No .git in snapshot; all 71 tracked paths match checkout after line-ending normalization. Searched readable D: and current user profile by git config and source entry point.",
+  "hardware": "RTX 3050 Laptop GPU, 4096 MiB, driver 566.07",
+  "dataset": "filesystem inventory",
+  "config": "initial checkout",
+  "models": "not invoked",
+  "compose_config": "docker compose config --quiet succeeded",
+  "ollama": "loopback tags endpoint unavailable; D: Ollama store contains mistral:latest manifest"
+}

@@ -1,0 +1,38 @@
+{
+  "commit": "1b5d208c646532f3e68ad2c653257936bd4ea957",
+  "date": "2026-12-04T13:56:03.003343+05:30",
+  "command": [
+    "docker",
+    "compose",
+    "up",
+    "--no-build",
+    "--pull",
+    "never",
+    "-d"
+  ],
+  "timeout_seconds": 20,
+  "free_bytes": {
+    "C": 19537924096,
+    "D": 64871292928
+  },
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "vram_mib": 4096,
+    "driver": "566.07",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "os": "Windows-11-10.0.26300-SP0"
+  },
+  "versions": {
+    "fastrtc": "0.0.19",
+    "faster-whisper": "1.2.1",
+    "kokoro-onnx": "0.4.7",
+    "ollama": "0.4.7",
+    "pytest": "9.1.1"
+  },
+  "python": "3.12.13 (main, Apr 14 2026, 14:31:26) [MSC v.1944 64 bit (AMD64)]",
+  "config": "repository defaults, offline HF, D: cache, external HTTP proxy disabled via closed loopback port",
+  "model": "configured llama3.2:1b; runtime model versions unverified",
+  "dataset": "startup only",
+  "exit_code": 1,
+  "output": "unable to get image 'ollama/ollama:latest': error during connect: Get \"http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.51/images/ollama/ollama:latest/json\": open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.\n"
+}

@@ -16,6 +16,7 @@ from typing import TYPE_CHECKING
 from uuid import uuid4
 
 from vaak.memory import SummarizingMemory
+from vaak.tracing import TurnTrace
 
 if TYPE_CHECKING:
     from vaak.interfaces import BaseLLM
@@ -63,6 +64,7 @@ class Session:
         )
         self.cancel: threading.Event = threading.Event()
         self.is_speaking: bool = False
+        self.trace: TurnTrace | None = None
 
     @property
     def history(self) -> deque[dict[str, str]]:

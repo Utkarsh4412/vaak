@@ -38,7 +38,7 @@ class OllamaLLM(BaseLLM):
     ) -> None:
         self._model = model
         self._keep_alive = keep_alive
-        self._client = ollama.Client(host=ollama_host)
+        self._client = ollama.Client(host=ollama_host, timeout=60)
 
     # ------------------------------------------------------------------
     # BaseLLM implementation — blocking
@@ -85,7 +85,7 @@ class OllamaLLM(BaseLLM):
                 logger.warning(f"OllamaLLM attempt {attempt + 1}/2 failed: {exc}")
 
         logger.error(f"OllamaLLM failed after 2 attempts: {last_exc}")
-        return "I am having trouble connecting to my local LLM. Please try again later."
+        raise RuntimeError("Local LLM generation failed") from last_exc
 
     # ------------------------------------------------------------------
     # BaseLLM implementation — streaming
@@ -131,7 +131,7 @@ class OllamaLLM(BaseLLM):
             )
         except Exception as exc:
             logger.error(f"OllamaLLM streaming failed: {exc}")
-            yield "I am having trouble connecting to my local LLM. Please try again later."
+            raise RuntimeError("Local LLM streaming failed") from exc
 
     # ------------------------------------------------------------------
     # Warmup
@@ -153,7 +153,6 @@ class OllamaLLM(BaseLLM):
             )
             logger.info(f"OllamaLLM '{self._model}' warm-up complete.")
         except Exception as exc:
-            logger.warning(
-                f"OllamaLLM warm-up failed (Ollama may not be running): {exc}. "
-                "First request will pay model-load latency."
-            )
+            raise RuntimeError(
+                "Ollama warm-up failed. Check the local model and available memory."
+            ) from exc

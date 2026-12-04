@@ -17,10 +17,16 @@ from __future__ import annotations
 import argparse
 import sys
 
-from loguru import logger
+from vaak.runtime import checkpoint, configure_runtime
 
-from vaak.agent import attach_app_endpoints, build_agent
-from vaak.config import load_config
+configure_runtime()
+
+import gradio as gr  # noqa: E402
+import uvicorn  # noqa: E402
+from loguru import logger  # noqa: E402
+
+from vaak.agent import StartupError, build_agent, create_app, prepare_ollama  # noqa: E402
+from vaak.config import load_config  # noqa: E402
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -38,6 +44,11 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Path to YAML config file (default: config.yaml in cwd).",
     )
     p.add_argument("--model", help="Override Ollama model name (e.g. llama3.2:1b).")
+    p.add_argument(
+        "--prepare",
+        action="store_true",
+        help="Start local Ollama when needed and provision the selected model.",
+    )
     p.add_argument(
         "--system-prompt",
         metavar="FILE",
@@ -108,21 +119,37 @@ def main(argv: list[str] | None = None) -> None:
         cli_overrides["log_level"] = args.log_level
 
     config = load_config(config_path=args.config, cli_overrides=cli_overrides)
-    handler = build_agent(config)
-    stream = handler.build_stream()
+    if sys.platform == "win32":
+        checkpoint("native-model-initialization", "before-heavy")
+    try:
+        if args.prepare:
+            prepare_ollama(config)
+        handler = build_agent(config)
+        stream = handler.build_stream()
+    except StartupError as exc:
+        logger.error(str(exc))
+        raise SystemExit(1) from None
+    except Exception:
+        logger.error(
+            "Startup failed. Check the local Ollama service and configured model, "
+            "STT weights, Kokoro weights and voice, and VAD weights in HF_HOME."
+        )
+        raise SystemExit(1) from None
+    finally:
+        if sys.platform == "win32":
+            checkpoint("native-model-initialization", "after-heavy")
 
     if config.phone:
         logger.info("Starting phone interface…")
         stream.fastphone()
     else:
         logger.info(f"Starting web interface on {config.host}:{config.port} …")
-        attach_app_endpoints(stream.ui.app, handler)
-        launch_kwargs: dict = {
-            "share": config.share,
-            "server_name": config.host,
-            "server_port": config.port,
-        }
-        stream.ui.launch(**launch_kwargs)
+        if config.share:
+            stream.ui.launch(share=True, server_name=config.host, server_port=config.port)
+        else:
+            app = create_app(handler, stream)
+            app = gr.mount_gradio_app(app, stream.ui, path="/")
+            uvicorn.run(app, host=config.host, port=config.port, timeout_graceful_shutdown=5)
 
 
 if __name__ == "__main__":

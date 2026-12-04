@@ -1,0 +1,18 @@
+{
+  "OLLAMA_MODELS": "D:/.ollama/models",
+  "HF_HOME": "D:/vaak-data/cache/huggingface",
+  "TORCH_HOME": "D:/vaak-data/cache/torch",
+  "XDG_CACHE_HOME": "D:/vaak-data/cache",
+  "UV_CACHE_DIR": "D:/vaak-data/cache/uv",
+  "UV_PYTHON_INSTALL_DIR": "D:/vaak-data/python",
+  "PIP_CACHE_DIR": "D:/vaak-data/cache/pip",
+  "npm_config_cache": "D:/vaak-data/cache/npm",
+  "GRADIO_TEMP_DIR": "D:/vaak-data/temp/gradio",
+  "TEMP": "D:/vaak-data/temp/process",
+  "TMP": "D:/vaak-data/temp/process",
+  "TMPDIR": "D:/vaak-data/temp/process",
+  "HF_DATASETS_CACHE": "D:/vaak-data/cache/huggingface/datasets",
+  "NUMBA_CACHE_DIR": "D:/vaak-data/cache/numba",
+  "PYTHONPYCACHEPREFIX": "D:/vaak-data/cache/python-bytecode",
+  "NODE_COMPILE_CACHE": "D:/vaak-data/cache/node-compile"
+}

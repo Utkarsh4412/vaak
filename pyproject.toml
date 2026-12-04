@@ -18,6 +18,7 @@ dependencies = [
     "pydantic>=2.0",
     "pyyaml>=6.0",
     "faster-whisper>=1.0.0",
+    "uvicorn>=0.30",
 ]
 
 [project.scripts]
@@ -27,6 +28,7 @@ vaak = "vaak.cli:main"
 packages = ["vaak"]
 
 [dependency-groups]
+benchmark = ["psutil>=7.0", "imageio-ffmpeg>=0.6", "pyarrow>=18.0"]
 dev = [
     "mypy>=1.14",
     "pre-commit>=4.6.2",

@@ -5,8 +5,13 @@ from unittest.mock import MagicMock, patch
 import pytest
 from fastapi.testclient import TestClient
 
-from vaak.agent import VoiceHandler, attach_app_endpoints, create_app
+from vaak.agent import VoiceHandler, attach_app_endpoints, create_app, prepare_ollama
 from vaak.config import AgentConfig
+
+
+@pytest.fixture(autouse=True)
+def local_vad_stub(monkeypatch):
+    monkeypatch.setattr("vaak.agent.LocalVad", MagicMock())
 
 
 class FakeSTT:
@@ -58,6 +63,7 @@ def test_ready_endpoint_success(fake_handler):
 
     mock_resp = MagicMock()
     mock_resp.status = 200
+    mock_resp.read.return_value = b'{"models": [{"name": "llama3.2:1b"}]}'
     mock_resp.__enter__.return_value = mock_resp
     mock_resp.__exit__.return_value = None
 
@@ -76,7 +82,18 @@ def test_ready_endpoint_ollama_unreachable(fake_handler):
         assert response.status_code == 503
         data = response.json()
         assert data["status"] == "not ready"
-        assert "connection refused" in data["error"]
+        assert "Cannot reach Ollama" in data["error"]
+
+
+def test_ready_rejects_missing_model(fake_handler):
+    app = create_app(fake_handler)
+    response = MagicMock()
+    response.__enter__.return_value = response
+    response.read.return_value = b'{"models": []}'
+    with patch("urllib.request.urlopen", return_value=response):
+        result = TestClient(app).get("/ready")
+    assert result.status_code == 503
+    assert "missing" in result.json()["error"]
 
 
 def test_auth_disabled_by_default(fake_handler):
@@ -126,6 +143,21 @@ def test_auth_token_enforcement():
 def test_audit_log_defaults_to_false():
     cfg = AgentConfig()
     assert cfg.audit_log is False
+
+
+def test_active_turn_count_shared_with_template(fake_handler):
+    handler = fake_handler.copy()
+    turn = handler((16000, [0.0] * 1600))
+    next(turn)
+    assert fake_handler.active_turns == handler.active_turns == 1
+    turn.close()
+    assert fake_handler.active_turns == handler.active_turns == 0
+
+
+def test_preparation_reuses_cached_model():
+    with patch("vaak.agent.check_ollama"), patch("vaak.agent.ollama.Client") as client:
+        prepare_ollama(AgentConfig())
+    client.assert_not_called()
 
 
 def test_auth_and_audit_env_overrides(monkeypatch, tmp_path):

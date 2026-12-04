@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-04T14:26:56.325900+05:30",
+  "commit": "7b670ebff4731c0fbb97d417c2e8e3c77c3becb1",
+  "dirty": " M Dockerfile\n M docker-compose.yml\n M tests/unit/test_cli.py\n M tests/unit/test_stt.py\n M vaak/agent.py\n M vaak/cli.py\n M vaak/llm/ollama.py\n M vaak/pipeline.py\n M vaak/session.py\n M vaak/stt/faster_whisper.py\n M vaak/stt/moonshine.py\n M vaak/tts/kokoro.py\n?? .dockerignore\n?? benchmarks/run_latency.py\n?? results/audit-20261204/current-tests.json\n?? results/audit-20261204/current-types.json\n?? results/provision-20261204/\n?? vaak/tracing.py\n",
+  "status": "stopped_by_disk_guard",
+  "free_bytes_observed": {
+    "C": 4057518080,
+    "D": 56211869696
+  },
+  "minimum_bytes": {
+    "C": 5000000000,
+    "D": 10000000000
+  },
+  "dataset": "google/fleurs; English validation and test subset downloaded, Hindi/French pending",
+  "models": "llama3.2:1b and Systran/faster-whisper-small provisioned; see manifests",
+  "hardware": "RTX 3050 Laptop GPU; D: Docker VHDX",
+  "config": "free public downloads authorized; no deletion authorized",
+  "completed_checks": [
+    "native /health returned 200",
+    "native /ready returned 200",
+    "regression suite passed after audio shape and CLI fixes",
+    "Docker image build completed"
+  ],
+  "unverified": [
+    "Docker stack runtime",
+    "real latency benchmark",
+    "language quality",
+    "release gates"
+  ],
+  "background_jobs": "provision completed; Docker image build completed; dataset download exited at disk guard; native service remains running"
+}

@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-04T17:31:20.065131+05:30",
+  "disk_checkpoints": "results/free-space.jsonl",
+  "approved_cache_moves": [
+    "uv",
+    "huggingface",
+    "npm",
+    "pip"
+  ],
+  "all_four_junctions_verified": true,
+  "uv_files_hash_verified": 70306,
+  "duplicate_files": [
+    {
+      "relative_path": "hub\\models--fastrtc--kokoro-onnx\\refs\\main",
+      "bytes": 40,
+      "source_sha256": "515cec95b13f4a7a6de7019950531e42a6eabad4d439dbb3dcf35c9c1accff33",
+      "retained_sha256": "515cec95b13f4a7a6de7019950531e42a6eabad4d439dbb3dcf35c9c1accff33",
+      "identical": true
+    },
+    {
+      "relative_path": "hub\\models--fastrtc--kokoro-onnx\\snapshots\\8d07950c9b6c87ce6809e9bba7bd494336217c2a\\kokoro-v1.0.onnx",
+      "bytes": 325532387,
+      "source_sha256": "7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5",
+      "retained_sha256": "7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5",
+      "identical": true
+    },
+    {
+      "relative_path": "hub\\models--fastrtc--kokoro-onnx\\snapshots\\8d07950c9b6c87ce6809e9bba7bd494336217c2a\\voices-v1.0.bin",
+      "bytes": 28214398,
+      "source_sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+      "retained_sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+      "identical": true
+    },
+    {
+      "relative_path": "hub\\models--freddyaboulton--silero-vad\\refs\\main",
+      "bytes": 40,
+      "source_sha256": "6eca73101585a8cb1cc17550f0e27cdab35e70c87f310342d8a32983f9643ba7",
+      "retained_sha256": "6eca73101585a8cb1cc17550f0e27cdab35e70c87f310342d8a32983f9643ba7",
+      "identical": true
+    },
+    {
+      "relative_path": "hub\\models--freddyaboulton--silero-vad\\snapshots\\f342a2697e1047b05938eac8fef1ad3b8183fb37\\silero_vad.onnx",
+      "bytes": 1807524,
+      "source_sha256": "591f853590d11ddde2f2a54f9e7ccecb2533a8af7716330e8adfa6f3849787a9",
+      "retained_sha256": "591f853590d11ddde2f2a54f9e7ccecb2533a8af7716330e8adfa6f3849787a9",
+      "identical": true
+    },
+    {
+      "relative_path": "hub\\models--UsefulSensors--moonshine\\refs\\main",
+      "bytes": 40,
+      "source_sha256": "ac30fd9694c012f8f2b05bc89000bcd694c5ae7cf8120066fd27c7f903f3bb11",
+      "retained_sha256": "ac30fd9694c012f8f2b05bc89000bcd694c5ae7cf8120066fd27c7f903f3bb11",
+      "identical": true
+    },
+    {
+      "relative_path": "hub\\models--UsefulSensors--moonshine\\snapshots\\48b4e427b587bcf67797a5be706d6ddc4a298149\\onnx\\merged\\base\\float\\decoder_model_merged.onnx",
+      "bytes": 166211345,
+      "source_sha256": "58778763ca8438963190244d6b26572bdca2cedec56a4b91e828f3f2d69ef3c5",
+      "retained_sha256": "58778763ca8438963190244d6b26572bdca2cedec56a4b91e828f3f2d69ef3c5",
+      "identical": true
+    },
+    {
+      "relative_path": "hub\\models--UsefulSensors--moonshine\\snapshots\\48b4e427b587bcf67797a5be706d6ddc4a298149\\onnx\\merged\\base\\float\\encoder_model.onnx",
+      "bytes": 80818781,
+      "source_sha256": "153e128e7abd64a74ee47f2c3f585c3171c4d46cbb368b032827934c4e01e779",
+      "retained_sha256": "153e128e7abd64a74ee47f2c3f585c3171c4d46cbb368b032827934c4e01e779",
+      "identical": true
+    }
+  ],
+  "docker_verification": {
+    "image_identities_unchanged": true,
+    "volume_names_unchanged": true,
+    "images_before": 8,
+    "images_after": 8,
+    "volumes_before": 4,
+    "volumes_after": 4
+  },
+  "ollama_verification": {
+    "initial_check": "TimeoutError",
+    "recovery_identities_unchanged": true,
+    "models": [
+      {
+        "name": "llama3.2:1b",
+        "digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878"
+      },
+      {
+        "name": "mistral:latest",
+        "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf"
+      }
+    ]
+  },
+  "swap_path": "D:/vaak-data/wsl/swap.vhdx",
+  "latest_free_bytes": {
+    "C": 22368358400,
+    "D": 51924762624
+  },
+  "protected_locations": "No direct migration or removal of app state, desktop runtimes, Ubuntu VHDX, older Docker VHDX or Docker configuration. No prune command run.",
+  "private_inventory": "Detailed machine inventory remains in the local results/storage-20261204 directory."
+}

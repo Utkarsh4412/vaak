@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-04T14:06:23.602773+05:30",
+  "commit": "1b5d208c646532f3e68ad2c653257936bd4ea957",
+  "dirty": " M .github/workflows/ci.yml\n M .gitignore\n?? .env.example\n?? results/\n?? tests/conftest.py\n",
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-m",
+    "ruff",
+    "check",
+    "."
+  ],
+  "free_bytes": {
+    "C": 19043147776,
+    "D": 64272809984
+  },
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "gpu": "RTX 3050 Laptop GPU 4096 MiB"
+  },
+  "versions": {
+    "fastrtc": "0.0.19",
+    "kokoro-onnx": "0.4.7",
+    "ollama": "0.4.7",
+    "pytest": "9.1.1"
+  },
+  "models": "cached Moonshine, Kokoro, Silero; LLM depends on command",
+  "dataset": "repository tests or startup",
+  "config": "repository defaults; offline HF on D:",
+  "exit_code": 0,
+  "output": "All checks passed!\n"
+}

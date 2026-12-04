@@ -1,0 +1,5 @@
+{
+  "exit_code": 1,
+  "output": "vaak\\stt\\moonshine.py:34:26: B009 [*] Do not call `getattr` with a constant attribute value. It is not any safer than normal property access.\n   |\n32 |         self.model_info = {\n33 |             \"model\": \"UsefulSensors/moonshine/onnx/merged/base/float\",\n34 |             \"providers\": getattr(self._model, \"model\").encoder.get_providers(),\n   |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ B009\n35 |         }\n36 |         logger.info(\"Moonshine STT model loaded.\")\n   |\n   = help: Replace `getattr` with attribute access\n\nFound 1 error.\n[*] 1 fixable with the `--fix` option.\n",
+  "commit": "26a7fa93e728c1e557a5e50fba56f384299319c8"
+}

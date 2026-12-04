@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-04T17:28:38.393530+05:30",
+  "commit": "7b670ebff4731c0fbb97d417c2e8e3c77c3becb1",
+  "dirty": " M Dockerfile\n M benchmarks/bench_concurrent.py\n M benchmarks/bench_pipeline.py\n M benchmarks/generate_fixtures.py\n M docker-compose.yml\n M pyproject.toml\n M scripts/run.ps1\n M tests/unit/test_cli.py\n M tests/unit/test_deployment.py\n M tests/unit/test_stt.py\n M uv.lock\n M vaak/agent.py\n M vaak/cli.py\n M vaak/llm/ollama.py\n M vaak/pipeline.py\n M vaak/session.py\n M vaak/stt/faster_whisper.py\n M vaak/stt/moonshine.py\n M vaak/tts/kokoro.py\n?? .dockerignore\n?? benchmarks/run_latency.py\n?? results/audit-20261204/current-tests.json\n?? results/audit-20261204/current-types.json\n?? results/free-space.jsonl\n?? results/provision-20261204/\n?? results/storage-20261204/\n?? results/verification/\n?? scripts/benchmark.ps1\n?? scripts/compose.ps1\n?? scripts/environment.ps1\n?? vaak/runtime.py\n?? vaak/runtime_paths.json\n?? vaak/tracing.py\n",
+  "command": [
+    "D:\\Local-Voice-AI-Agent\\.venv\\Scripts\\python.exe",
+    "-m",
+    "ruff",
+    "check",
+    "."
+  ],
+  "config": "project bootstrap, D: caches and temp",
+  "dataset": "repository tests and static checks",
+  "models": "test doubles; no inference",
+  "hardware": "Windows RTX 3050 Laptop GPU target",
+  "exit_code": 0,
+  "output": "All checks passed!\n"
+}

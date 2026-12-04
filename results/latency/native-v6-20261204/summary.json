@@ -1,0 +1,54 @@
+{
+  "attempted": 9,
+  "successful": 9,
+  "failed": 0,
+  "p50_ms": 4624.3929,
+  "p95_ms": 5700.99958,
+  "min_ms": 4388.746,
+  "max_ms": 5714.7597,
+  "outcomes": {
+    "audio_received": 9
+  },
+  "stages": {
+    "context_ms": {
+      "n": 9,
+      "p50_ms": 0.9786,
+      "p95_ms": 1.79244
+    },
+    "endpoint_to_stt_ms": {
+      "n": 9,
+      "p50_ms": 15.7138,
+      "p95_ms": 28.89148
+    },
+    "endpointing_and_transport_ms": {
+      "n": 9,
+      "p50_ms": 529.7826999999997,
+      "p95_ms": 1045.3906600000005
+    },
+    "first_sentence_ms": {
+      "n": 9,
+      "p50_ms": 174.7244,
+      "p95_ms": 252.28148000000002
+    },
+    "llm_first_token_ms": {
+      "n": 9,
+      "p50_ms": 2358.9407,
+      "p95_ms": 2399.69904
+    },
+    "outbound_handoff_ms": {
+      "n": 9,
+      "p50_ms": 3.747,
+      "p95_ms": 5.1447199999999995
+    },
+    "stt_ms": {
+      "n": 9,
+      "p50_ms": 326.361,
+      "p95_ms": 872.8714200000001
+    },
+    "tts_first_chunk_ms": {
+      "n": 9,
+      "p50_ms": 1292.8968,
+      "p95_ms": 1686.03794
+    }
+  }
+}

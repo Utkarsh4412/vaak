@@ -1,0 +1,34 @@
+{
+  "commit": "1b5d208c646532f3e68ad2c653257936bd4ea957",
+  "date": "2026-12-04T13:55:57.125862+05:30",
+  "command": [
+    "D:\\Local-Voice-AI-Agent\\.venv\\Scripts\\python.exe",
+    "-m",
+    "vaak.cli"
+  ],
+  "timeout_seconds": 35,
+  "free_bytes": {
+    "C": 19537903616,
+    "D": 64871301120
+  },
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "vram_mib": 4096,
+    "driver": "566.07",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "os": "Windows-11-10.0.26300-SP0"
+  },
+  "versions": {
+    "fastrtc": "0.0.19",
+    "faster-whisper": "1.2.1",
+    "kokoro-onnx": "0.4.7",
+    "ollama": "0.4.7",
+    "pytest": "9.1.1"
+  },
+  "python": "3.12.13 (main, Apr 14 2026, 14:31:26) [MSC v.1944 64 bit (AMD64)]",
+  "config": "repository defaults, offline HF, D: cache, external HTTP proxy disabled via closed loopback port",
+  "model": "configured llama3.2:1b; runtime model versions unverified",
+  "dataset": "startup only",
+  "exit_code": 1,
+  "output": "D:\\Local-Voice-AI-Agent\\.venv\\Lib\\site-packages\\pydub\\utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work\r\n  warn(\"Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work\", RuntimeWarning)\r\n\u001b[32m2026-12-04 13:56:02.644\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.agent\u001b[0m:\u001b[36mbuild_agent\u001b[0m:\u001b[36m249\u001b[0m - \u001b[1mBuilding vaak agent\ufffd\u001b[0m\r\n\u001b[32m2026-12-04 13:56:02.644\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mvaak.stt.moonshine\u001b[0m:\u001b[36m__init__\u001b[0m:\u001b[36m30\u001b[0m - \u001b[1mLoading Moonshine STT model\ufffd\u001b[0m\r\nTraceback (most recent call last):\r\n  File \"D:\\Local-Voice-AI-Agent\\.venv\\Lib\\site-packages\\huggingface_hub\\file_download.py\", line 1484, in _get_metadata_or_catch_error\r\n    metadata = get_hf_file_metadata(\r\n               ^^^^^^^^^^^^^^^^^^^^^\r\n  File \"D:\\Local-Voice-AI-Agent\\.venv\\Lib\\site-packages\\huggingface_hub\\utils\\_validators.py\", line 114, in _inner_fn\r\n    return fn(*args, **kwargs)\r\n           ^^^^^^^^^^^^^^^^^^^\r\n  File \"D:\\Local-Voice-AI-Agent\\.venv\\Lib\\site-packages\\huggingface_hub\\file_download.py\", line 1401, in get_hf_file_metadata\r\n    r = _request_wrapper(\r\n        ^^^^^^^^^^^^^^^^^\r\n  File \"D:\\Local-Voice-AI-Agent\\.venv\\Lib\\site-packages\\huggingface_hub\\file_download.py\", line 285, in _request_wrapper\r\n    response = _request_wrapper(\r\n               ^^^^^^^^^^^^^^^^^\r\n  File \"D:\\Local-Voice-AI-Agent\\.venv\\Lib\\site-packages\\huggingface_hub\\file_download.py\", line 308, in _request_wrapper\r\n    response = get_session().request(method=method, url=url, **params)\r\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"D:\\Local-Voice-AI-Agent\\.venv\\Lib\\site-packages\\requests\\sessions.py\", line 589, in request\r\n    resp = self.send(prep, **send_kwargs)\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"D:\\Local-Voice-AI-Agent\\.venv\\Lib\\site-packages\\requests\\sessions.py\", line 703, in send\r\n    r = adapter.send(request, **kwargs)\r\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"D:\\Local-Voice-AI-Agent\\.venv\\Lib\\site-packages\\huggingface_hub\\utils\\_http.py\", line 107, in send\r\n    raise OfflineModeIsEnabled(\r\nhuggingface_hub.errors.OfflineModeIsEnabled: Cannot reach https://huggingface.co/UsefulSensors/moonshine/resolve/main/onnx/merged/base/float/encoder_model.onnx: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.\r\n\r\nThe above exception was the direct cause of the following exception:\r\n\r\nTraceback (most recent call last):\r\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\r\n  File \"<frozen runpy>\", line 88, in _run_code\r\n  File \"D:\\Local-Voice-AI-Agent\\vaak\\cli.py\", line 129, in <module>\r\n    main()\r\n  File \"D:\\Local-Voice-AI-Agent\\vaak\\cli.py\", line 111, in main\r\n    handler = build_agent(config)\r\n              ^^^^^^^^^^^^^^^^^^^\r\n  File \"D:\\Local-Voice-AI-Agent\\vaak\\agent.py\", line 269, in build_agent\r\n    stt = MoonshineSTT()\r\n          ^^^^^^^^^^^^^^\r\n  File \"D:\\Local-Voice-AI-Agent\\vaak\\stt\\moonshine.py\", line 31, in __init__\r\n    self._model = _get_fastrtc_stt()\r\n                  ^^^^^^^^^^^^^^^^^^\r\n  File \"D:\\Local-Voice-AI-Agent\\.venv\\Lib\\site-packages\\fastrtc\\speech_to_text\\stt_.py\", line 54, in get_stt_model\r\n    m = MoonshineSTT(model)\r\n        ^^^^^^^^^^^^^^^^^^^\r\n  File \"D:\\Local-Voice-AI-Agent\\.venv\\Lib\\site-packages\\fastrtc\\speech_to_text\\stt_.py\", line 30, in __init__\r\n    self.model = MoonshineOnnxModel(model_name=model)\r\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"D:\\Local-Voice-AI-Agent\\.venv\\Lib\\site-packages\\moonshine_onnx\\model.py\", line 23, in __init__\r\n    encoder, decoder = self._load_weights_from_hf_hub(\r\n    ^^^^^^^^^^^^^^^^\r\n  File \"D:\\Local-Voice-AI-Agent\\.venv\\Lib\\site-packages\\moonshine_onnx\\model.py\", line 10, in <genexpr>\r\n    hf_hub_download(repo, f\"{x}.onnx\", subfolder=subfolder)\r\n  File \"D:\\Local-Voice-AI-Agent\\.venv\\Lib\\site-packages\\huggingface_hub\\utils\\_validators.py\", line 114, in _inner_fn\r\n    return fn(*args, **kwargs)\r\n           ^^^^^^^^^^^^^^^^^^^\r\n  File \"D:\\Local-Voice-AI-Agent\\.venv\\Lib\\site-packages\\huggingface_hub\\file_download.py\", line 961, in hf_hub_download\r\n    return _hf_hub_download_to_cache_dir(\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"D:\\Local-Voice-AI-Agent\\.venv\\Lib\\site-packages\\huggingface_hub\\file_download.py\", line 1068, in _hf_hub_download_to_cache_dir\r\n    _raise_on_head_call_error(head_call_error, force_download, local_files_only)\r\n  File \"D:\\Local-Voice-AI-Agent\\.venv\\Lib\\site-packages\\huggingface_hub\\file_download.py\", line 1599, in _raise_on_head_call_error\r\n    raise LocalEntryNotFoundError(\r\nhuggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the file on the Hub and we cannot find the requested files in the local cache. Please check your connection and try again or make sure your Internet connection is on.\r\n"
+}

@@ -1,3 +1,4 @@
+# ruff: noqa: E402
 """benchmarks/generate_fixtures.py — Generate benchmark WAV audio fixtures.
 
 Generates 15 16kHz mono 16-bit WAV files (5 per language for en, hi, hi_en)
@@ -8,6 +9,10 @@ from __future__ import annotations
 
 import wave
 from pathlib import Path
+
+from vaak.runtime import checkpoint, configure_runtime
+
+configure_runtime()
 
 import numpy as np
 
@@ -84,4 +89,8 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    checkpoint("generate_fixtures", "before-heavy")
+    try:
+        main()
+    finally:
+        checkpoint("generate_fixtures", "after-heavy")

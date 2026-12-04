@@ -21,6 +21,7 @@ import time
 from collections.abc import Callable, Generator, Iterable
 from pathlib import Path
 
+import numpy as np
 from loguru import logger
 
 from vaak.interfaces import BaseLLM, BaseSTT, BaseTTS
@@ -132,6 +133,7 @@ class Pipeline:
             PCM chunks suitable for passing to FastRTC's reply mechanism.
         """
         log = logger.bind(session_id=session.id, language=session.language)
+        trace = session.trace
         session.reset_cancel()
         session.is_speaking = False
 
@@ -154,6 +156,17 @@ class Pipeline:
                 # Stage 1: STT
                 # ----------------------------------------------------------
                 with StageTimer() as t_stt:
+                    if trace:
+                        samples = np.asarray(audio[1])
+                        trace.mark(
+                            "stt_start",
+                            sample_rate=audio[0],
+                            shape=list(samples.shape),
+                            dtype=str(samples.dtype),
+                            peak=float(np.max(np.abs(samples.astype(np.float64))))
+                            if samples.size
+                            else 0,
+                        )
                     try:
                         user_text = self._stt.transcribe(audio, language=session.language)
                     except TypeError:
@@ -162,6 +175,8 @@ class Pipeline:
                         log.error(f"STT error: {exc}")
                         user_text = ""
                 stt_ms = t_stt.elapsed_ms
+                if trace:
+                    trace.mark("stt_final")
                 log.debug(f"STT transcript: {user_text!r}")
                 u_len = len(user_text)
                 log.info(f"STT {stt_ms:.0f} ms | chars={u_len}")
@@ -174,6 +189,8 @@ class Pipeline:
                 context.append({"role": "user", "content": user_text})
 
                 if not self._streaming:
+                    if trace:
+                        trace.mark("llm_start")
                     # ------------------------------------------------------
                     # Non-streaming (blocking) pipeline: Stage 2 LLM
                     # ------------------------------------------------------
@@ -190,6 +207,8 @@ class Pipeline:
                             reply_text = self._llm_error_reply
                             llm_failed = True
                     llm_total_ms = t_llm.elapsed_ms
+                    if trace:
+                        trace.mark("llm_first_token")
                     llm_first_ms = llm_total_ms
                     r_len = len(reply_text)
                     if not llm_failed:
@@ -211,11 +230,15 @@ class Pipeline:
                     first_chunk = True
 
                     with StageTimer() as t_tts:
+                        if trace:
+                            trace.mark("tts_start")
                         try:
                             for chunk in self._tts.synthesize(
                                 reply_text, language=session.language
                             ):
                                 if first_chunk:
+                                    if trace:
+                                        trace.mark("first_tts_chunk")
                                     tts_first_ms = t_tts.elapsed_ms
                                     first_audio_ms = t_e2e.elapsed_ms
                                     first_chunk = False
@@ -226,7 +249,7 @@ class Pipeline:
                                     break
                                 yield chunk
                             else:
-                                completed = True
+                                completed = not first_chunk
                         except Exception as exc:
                             log.error(f"TTS error: {exc}")
                         finally:
@@ -240,6 +263,8 @@ class Pipeline:
                     def safe_tokens() -> Generator[str, None, None]:
                         nonlocal llm_failed, llm_first_ms, llm_total_ms, cancelled
                         t0 = time.perf_counter()
+                        if trace:
+                            trace.mark("llm_start")
                         first_tok = True
                         try:
                             stream: Iterable[str]
@@ -266,6 +291,8 @@ class Pipeline:
                                     cancelled = True
                                     break
                                 if first_tok:
+                                    if trace:
+                                        trace.mark("llm_first_token")
                                     llm_first_ms = (time.perf_counter() - t0) * 1000.0
                                     first_tok = False
                                 yield token
@@ -296,10 +323,14 @@ class Pipeline:
                                     cancelled = True
                                     break
 
+                                if trace:
+                                    trace.mark("tts_start")
                                 for chunk in self._tts.synthesize(
                                     sentence, language=session.language
                                 ):
                                     if first_tts_chunk:
+                                        if trace:
+                                            trace.mark("first_tts_chunk")
                                         tts_first_ms = t_tts.elapsed_ms
                                         first_audio_ms = t_e2e.elapsed_ms
                                         first_tts_chunk = False
@@ -317,7 +348,7 @@ class Pipeline:
                                 cancelled = True
 
                             if not cancelled:
-                                completed = True
+                                completed = not first_tts_chunk
 
                         except Exception as exc:
                             log.error(f"TTS error: {exc}")
@@ -350,6 +381,12 @@ class Pipeline:
                         log.debug("Turn cancelled; history NOT updated.")
 
         finally:
+            if trace:
+                trace.mark(
+                    "turn_completed"
+                    if completed and not llm_failed and not cancelled
+                    else "turn_failed_or_cancelled"
+                )
             if t_tts is not None:
                 tts_total_ms = t_tts.elapsed_ms
 

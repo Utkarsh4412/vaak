@@ -1,0 +1,350 @@
+{
+  "date": "2026-12-04T13:40:19.057630+00:00",
+  "commit": "207d66063cb86fa4aa1b209af7e00736bf2475bc",
+  "dirty": " M results/free-space.jsonl\n?? results/audit-20261204/current-tests.json\n?? results/audit-20261204/current-types.json\n?? results/latency/\n?? results/provision-20261204/\n?? results/verification/audio-path-diagnosis.json\n?? results/verification/docker-build.json\n?? results/verification/format-after-relocation.json\n?? results/verification/lint-after-relocation.json\n?? results/verification/lint-protocol-access-failure.json\n?? results/verification/memory-during-startup.json\n?? results/verification/native-entrypoint.json\n?? results/verification/prefix-audio-diagnosis.json\n?? results/verification/tests-after-relocation.json\n?? results/verification/types-after-relocation.json\n?? results/verification/types-fixed-after-relocation.json\n?? results/verification/types-fixed-after-relocation.txt\n?? results/verification/vad-prefix-diagnosis.json\n?? results/verification/vad-v6-diagnosis.json\n",
+  "config": {
+    "url": "http://127.0.0.1:7860",
+    "ollama_url": "http://127.0.0.1:11434",
+    "dataset": "docs/runtime/datasets/fleurs/en_us.json",
+    "output": "results/latency/native-v6-20261204",
+    "audio_dir": "docs/runtime/latency/native-v6",
+    "repeats": 3,
+    "clips": 3,
+    "timeout": 40.0
+  },
+  "agent_config": {
+    "language": "en",
+    "llm_error_reply": "I'm having trouble thinking right now. Please try again later.",
+    "stt": {
+      "backend": "moonshine",
+      "faster_whisper_model": "small",
+      "faster_whisper_compute_type": "int8"
+    },
+    "llm": {
+      "model": "llama3.2:1b",
+      "max_tokens": 60,
+      "temperature": 0.0,
+      "top_p": 0.9,
+      "keep_alive": "10m",
+      "ollama_host": "http://localhost:11434"
+    },
+    "tts": {
+      "voice": null,
+      "speed": 1.0,
+      "skip_voice_check": false
+    },
+    "memory": {
+      "memory_turns": 4,
+      "summarize_threshold": 6
+    },
+    "host": "127.0.0.1",
+    "port": 7860,
+    "share": false,
+    "phone": false,
+    "log_level": "INFO",
+    "vad_threshold": 0.5,
+    "min_silence_ms": 500,
+    "max_concurrent_sessions": 4,
+    "audit_log": false,
+    "runtime": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "monotonic_clock": "QueryPerformanceCounter()"
+    },
+    "model_info": {
+      "stt": {
+        "model": "UsefulSensors/moonshine/onnx/merged/base/float",
+        "providers": [
+          "CPUExecutionProvider"
+        ]
+      },
+      "tts": {
+        "model_file": "kokoro-v1.0.onnx",
+        "providers": [
+          "CPUExecutionProvider"
+        ]
+      },
+      "vad": {
+        "model": "Silero v6 bundled with faster-whisper",
+        "package_version": "1.2.1",
+        "sha256": "4cbf549b8326f60f80f2536d9eefeb450a9abe83365a098031c89719f1be17d2"
+      }
+    }
+  },
+  "versions": {
+    "fastrtc": "0.0.19",
+    "ollama": "0.4.7",
+    "kokoro-onnx": "0.4.7",
+    "faster-whisper": "1.2.1",
+    "numpy": "2.1.3",
+    "websockets": "15.0.1"
+  },
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "ram_bytes": 16539545600,
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096 MiB, 566.07"
+  },
+  "models": {
+    "models": [
+      {
+        "name": "llama3.2:1b",
+        "model": "llama3.2:1b",
+        "modified_at": "2026-12-04T18:48:04.2082057+05:30",
+        "size": 1321099189,
+        "digest": "728ac54eed40c4c447b407828c1f1c633033657245fe8fd42931efc7eab30743",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "llama",
+          "families": [
+            "llama"
+          ],
+          "parameter_size": "1.2B",
+          "quantization_level": "Q8_0"
+        }
+      },
+      {
+        "name": "mistral:latest",
+        "model": "mistral:latest",
+        "modified_at": "2026-01-03T16:19:01.8649595+05:30",
+        "size": 4372824384,
+        "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "llama",
+          "families": [
+            "llama"
+          ],
+          "parameter_size": "7.2B",
+          "quantization_level": "Q4_K_M"
+        }
+      }
+    ]
+  },
+  "hf_revisions": {
+    "models--BAAI--bge-small-en-v1.5": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "models--fastrtc--kokoro-onnx": "8d07950c9b6c87ce6809e9bba7bd494336217c2a",
+    "models--freddyaboulton--silero-vad": "f342a2697e1047b05938eac8fef1ad3b8183fb37",
+    "models--Systran--faster-whisper-small": "536b0662742c02347bc0e980a01041f333bce120",
+    "models--UsefulSensors--moonshine": "48b4e427b587bcf67797a5be706d6ddc4a298149"
+  },
+  "model_placement": {
+    "models": [
+      {
+        "name": "llama3.2:1b",
+        "model": "llama3.2:1b",
+        "size": 1741072384,
+        "digest": "728ac54eed40c4c447b407828c1f1c633033657245fe8fd42931efc7eab30743",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "llama",
+          "families": [
+            "llama"
+          ],
+          "parameter_size": "1.2B",
+          "quantization_level": "Q8_0"
+        },
+        "expires_at": "2026-12-04T19:19:05.4719901+05:30",
+        "size_vram": 1741072384,
+        "context_length": 4096
+      }
+    ]
+  },
+  "dataset": {
+    "dataset": "google/fleurs",
+    "revision": "168de341b3db6859a9bac1c50a2ef5e3b47647e0",
+    "license": "CC-BY-4.0",
+    "source": "https://huggingface.co/datasets/google/fleurs",
+    "date": "2026-12-04T14:25:45.728644+05:30",
+    "selection": "first rows in dataset order, validation for development and test held for evaluation",
+    "clips": [
+      {
+        "file": "en_us-validation-0.wav",
+        "sha256": "048169439c0328b758349af74aeb54a82a7a476e309709eb791dced06db25d48",
+        "id": 1548,
+        "row_index": 0,
+        "split": "validation",
+        "config": "en_us",
+        "reference": "when you call someone who is thousands of miles away you are using a satellite",
+        "raw_reference": "When you call someone who is thousands of miles away, you are using a satellite.",
+        "num_samples": 104640,
+        "gender": 0
+      },
+      {
+        "file": "en_us-validation-1.wav",
+        "sha256": "5fefdcd12d4c136762cc7841b084126fc60c6d6410f983cc9f82b6cfc45737a2",
+        "id": 1620,
+        "row_index": 1,
+        "split": "validation",
+        "config": "en_us",
+        "reference": "now widely available throughout the archipelago javanese cuisine features an array of simply seasoned dishes the predominant flavorings the javanese favor being peanuts chillies sugar especially javanese coconut sugar and various aromatic spices",
+        "raw_reference": "Now widely available throughout the archipelago, Javanese cuisine features an array of simply seasoned dishes, the predominant flavorings the Javanese favor being peanuts, chillies, sugar (especially Javanese coconut sugar) and various aromatic spices.",
+        "num_samples": 262080,
+        "gender": 1
+      },
+      {
+        "file": "en_us-validation-2.wav",
+        "sha256": "e5664ae10a6273fbe0009068e512f4c416cccbeff19d3d2d11e5fb8d72d03fb7",
+        "id": 1510,
+        "row_index": 2,
+        "split": "validation",
+        "config": "en_us",
+        "reference": "the u.n. also hopes to finalize a fund to help countries affected by global warming to cope with the impacts",
+        "raw_reference": "The U.N. also hopes to finalize a fund to help countries affected by global warming to cope with the impacts.",
+        "num_samples": 126720,
+        "gender": 0
+      },
+      {
+        "file": "en_us-validation-3.wav",
+        "sha256": "7172cc6e8a7b006a8175c57df13bb69db0c6249dc09d7b015c98722d5af9734c",
+        "id": 1578,
+        "row_index": 3,
+        "split": "validation",
+        "config": "en_us",
+        "reference": "then lakkha singh took the lead in singing the bhajans",
+        "raw_reference": "Then, Lakkha Singh took the lead in singing the bhajans.",
+        "num_samples": 66240,
+        "gender": 1
+      },
+      {
+        "file": "en_us-validation-4.wav",
+        "sha256": "a7bd6d6d116c534c0d18bfe6eacd83a5616e3024f64c68b878fd6334755e245a",
+        "id": 1652,
+        "row_index": 4,
+        "split": "validation",
+        "config": "en_us",
+        "reference": "the major religion in moldova is orthodox christian",
+        "raw_reference": "The major religion in Moldova is Orthodox Christian.",
+        "num_samples": 78720,
+        "gender": 1
+      },
+      {
+        "file": "en_us-test-0.wav",
+        "sha256": "33aca50159ec2e3cbcc894eb26faa916d6badb1b49fb75994973561540a7f012",
+        "id": 1904,
+        "row_index": 0,
+        "split": "test",
+        "config": "en_us",
+        "reference": "however due to the slow communication channels styles in the west could lag behind by 25 to 30 year",
+        "raw_reference": "However, due to the slow communication channels, styles in the west could lag behind by 25 to 30 year.",
+        "num_samples": 168960,
+        "gender": 0
+      },
+      {
+        "file": "en_us-test-1.wav",
+        "sha256": "7603cae3294309ef70d234180cefccc3b13865ee525262228a636069b9b62841",
+        "id": 1675,
+        "row_index": 1,
+        "split": "test",
+        "config": "en_us",
+        "reference": "all nouns alongside the word sie for you always begin with a capital letter even in the middle of a sentence",
+        "raw_reference": "All nouns, alongside the word Sie for you, always begin with a capital letter, even in the middle of a sentence.",
+        "num_samples": 140160,
+        "gender": 0
+      },
+      {
+        "file": "en_us-test-2.wav",
+        "sha256": "260bdd1a15e1d35bcc5d91667516ca3bc659285e10f94872182715bcd7880398",
+        "id": 1950,
+        "row_index": 2,
+        "split": "test",
+        "config": "en_us",
+        "reference": "to the north and within easy reach is the romantic and fascinating town of sintra and which was made famous to foreigners after a glowing account of its splendours recorded by lord byron",
+        "raw_reference": "To the north and within easy reach is the romantic and fascinating town of Sintra and which was made famous to foreigners after a glowing account of its splendours recorded by Lord Byron.",
+        "num_samples": 183360,
+        "gender": 1
+      },
+      {
+        "file": "en_us-test-3.wav",
+        "sha256": "b174be7730f0aab6a26762130b66f2125392b50550645727bd057d8479fb6219",
+        "id": 1728,
+        "row_index": 3,
+        "split": "test",
+        "config": "en_us",
+        "reference": "the cabbage juice changes color depending on how acidic or basic alkaline the chemical is",
+        "raw_reference": "The cabbage juice changes color depending on how acidic or basic (alkaline) the chemical is.",
+        "num_samples": 92160,
+        "gender": 1
+      },
+      {
+        "file": "en_us-test-4.wav",
+        "sha256": "bfa2f3fb72a05cbcb7c0000a460435f2d0eedca7c5cc90f01aacc89127df7f63",
+        "id": 1972,
+        "row_index": 4,
+        "split": "test",
+        "config": "en_us",
+        "reference": "many people don't think about them as dinosaurs because they have feathers and can fly",
+        "raw_reference": "Many people don't think about them as dinosaurs because they have feathers and can fly.",
+        "num_samples": 69120,
+        "gender": 1
+      },
+      {
+        "file": "en_us-test-5.wav",
+        "sha256": "3802ffc3e69c66e0d2e66652015bff0c6b1b8498bfb8670623eb4e34bc9e008d",
+        "id": 1938,
+        "row_index": 5,
+        "split": "test",
+        "config": "en_us",
+        "reference": "the hospital has followed protocol for infection control including separating the patient from others to prevent possible infection of others",
+        "raw_reference": "The hospital has followed protocol for infection control, including separating the patient from others to prevent possible infection of others.",
+        "num_samples": 182720,
+        "gender": 0
+      },
+      {
+        "file": "en_us-test-6.wav",
+        "sha256": "6b3081a29a5bb6fc6434e8525690edc26b23844841e119c916183f4ba1863372",
+        "id": 1876,
+        "row_index": 6,
+        "split": "test",
+        "config": "en_us",
+        "reference": "the northern marianas emergency management office said that there were no damages reported in the nation",
+        "raw_reference": "The Northern Marianas emergency management office said that there were no damages reported in the nation.",
+        "num_samples": 172800,
+        "gender": 1
+      },
+      {
+        "file": "en_us-test-7.wav",
+        "sha256": "14c9f40d7087ed487823917a9bc1838a037d78d315a694f7ace632651c612a61",
+        "id": 1914,
+        "row_index": 7,
+        "split": "test",
+        "config": "en_us",
+        "reference": "twentieth century research has shown that there are two pools of genetic variation hidden and expressed",
+        "raw_reference": "Twentieth century research has shown that there are two pools of genetic variation: hidden and expressed.",
+        "num_samples": 111360,
+        "gender": 1
+      },
+      {
+        "file": "en_us-test-8.wav",
+        "sha256": "8152d901627ad1bb88fee68b1f3adb706e33d2292bca02ef4d92465e2db4c84f",
+        "id": 1846,
+        "row_index": 8,
+        "split": "test",
+        "config": "en_us",
+        "reference": "the aspect ratio of this format dividing by twelve to obtain the simplest whole-number ratio is therefore said to be 3:2",
+        "raw_reference": "The aspect ratio of this format (dividing by twelve to obtain the simplest whole-number ratio) is therefore said to be 3:2.",
+        "num_samples": 176640,
+        "gender": 0
+      },
+      {
+        "file": "en_us-test-9.wav",
+        "sha256": "9514bffb9e0bd3397f2cf90041eff51b87e68293335f7ff904515a19f8d416e3",
+        "id": 1806,
+        "row_index": 9,
+        "split": "test",
+        "config": "en_us",
+        "reference": "as light pollution in their heyday was not the kind of problem it is today they are usually located in cities or at campuses easier to reach than those built in modern times",
+        "raw_reference": "As light pollution in their heyday was not the kind of problem it is today, they are usually located in cities or at campuses, easier to reach than those built in modern times.",
+        "num_samples": 158400,
+        "gender": 1
+      }
+    ]
+  },
+  "boundary": "end of last Silero speech segment, padding disabled; outbound audio payload received by loopback WebSocket client",
+  "free_bytes": {
+    "C": 21070995456,
+    "D": 50485669888
+  }
+}

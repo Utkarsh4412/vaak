@@ -1,0 +1,10 @@
+{
+  "attempted": 1,
+  "successful": 0,
+  "failed": 1,
+  "p50_ms": null,
+  "p95_ms": null,
+  "min_ms": null,
+  "max_ms": null,
+  "stages": {}
+}
