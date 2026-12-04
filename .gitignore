@@ -51,3 +51,6 @@ test_*.wav
 # OS artifacts
 Thumbs.db
 .DS_Store
+
+# Detailed machine inventories include unrelated application and project names.
+results/storage-20261204/

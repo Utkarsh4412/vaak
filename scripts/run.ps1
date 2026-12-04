@@ -1,23 +1,19 @@
 param([Parameter(ValueFromRemainingArguments=$true)][string[]]$AgentArgs)
 $ErrorActionPreference = 'Stop'
 Set-Location (Split-Path $PSScriptRoot -Parent)
-foreach ($letter in 'C', 'D') {
-    $minimum = if ($letter -eq 'C') { 5GB } else { 10GB }
-    if ([IO.DriveInfo]::new($letter).AvailableFreeSpace -lt $minimum) {
-        throw "Disk guard reached on $letter. Free space is required before startup."
+. "$PSScriptRoot/environment.ps1"
+if (Test-Path -LiteralPath '.venv/Scripts/python.exe') {
+    & '.venv/Scripts/python.exe' -m vaak.runtime native-setup before-heavy
+} else {
+    if ([IO.DriveInfo]::new('C').AvailableFreeSpace -lt 5000000000 -or [IO.DriveInfo]::new('D').AvailableFreeSpace -lt 10000000000) {
+        throw 'Disk guard reached'
     }
 }
-$runtime = Join-Path (Get-Location) 'docs/runtime'
-foreach ($name in 'hf', 'cache', 'temp') {
-    New-Item -ItemType Directory -Force (Join-Path $runtime $name) | Out-Null
+uv sync --frozen
+$setupExit = $LASTEXITCODE
+if (Test-Path -LiteralPath '.venv/Scripts/python.exe') {
+    & '.venv/Scripts/python.exe' -m vaak.runtime native-setup after-heavy
 }
-$env:HF_HOME = Join-Path $runtime 'hf'
-$env:XDG_CACHE_HOME = Join-Path $runtime 'cache'
-$env:UV_CACHE_DIR = $env:XDG_CACHE_HOME
-$env:TEMP = Join-Path $runtime 'temp'
-$env:TMP = $env:TEMP
-$env:GRADIO_ANALYTICS_ENABLED = 'False'
-uv sync --frozen --offline
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+if ($setupExit -ne 0) { exit $setupExit }
 & '.venv/Scripts/python.exe' -m vaak.cli @AgentArgs
 exit $LASTEXITCODE
