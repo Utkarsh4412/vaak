@@ -9,7 +9,7 @@ if (Test-Path -LiteralPath '.venv/Scripts/python.exe') {
         throw 'Disk guard reached'
     }
 }
-uv sync --frozen
+uv sync --frozen --inexact
 $setupExit = $LASTEXITCODE
 if (Test-Path -LiteralPath '.venv/Scripts/python.exe') {
     & '.venv/Scripts/python.exe' -m vaak.runtime native-setup after-heavy
