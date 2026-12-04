@@ -21,6 +21,7 @@ import time
 from collections.abc import Callable, Generator, Iterable
 from pathlib import Path
 
+import numpy as np
 from loguru import logger
 
 from vaak.interfaces import BaseLLM, BaseSTT, BaseTTS
@@ -156,7 +157,16 @@ class Pipeline:
                 # ----------------------------------------------------------
                 with StageTimer() as t_stt:
                     if trace:
-                        trace.mark("stt_start")
+                        samples = np.asarray(audio[1])
+                        trace.mark(
+                            "stt_start",
+                            sample_rate=audio[0],
+                            shape=list(samples.shape),
+                            dtype=str(samples.dtype),
+                            peak=float(np.max(np.abs(samples.astype(np.float64))))
+                            if samples.size
+                            else 0,
+                        )
                     try:
                         user_text = self._stt.transcribe(audio, language=session.language)
                     except TypeError:

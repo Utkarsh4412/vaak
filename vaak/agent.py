@@ -136,10 +136,14 @@ class SessionReplyOnPause(ReplyOnPause):
                     }
                 )
             )
-        was_paused = self.state.pause_detected
         super().receive(frame)
-        if session is not None and session.trace and self.state.pause_detected and not was_paused:
+
+    def determine_pause(self, audio, sampling_rate, state):
+        paused = super().determine_pause(audio, sampling_rate, state)
+        session = cast("VoiceHandler", self.fn).session
+        if paused and session is not None and session.trace:
             session.trace.mark("endpoint_decision")
+        return paused
 
     def reset(self):
         session = cast("VoiceHandler", self.fn).session

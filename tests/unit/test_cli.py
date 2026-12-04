@@ -2,7 +2,15 @@
 
 from unittest.mock import MagicMock, patch
 
+import pytest
+
 from vaak.cli import _build_parser, main
+
+
+@pytest.fixture(autouse=True)
+def isolated_disk_checkpoints():
+    with patch("vaak.cli.checkpoint"):
+        yield
 
 
 def test_build_parser_defaults():

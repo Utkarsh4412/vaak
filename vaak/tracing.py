@@ -18,7 +18,9 @@ class TraceStore:
         self.events: deque[dict] = deque(maxlen=10000)
         self.counts: Counter = Counter()
 
-    def record(self, trace_id: str, session_id: str, language: str, event: str) -> None:
+    def record(
+        self, trace_id: str, session_id: str, language: str, event: str, **measurements
+    ) -> None:
         row = {
             "trace_id": trace_id,
             "session_id": session_id,
@@ -27,6 +29,7 @@ class TraceStore:
             "monotonic_ns": time.perf_counter_ns(),
             "utc": datetime.now(UTC).isoformat(),
         }
+        row.update(measurements)
         with self.lock:
             self.events.append(row)
             self.counts[event] += 1
@@ -55,12 +58,12 @@ class TurnTrace:
         self.seen: set[str] = set()
         self.lock = threading.Lock()
 
-    def mark(self, event: str) -> None:
+    def mark(self, event: str, **measurements) -> None:
         with self.lock:
             if event in self.seen:
                 return
             self.seen.add(event)
-            STORE.record(self.id, self.session_id, self.language, event)
+            STORE.record(self.id, self.session_id, self.language, event, **measurements)
 
 
 class AudioTraceMiddleware:
