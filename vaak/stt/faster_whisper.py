@@ -7,11 +7,20 @@ Runs on CPU using int8 quantisation for optimal real-time latency.
 
 from __future__ import annotations
 
+from typing import TypedDict
+
 import numpy as np
 from faster_whisper import WhisperModel
 from loguru import logger
 
 from vaak.interfaces import BaseSTT
+
+
+class Transcription(TypedDict):
+    text: str
+    language: str | None
+    language_probability: float | None
+    language_supplied: str | None
 
 
 class FasterWhisperSTT(BaseSTT):
@@ -65,6 +74,20 @@ class FasterWhisperSTT(BaseSTT):
         Returns:
             Transcript string.
         """
+        return self.transcribe_with_metadata(audio, language=language)["text"]
+
+    def transcribe_with_metadata(
+        self,
+        audio: tuple[int, object],
+        *,
+        language: str | None = None,
+    ) -> Transcription:
+        """Return recognition and acoustic language metadata from the same decode.
+
+        With no language or default configured, Whisper detects the language from
+        audio. With a language supplied, its language field reflects that input
+        and must not be counted as a detection result.
+        """
         sample_rate, samples = audio
         arr = np.asarray(samples)
         if arr.dtype == np.int16:
@@ -86,14 +109,19 @@ class FasterWhisperSTT(BaseSTT):
         if lang and "-" in lang:
             lang = lang.split("-")[0]
 
-        segments, _info = self._model.transcribe(
+        segments, info = self._model.transcribe(
             arr,
             language=lang,
             beam_size=1,  # Greedy search for lowest real-time latency
             vad_filter=True,
         )
         text = " ".join(seg.text for seg in segments).strip()
-        return text
+        return {
+            "text": text,
+            "language": getattr(info, "language", None),
+            "language_probability": getattr(info, "language_probability", None),
+            "language_supplied": lang,
+        }
 
     def warmup(self) -> None:
         """Run a silent audio pass to pre-load weights into memory."""

@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-04T14:05:36.803408+00:00",
+  "commit": "7b2ff8c4b410f5567f14aa5be28b9fc1245bcea5",
+  "command": [
+    "D:\\Local-Voice-AI-Agent\\.venv\\Scripts\\python.exe",
+    "benchmarks/fetch_fleurs.py",
+    "--languages",
+    "hi_in",
+    "fr_fr"
+  ],
+  "exit_code": 0
+}
