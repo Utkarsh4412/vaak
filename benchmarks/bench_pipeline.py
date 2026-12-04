@@ -1,3 +1,4 @@
+# ruff: noqa: E402
 """Benchmark script to measure latency of the STT -> LLM -> TTS pipeline.
 
 Supports per-language execution, baseline vs. streaming modes, and JSON reporting.
@@ -16,6 +17,10 @@ import sys
 import time
 from collections import defaultdict
 from pathlib import Path
+
+from vaak.runtime import checkpoint, configure_runtime
+
+configure_runtime()
 
 import numpy as np
 
@@ -117,8 +122,9 @@ def main() -> int:
             llm = agent._llm
             tts = agent._tts
         except Exception as exc:
-            print(f"Warning: Live models not ready ({exc}); running with benchmark adapters.")
-            use_mock = True
+            raise RuntimeError(
+                "Live benchmark initialization failed. No simulated fallback was run."
+            ) from exc
 
     if use_mock:
         stt = MockBenchSTT()
@@ -133,8 +139,7 @@ def main() -> int:
         folder_lang = lang.replace("-", "_")
         lang_dir = fixtures_base / folder_lang
         if not lang_dir.exists():
-            # Fall back to en fixtures if specific language folder missing
-            lang_dir = fixtures_base / "en"
+            raise FileNotFoundError(f"Missing fixture directory for {lang}: {lang_dir}")
 
         wav_files = sorted(lang_dir.glob("*.wav"))
         if not wav_files:
@@ -195,6 +200,8 @@ def main() -> int:
         )
 
     report = {
+        "adapters": "simulation" if use_mock else "real",
+        "fixture_kind": "historical harmonic fixtures; use run_latency.py with transcript-bearing speech for measurements",
         "hardware": get_hardware_info(args.model),
         "timestamp": datetime.datetime.now(datetime.UTC).isoformat(),
         "mode": args.mode,
@@ -218,4 +225,8 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    checkpoint("bench_pipeline", "before-heavy")
+    try:
+        sys.exit(main())
+    finally:
+        checkpoint("bench_pipeline", "after-heavy")
