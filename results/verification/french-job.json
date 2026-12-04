@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-04T14:29:55.892324+00:00",
+  "commit": "5584ffceeae52c4821aa4a7cfc52587794f301d2",
+  "command": [
+    "D:\\Local-Voice-AI-Agent\\.venv\\Scripts\\python.exe",
+    "-m",
+    "benchmarks.evaluate_languages",
+    "--languages",
+    "fr_fr",
+    "--output",
+    "results/languages/french-fixed-20261204",
+    "--audio-dir",
+    "docs/runtime/french-fixed-audio"
+  ],
+  "exit_code": 0
+}

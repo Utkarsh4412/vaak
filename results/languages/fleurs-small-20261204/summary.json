@@ -1,0 +1,215 @@
+{
+  "en": {
+    "attempted": 10,
+    "completed": 10,
+    "clips_with_errors": 0,
+    "stt_wer": {
+      "clips": 10,
+      "errors": 15,
+      "reference_units": 209,
+      "rate": 0.07177033492822966,
+      "clip_bootstrap_95_interval": [
+        0.023809523809523808,
+        0.12844717958034332
+      ],
+      "bootstrap_draws": 2000,
+      "bootstrap_seed": 4412
+    },
+    "stt_cer": {
+      "clips": 10,
+      "errors": 31,
+      "reference_units": 1007,
+      "rate": 0.030784508440913606,
+      "clip_bootstrap_95_interval": [
+        0.010099993902810805,
+        0.0557776096334733
+      ],
+      "bootstrap_draws": 2000,
+      "bootstrap_seed": 4412
+    },
+    "round_trip_wer": {
+      "clips": 10,
+      "errors": 10,
+      "reference_units": 209,
+      "rate": 0.04784688995215311,
+      "clip_bootstrap_95_interval": [
+        0.0136986301369863,
+        0.09714671814671813
+      ],
+      "bootstrap_draws": 2000,
+      "bootstrap_seed": 4412
+    },
+    "round_trip_cer": {
+      "clips": 10,
+      "errors": 18,
+      "reference_units": 1007,
+      "rate": 0.01787487586891758,
+      "clip_bootstrap_95_interval": [
+        0.0046120430348964795,
+        0.03509097117213793
+      ],
+      "bootstrap_draws": 2000,
+      "bootstrap_seed": 4412
+    },
+    "acoustic_id": {
+      "correct": 10,
+      "total": 10,
+      "predictions": {
+        "en": 10
+      }
+    },
+    "reply_acoustic_id": {
+      "correct": 10,
+      "total": 10
+    },
+    "buffer_to_first_pcm_ms": {
+      "n": 10,
+      "p50": 5717.217699999999,
+      "p95": 9262.128089999998,
+      "min": 4121.8637,
+      "max": 9560.7633
+    }
+  },
+  "hi": {
+    "attempted": 10,
+    "completed": 10,
+    "clips_with_errors": 0,
+    "stt_wer": {
+      "clips": 10,
+      "errors": 162,
+      "reference_units": 267,
+      "rate": 0.6067415730337079,
+      "clip_bootstrap_95_interval": [
+        0.555911449325493,
+        0.6527196652719666
+      ],
+      "bootstrap_draws": 2000,
+      "bootstrap_seed": 4412
+    },
+    "stt_cer": {
+      "clips": 10,
+      "errors": 283,
+      "reference_units": 1088,
+      "rate": 0.2601102941176471,
+      "clip_bootstrap_95_interval": [
+        0.2138624710689072,
+        0.2986957428627179
+      ],
+      "bootstrap_draws": 2000,
+      "bootstrap_seed": 4412
+    },
+    "round_trip_wer": {
+      "clips": 10,
+      "errors": 128,
+      "reference_units": 267,
+      "rate": 0.4794007490636704,
+      "clip_bootstrap_95_interval": [
+        0.4026796903283299,
+        0.5625
+      ],
+      "bootstrap_draws": 2000,
+      "bootstrap_seed": 4412
+    },
+    "round_trip_cer": {
+      "clips": 10,
+      "errors": 243,
+      "reference_units": 1088,
+      "rate": 0.22334558823529413,
+      "clip_bootstrap_95_interval": [
+        0.15480204678028353,
+        0.3244559925093632
+      ],
+      "bootstrap_draws": 2000,
+      "bootstrap_seed": 4412
+    },
+    "acoustic_id": {
+      "correct": 10,
+      "total": 10,
+      "predictions": {
+        "hi": 10
+      }
+    },
+    "reply_acoustic_id": {
+      "correct": 10,
+      "total": 10
+    },
+    "buffer_to_first_pcm_ms": {
+      "n": 10,
+      "p50": 9971.9991,
+      "p95": 35747.30902999996,
+      "min": 7205.2515,
+      "max": 52782.0062
+    }
+  },
+  "fr": {
+    "attempted": 10,
+    "completed": 0,
+    "clips_with_errors": 10,
+    "stt_wer": {
+      "clips": 10,
+      "errors": 44,
+      "reference_units": 288,
+      "rate": 0.1527777777777778,
+      "clip_bootstrap_95_interval": [
+        0.09198647743897903,
+        0.22878562219357132
+      ],
+      "bootstrap_draws": 2000,
+      "bootstrap_seed": 4412
+    },
+    "stt_cer": {
+      "clips": 10,
+      "errors": 103,
+      "reference_units": 1396,
+      "rate": 0.07378223495702006,
+      "clip_bootstrap_95_interval": [
+        0.04008096737517739,
+        0.11237110931430572
+      ],
+      "bootstrap_draws": 2000,
+      "bootstrap_seed": 4412
+    },
+    "round_trip_wer": {
+      "clips": 10,
+      "errors": 288,
+      "reference_units": 288,
+      "rate": 1.0,
+      "clip_bootstrap_95_interval": [
+        1.0,
+        1.0
+      ],
+      "bootstrap_draws": 2000,
+      "bootstrap_seed": 4412
+    },
+    "round_trip_cer": {
+      "clips": 10,
+      "errors": 1396,
+      "reference_units": 1396,
+      "rate": 1.0,
+      "clip_bootstrap_95_interval": [
+        1.0,
+        1.0
+      ],
+      "bootstrap_draws": 2000,
+      "bootstrap_seed": 4412
+    },
+    "acoustic_id": {
+      "correct": 10,
+      "total": 10,
+      "predictions": {
+        "fr": 10
+      }
+    },
+    "reply_acoustic_id": {
+      "correct": 0,
+      "total": 10
+    },
+    "buffer_to_first_pcm_ms": {
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "min": null,
+      "max": null
+    }
+  }
+}

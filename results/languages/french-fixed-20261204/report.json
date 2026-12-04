@@ -1,0 +1,85 @@
+{
+  "analysis_date": "2026-12-04T14:37:30.842488+00:00",
+  "analysis_commit": "5584ffceeae52c4821aa4a7cfc52587794f301d2",
+  "source_run": "results\\languages\\french-fixed-20261204",
+  "languages": {
+    "fr": {
+      "attempted": 10,
+      "completed": 10,
+      "clips_with_errors": 0,
+      "stt_wer": {
+        "clips": 10,
+        "errors": 44,
+        "reference_units": 288,
+        "rate": 0.1527777777777778,
+        "clip_bootstrap_95_interval": [
+          0.09198647743897903,
+          0.22878562219357132
+        ],
+        "bootstrap_draws": 2000,
+        "bootstrap_seed": 4412
+      },
+      "stt_cer": {
+        "clips": 10,
+        "errors": 103,
+        "reference_units": 1396,
+        "rate": 0.07378223495702006,
+        "clip_bootstrap_95_interval": [
+          0.04008096737517739,
+          0.11237110931430572
+        ],
+        "bootstrap_draws": 2000,
+        "bootstrap_seed": 4412
+      },
+      "tts_round_trip_wer": {
+        "clips": 10,
+        "errors": 28,
+        "reference_units": 288,
+        "rate": 0.09722222222222222,
+        "clip_bootstrap_95_interval": [
+          0.05194134031343334,
+          0.1541098959100506
+        ],
+        "bootstrap_draws": 2000,
+        "bootstrap_seed": 4412
+      },
+      "tts_round_trip_cer": {
+        "clips": 10,
+        "errors": 53,
+        "reference_units": 1396,
+        "rate": 0.03796561604584527,
+        "clip_bootstrap_95_interval": [
+          0.016077911750915566,
+          0.06963428671765255
+        ],
+        "bootstrap_draws": 2000,
+        "bootstrap_seed": 4412
+      },
+      "acoustic_language_id": {
+        "correct": 10,
+        "total": 10,
+        "accuracy": 1.0,
+        "wilson_95_interval": [
+          0.7224672001371109,
+          1
+        ]
+      },
+      "reply_acoustic_language_id": {
+        "correct": 10,
+        "total": 10,
+        "accuracy": 1.0,
+        "wilson_95_interval": [
+          0.7224672001371109,
+          1
+        ]
+      },
+      "buffer_to_first_pcm_ms": {
+        "n": 10,
+        "p50": 5727.821550000001,
+        "p95": 7638.85422,
+        "min": 4863.9911,
+        "max": 7717.3182
+      }
+    }
+  }
+}

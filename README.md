@@ -73,6 +73,30 @@ Earlier failed real-audio probes are preserved under results/latency/native-smok
 
 The historical concurrency harness uses sleep-based adapters and its fixture WAVs are harmonics. Earlier pipeline and language reports have incomplete run provenance. These artifacts are retained under benchmarks/ and described in benchmarks/README.md.
 
+## Language evaluation
+
+FLEURS test audio, ten clips per language, Faster-Whisper small int8 CPU, llama3.2:1b and Kokoro. English and Hindi use the original run. French uses the corrected `fr-fr` phonemizer route. The complete failed French run remains available.
+
+| Language | STT WER | STT CER | TTS round-trip WER | Acoustic ID | Complete turns |
+|---|---:|---:|---:|---:|---:|
+| English | 7.18% | 3.08% | 4.78% | 10/10 | 10/10 |
+| Hindi | 60.67% | 26.01% | 47.94% | 10/10 | 10/10 |
+| French | 15.28% | 7.38% | 9.72% | 10/10 | 10/10 |
+
+Hindi is experimental. Its recognition and synthesized-speech round trip have high error rates despite successful language detection and audio turns.
+
+[English/Hindi raw clips, errors, intervals and language-path timing](results/languages/fleurs-small-20261204/report.json) · [French corrected report](results/languages/french-fixed-20261204/report.json) · [Initial failed French trials](results/languages/fleurs-small-20261204/clips.jsonl) · [Capability audit](results/languages/fleurs-small-20261204/capabilities.json)
+
+Each report includes reference denominators, clip-bootstrap 95% intervals, Wilson intervals for detection and measured latency spread. Language-path latency runs from a complete input buffer to the first PCM chunk. The separate live latency table above includes endpointing and transport.
+
+Reproduce with
+
+    . ./scripts/environment.ps1
+    uv sync --frozen --group benchmark
+    uv run --group benchmark python -m benchmarks.fetch_fleurs --languages en_us hi_in fr_fr
+    uv run --group benchmark python -m benchmarks.evaluate_languages --output results/languages/reproduction --audio-dir docs/runtime/language-reproduction
+    uv run --group benchmark python -m benchmarks.report_languages results/languages/reproduction
+
 ## Reproduce the benchmark
 
 Keep the native server running with the benchmark configuration, then use another PowerShell window
@@ -88,6 +112,7 @@ FLEURS is distributed by Google under CC BY 4.0. The downloader pins the publish
 
 ## Development
 
+    . ./scripts/environment.ps1
     uv run pytest
     uv run ruff check .
     uv run ruff format --check .
@@ -97,7 +122,7 @@ Tests have a per-test deadline covering setup, execution and teardown. CI runs t
 
 ## Limitations
 
-The latency sample covers English development audio and local WebSocket transport. Speech boundaries are detector-derived. Browser microphone capture, audible playback and WebRTC network jitter need separate measurements. Stage percentiles are computed independently. Language quality, concurrent capacity, barge-in playout time and isolated offline resource measurements are follow-up work. Hindi, Hinglish, Spanish and French routes are implemented and require explicit multilingual STT configuration. Current evidence and failed attempts are linked above.
+The latency sample covers English development audio and local WebSocket transport. Speech boundaries are detector-derived. Browser microphone capture, audible playback and WebRTC network jitter need separate measurements. Stage percentiles are computed independently. The language evaluation has ten test clips per path and uses the same recognizer for reference-speech TTS round trips. It does not establish human intelligibility or factual answer quality. Live routing uses the configured session language and requires explicit multilingual STT selection. Concurrent capacity, barge-in playout time and isolated offline resources remain follow-up measurements. Spanish and Hinglish have routing/voice mappings but are outside this dataset evaluation. Current evidence and failed attempts are linked above.
 
 ## License
 

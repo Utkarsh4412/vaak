@@ -1,0 +1,12 @@
+{
+  "configuration_selection": {
+    "en": "results\\languages\\fleurs-small-20261204",
+    "hi": "results\\languages\\fleurs-small-20261204",
+    "fr": "results\\languages\\french-fixed-20261204"
+  },
+  "initial_french_failures_retained": true,
+  "french_fix": "application fr maps to accepted phonemizer fr-fr, verified on validation warmup before corrected test run",
+  "hindi_status": "experimental; recognition and TTS round-trip quality are weak; no claim of robust Hindi comprehension",
+  "live_language_routing": "explicit session language, no automatic switching",
+  "llm_semantic_quality": "not scored against ground truth; public reference/hypothesis and generated reply rows retained"
+}

@@ -96,6 +96,20 @@ class TestLangDetectRouter:
 
 class TestFasterWhisperSTT:
     @patch("vaak.stt.faster_whisper.WhisperModel")
+    def test_language_detection_metadata_distinguishes_supplied_language(self, model_cls):
+        info = MagicMock(language="fr", language_probability=0.8)
+        model_cls.return_value.transcribe.return_value = ([], info)
+        stt = FasterWhisperSTT()
+        audio = (16000, np.zeros(1600, dtype=np.float32))
+        detected = stt.transcribe_with_metadata(audio)
+        assert model_cls.return_value.transcribe.call_args.kwargs["language"] is None
+        assert detected["language_supplied"] is None
+        assert detected["language"] == "fr"
+        assert detected["language_probability"] == 0.8
+        supplied = stt.transcribe_with_metadata(audio, language="hi")
+        assert supplied["language_supplied"] == "hi"
+
+    @patch("vaak.stt.faster_whisper.WhisperModel")
     def test_transcribe_normalises_audio(self, mock_model_cls):
         mock_model = MagicMock()
         seg = MagicMock()

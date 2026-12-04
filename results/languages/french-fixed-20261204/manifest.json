@@ -1,0 +1,330 @@
+{
+  "date": "2026-12-04T14:30:04.439670+00:00",
+  "commit": "5584ffceeae52c4821aa4a7cfc52587794f301d2",
+  "dirty": "M benchmarks/fetch_fleurs.py\n M benchmarks/run_latency.py\n M pyproject.toml\n M results/free-space.jsonl\n M scripts/benchmark.ps1\n M uv.lock\n?? benchmarks/resources.py\n?? benchmarks/run_barge_in.py\n?? benchmarks/run_load.py\n?? benchmarks/run_offline.py\n?? benchmarks/run_paired_latency.py\n?? benchmarks/run_robustness.py\n?? benchmarks/serve_experiments.py\n?? results/languages/\n?? results/verification/format-languages-final-20261204.json\n?? results/verification/language-job.json\n?? results/verification/lint-languages-final-20261204.json\n?? results/verification/tests-languages-final-20261204.json\n?? results/verification/types-languages-final-20261204.json",
+  "configuration": {
+    "dataset_dir": "docs/runtime/datasets/fleurs",
+    "output": "results/languages/french-fixed-20261204",
+    "audio_dir": "docs/runtime/french-fixed-audio",
+    "ollama_url": "http://127.0.0.1:11435",
+    "count": 10,
+    "languages": {
+      "fr_fr": "fr"
+    },
+    "stt": {
+      "model": "small",
+      "device": "cpu",
+      "compute_type": "int8",
+      "beam_size": 1,
+      "vad_filter": true
+    },
+    "llm": {
+      "model": "llama3.2:1b",
+      "max_tokens": 60,
+      "temperature": 0,
+      "top_p": 0.9
+    },
+    "normalization": "NFKC + casefold; remove Unicode punctuation/symbol/control; retain combining marks/digits; collapse whitespace; CER excludes spaces; no transliteration or number expansion",
+    "split": "first test rows in pinned dataset order, no tuning on test clips",
+    "failure_policy": "all clips retained; absent hypotheses score as deletions; missing language ID is incorrect; latency percentiles use completed nonempty turns with failures counted separately",
+    "round_trip": "reference text -> Kokoro -> forced-language Faster-Whisper; recognizer reuse introduces correlated error and does not establish human intelligibility",
+    "latency_boundary": "complete input buffer ready -> first nonempty pipeline PCM chunk; excludes live endpointing, transport and device playout",
+    "language_detection": "Whisper acoustic detection without supplied/default language; router itself dispatches on configured session language"
+  },
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "ram_bytes": 16539545600,
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096 MiB, 566.07"
+  },
+  "versions": {
+    "fastrtc": "0.0.19",
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.8.3",
+    "kokoro-onnx": "0.4.7",
+    "onnxruntime": "1.21.0",
+    "ollama": "0.4.7",
+    "numpy": "2.1.3",
+    "psutil": "7.2.2"
+  },
+  "model_revisions": {
+    "models--BAAI--bge-small-en-v1.5/refs/main": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "models--fastrtc--kokoro-onnx/refs/main": "8d07950c9b6c87ce6809e9bba7bd494336217c2a",
+    "models--freddyaboulton--silero-vad/refs/main": "f342a2697e1047b05938eac8fef1ad3b8183fb37",
+    "models--Systran--faster-whisper-small/refs/main": "536b0662742c02347bc0e980a01041f333bce120",
+    "models--UsefulSensors--moonshine/refs/main": "48b4e427b587bcf67797a5be706d6ddc4a298149"
+  },
+  "ollama": {
+    "version": {
+      "version": "0.40.18"
+    },
+    "tags": {
+      "models": [
+        {
+          "name": "llama3.2:1b",
+          "model": "llama3.2:1b",
+          "modified_at": "2026-12-04T13:47:50.799956Z",
+          "size": 1321098329,
+          "digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "llama",
+            "families": [
+              "llama"
+            ],
+            "parameter_size": "1.2B",
+            "quantization_level": "Q8_0",
+            "context_length": 131072,
+            "embedding_length": 2048,
+            "runner": "ggml"
+          },
+          "capabilities": [
+            "completion",
+            "tools"
+          ]
+        },
+        {
+          "name": "mistral:latest",
+          "model": "mistral:latest",
+          "modified_at": "2026-01-03T10:49:01.8649595Z",
+          "size": 4372824384,
+          "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "llama",
+            "families": [
+              "llama"
+            ],
+            "parameter_size": "7.2B",
+            "quantization_level": "Q4_K_M",
+            "context_length": 32768,
+            "embedding_length": 4096,
+            "runner": "ggml"
+          },
+          "capabilities": [
+            "completion",
+            "tools"
+          ]
+        }
+      ]
+    },
+    "ps": {
+      "models": [
+        {
+          "name": "llama3.2:1b",
+          "model": "llama3.2:1b",
+          "size": 1518778449,
+          "digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "llama",
+            "families": [
+              "llama"
+            ],
+            "parameter_size": "1.2B",
+            "quantization_level": "Q8_0"
+          },
+          "expires_at": "2026-12-04T14:38:40.629572439Z",
+          "size_vram": 1518778449,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        }
+      ]
+    }
+  },
+  "datasets": {
+    "fr_fr": {
+      "dataset": "google/fleurs",
+      "revision": "168de341b3db6859a9bac1c50a2ef5e3b47647e0",
+      "license": "CC-BY-4.0",
+      "source": "https://huggingface.co/datasets/google/fleurs",
+      "date": "2026-12-04T14:07:31.696856+00:00",
+      "selection": "first rows in dataset order; validation for development and test held for evaluation",
+      "clips": [
+        {
+          "file": "fr_fr-validation-0.wav",
+          "sha256": "8bb53b14f4cc695c54a136a5db57e534344a225d81a6b5314ca6cdb0a12c7005",
+          "id": 1524,
+          "row_index": 0,
+          "split": "validation",
+          "config": "fr_fr",
+          "reference": "il y a de nombreuses répercussions sociales et politiques telles que l'utilisation du système métrique le passage de l'absolutisme au républicanisme le nationalisme et la conviction que le pays appartient au peuple et non à un seul dirigeant",
+          "raw_reference": "Il y a de nombreuses répercussions sociales et politiques telles que l'utilisation du système métrique, le passage de l'absolutisme au républicanisme, le nationalisme et la conviction que le pays appartient au peuple et non à un seul dirigeant.",
+          "num_samples": 231360,
+          "gender": 0
+        },
+        {
+          "file": "fr_fr-validation-1.wav",
+          "sha256": "a9f2f1630034aae5bbe5273a25166d9ed1e92bedf4d613c7398fbda92b65ed12",
+          "id": 1570,
+          "row_index": 1,
+          "split": "validation",
+          "config": "fr_fr",
+          "reference": "il n'avait pas non plus le pouvoir de déroger aux lois fiscales ni à celles sur les droits de douane entre les états",
+          "raw_reference": "Il n'avait pas non plus le pouvoir de déroger aux lois fiscales ni à celles sur les droits de douane entre les États.",
+          "num_samples": 96000,
+          "gender": 0
+        },
+        {
+          "file": "fr_fr-validation-2.wav",
+          "sha256": "7ac22b8b7a8335b9ad7e794e4d03e757e0a646ef9cb930f9760667e82ab465f5",
+          "id": 1620,
+          "row_index": 2,
+          "split": "validation",
+          "config": "fr_fr",
+          "reference": "maintenant largement disponible dans tout l’archipel la cuisine javanaise propose un éventail de plats simplement assaisonnés les saveurs prédominantes que les javanais privilégient étant les cacahuètes les piments le sucre en particulier le sucre de coco javanais et diverses épices aromatiques",
+          "raw_reference": "Maintenant, largement disponible dans tout l’archipel, la cuisine javanaise propose un éventail de plats simplement assaisonnés, les saveurs prédominantes que les Javanais privilégient étant les cacahuètes, les piments, le sucre (en particulier le sucre de coco javanais) et diverses épices aromatiques.",
+          "num_samples": 245760,
+          "gender": 1
+        },
+        {
+          "file": "fr_fr-validation-3.wav",
+          "sha256": "3561eaebe0d9ebce49e68a090b162faca85af0eb04a224e1e3887ee0d8fee55e",
+          "id": 1533,
+          "row_index": 3,
+          "split": "validation",
+          "config": "fr_fr",
+          "reference": "de nombreux formats courants famille de formats aps par exemple sont égaux à ce rapport d’aspect ou s’en approchent de près",
+          "raw_reference": "De nombreux formats courants (famille de formats APS, par exemple) sont égaux à ce rapport d’aspect ou s’en approchent de près.",
+          "num_samples": 125760,
+          "gender": 1
+        },
+        {
+          "file": "fr_fr-validation-4.wav",
+          "sha256": "c17b380f42a02a804c4f6fc17c0cefb06c5566b5a300f8a46090a71060e31ed4",
+          "id": 1652,
+          "row_index": 4,
+          "split": "validation",
+          "config": "fr_fr",
+          "reference": "la principale religion en moldavie est le christianisme orthodoxe",
+          "raw_reference": "La principale religion en Moldavie est le christianisme orthodoxe.",
+          "num_samples": 136320,
+          "gender": 0
+        },
+        {
+          "file": "fr_fr-test-0.wav",
+          "sha256": "c834367fd212902124bdd0e0f6c1f16b5561af6386600f145e5aec50008b298d",
+          "id": 1987,
+          "row_index": 0,
+          "split": "test",
+          "config": "fr_fr",
+          "reference": "l'accident a eu lieu en terrain montagneux et il semblerait que cela ait été causé par un incendie malveillant",
+          "raw_reference": "L’accident a eu lieu en terrain montagneux, et il semblerait que cela ait été causé par un incendie malveillant.",
+          "num_samples": 163200,
+          "gender": 1
+        },
+        {
+          "file": "fr_fr-test-1.wav",
+          "sha256": "9b9450e1cb9ea3badb2223f726adabb754cd6ff2278b9fc4dc2ad86c73791db7",
+          "id": 1690,
+          "row_index": 1,
+          "split": "test",
+          "config": "fr_fr",
+          "reference": "nous sommes d'accord avec la déclaration de l'usoc comité olympique des états-unis selon laquelle les intérêts de nos athlètes et de nos clubs ainsi que de leur sport pourraient être mieux servis. cela peut être fait en allant de l'avant et en procédant plutôt à des changements significatifs au sein de notre organisation qu'à la révocation d'accréditation",
+          "raw_reference": "Nous sommes d'accord avec la déclaration de l'USOC (Comité olympique des États-Unis) selon laquelle les intérêts de nos athlètes et de nos clubs, ainsi que de leur sport, pourraient être mieux servis. Cela peut être fait en allant de l'avant et en procédant plutôt à des changements significatifs au sein de notre organisation, qu'à la révocation d'accréditation.",
+          "num_samples": 374400,
+          "gender": 0
+        },
+        {
+          "file": "fr_fr-test-2.wav",
+          "sha256": "05ccf3ccc2ab4b72d056c3f02e3ffcf6ea0f37b1c42bea5c35789c85291fbdc5",
+          "id": 1857,
+          "row_index": 2,
+          "split": "test",
+          "config": "fr_fr",
+          "reference": "il a ajouté qu’« on ne devrait cependant pas leur demander d’assumer des obligations qui dépassent leur stade de développement leur responsabilité et leurs capacités. »",
+          "raw_reference": "Il a ajouté qu’« on ne devrait cependant pas leur demander d’assumer des obligations qui dépassent leur stade de développement, leur responsabilité et leurs capacités. »",
+          "num_samples": 132480,
+          "gender": 0
+        },
+        {
+          "file": "fr_fr-test-3.wav",
+          "sha256": "fc42db1a8eb9339fa89be21f013b2e2ea231b3eb9b4af3bf82c7a3a1aae78b3b",
+          "id": 1913,
+          "row_index": 3,
+          "split": "test",
+          "config": "fr_fr",
+          "reference": "le rugissement du tigre ne ressemble pas au rugissement ample du lion mais plutôt à une phrase dont les mots seraient des cris et des grondements",
+          "raw_reference": "Le rugissement du tigre ne ressemble pas au rugissement ample du lion, mais plutôt à une phrase dont les mots seraient des cris et des grondements.",
+          "num_samples": 163200,
+          "gender": 1
+        },
+        {
+          "file": "fr_fr-test-4.wav",
+          "sha256": "315a3fc3328acea267098f2cbc0cfa5dccee6e125c6861c229335f9b476cb4b9",
+          "id": 2004,
+          "row_index": 4,
+          "split": "test",
+          "config": "fr_fr",
+          "reference": "le même mois un autre avion de ligne a fait une sortie de piste à mashhad et a heurté un mur tuant ainsi dix-sept personnes",
+          "raw_reference": "Le même mois, un autre avion de ligne a fait une sortie de piste à Mashhad et a heurté un mur, tuant ainsi dix-sept personnes.",
+          "num_samples": 133440,
+          "gender": 1
+        },
+        {
+          "file": "fr_fr-test-5.wav",
+          "sha256": "bbd0709fac97a44791bceecac6d7e9ebf799625bbe62f13658d5634c7a8ddc2e",
+          "id": 1853,
+          "row_index": 5,
+          "split": "test",
+          "config": "fr_fr",
+          "reference": "giancarlo fisichella a perdu le contrôle de sa voiture et a terminé la course peu après le démarrage",
+          "raw_reference": "Giancarlo Fisichella a perdu le contrôle de sa voiture et a terminé la course peu après le démarrage.",
+          "num_samples": 115200,
+          "gender": 0
+        },
+        {
+          "file": "fr_fr-test-6.wav",
+          "sha256": "f149d230427496afa3223808edee58e64316f2bd3d879ad9c962b12d2f0bf9a3",
+          "id": 1929,
+          "row_index": 6,
+          "split": "test",
+          "config": "fr_fr",
+          "reference": "malgré le net avantage de del potro pendant le deuxième set il a fallu passer par un tie-break une fois que le score a atteint 6-6",
+          "raw_reference": "Malgré le net avantage de Del Potro pendant le deuxième set, il a fallu passer par un tie-break une fois que le score a atteint 6-6.",
+          "num_samples": 134400,
+          "gender": 0
+        },
+        {
+          "file": "fr_fr-test-7.wav",
+          "sha256": "7ec432adcd9dc8b56c41238f16fd11ec3acd93a9fd8c4b5d14a567e59aa9e7c3",
+          "id": 1980,
+          "row_index": 7,
+          "split": "test",
+          "config": "fr_fr",
+          "reference": "malheureusement il est difficile d'étudier le flux de circulation car le comportement des conducteurs ne peut être prédit avec cent pour cent de certitude",
+          "raw_reference": "Malheureusement, il est difficile d'étudier le flux de circulation car le comportement des conducteurs ne peut être prédit avec cent pour cent de certitude.",
+          "num_samples": 186240,
+          "gender": 0
+        },
+        {
+          "file": "fr_fr-test-8.wav",
+          "sha256": "b9de46d46d5204457de15fb7a7dec50bb2e6d1f6353a871e238efcbcb0da57e6",
+          "id": 1696,
+          "row_index": 8,
+          "split": "test",
+          "config": "fr_fr",
+          "reference": "les deux composés réagissent l'un avec l'autre pour former des cristaux qui peuvent bloquer la fonction rénale ont déclaré des chercheurs de l'université",
+          "raw_reference": "Les deux composés réagissent l'un avec l'autre pour former des cristaux qui peuvent bloquer la fonction rénale, ont déclaré des chercheurs de l'université.",
+          "num_samples": 122880,
+          "gender": 1
+        },
+        {
+          "file": "fr_fr-test-9.wav",
+          "sha256": "6e9abd557045f80d61c388412c99e5bfb2989f3d77504db10ed2fcf430c65cda",
+          "id": 1729,
+          "row_index": 9,
+          "split": "test",
+          "config": "fr_fr",
+          "reference": "par exemple des étudiants de l'école bennet en caroline du nord conçoivent chaque année un site web consacré à leur visite de la capitale de l'état chaque année le site est remis à jour mais les anciennes versions sont conservées en ligne pour servir d'album",
+          "raw_reference": "Par exemple, des étudiants de l'école Bennet en Caroline du Nord conçoivent chaque année un site web consacré à leur visite de la capitale de l'État. Chaque année, le site est remis à jour, mais les anciennes versions sont conservées en ligne pour servir d'album.",
+          "num_samples": 237120,
+          "gender": 0
+        }
+      ]
+    }
+  }
+}

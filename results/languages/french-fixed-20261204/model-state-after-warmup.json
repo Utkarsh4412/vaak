@@ -1,0 +1,138 @@
+{
+  "date": "2026-12-04T14:30:10.749248+00:00",
+  "commit": "5584ffceeae52c4821aa4a7cfc52587794f301d2",
+  "dirty": "M benchmarks/fetch_fleurs.py\n M benchmarks/run_latency.py\n M pyproject.toml\n M results/free-space.jsonl\n M scripts/benchmark.ps1\n M uv.lock\n?? benchmarks/resources.py\n?? benchmarks/run_barge_in.py\n?? benchmarks/run_load.py\n?? benchmarks/run_offline.py\n?? benchmarks/run_paired_latency.py\n?? benchmarks/run_robustness.py\n?? benchmarks/serve_experiments.py\n?? results/languages/\n?? results/verification/format-languages-final-20261204.json\n?? results/verification/language-job.json\n?? results/verification/lint-languages-final-20261204.json\n?? results/verification/tests-languages-final-20261204.json\n?? results/verification/types-languages-final-20261204.json",
+  "configuration": {
+    "dataset_dir": "docs/runtime/datasets/fleurs",
+    "output": "results/languages/french-fixed-20261204",
+    "audio_dir": "docs/runtime/french-fixed-audio",
+    "ollama_url": "http://127.0.0.1:11435",
+    "count": 10,
+    "languages": {
+      "fr_fr": "fr"
+    },
+    "stt": {
+      "model": "small",
+      "device": "cpu",
+      "compute_type": "int8",
+      "beam_size": 1,
+      "vad_filter": true
+    },
+    "llm": {
+      "model": "llama3.2:1b",
+      "max_tokens": 60,
+      "temperature": 0,
+      "top_p": 0.9
+    },
+    "normalization": "NFKC + casefold; remove Unicode punctuation/symbol/control; retain combining marks/digits; collapse whitespace; CER excludes spaces; no transliteration or number expansion",
+    "split": "first test rows in pinned dataset order, no tuning on test clips",
+    "failure_policy": "all clips retained; absent hypotheses score as deletions; missing language ID is incorrect; latency percentiles use completed nonempty turns with failures counted separately",
+    "round_trip": "reference text -> Kokoro -> forced-language Faster-Whisper; recognizer reuse introduces correlated error and does not establish human intelligibility",
+    "latency_boundary": "complete input buffer ready -> first nonempty pipeline PCM chunk; excludes live endpointing, transport and device playout",
+    "language_detection": "Whisper acoustic detection without supplied/default language; router itself dispatches on configured session language"
+  },
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "ram_bytes": 16539545600,
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096 MiB, 566.07"
+  },
+  "versions": {
+    "fastrtc": "0.0.19",
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.8.3",
+    "kokoro-onnx": "0.4.7",
+    "onnxruntime": "1.21.0",
+    "ollama": "0.4.7",
+    "numpy": "2.1.3",
+    "psutil": "7.2.2"
+  },
+  "model_revisions": {
+    "models--BAAI--bge-small-en-v1.5/refs/main": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "models--fastrtc--kokoro-onnx/refs/main": "8d07950c9b6c87ce6809e9bba7bd494336217c2a",
+    "models--freddyaboulton--silero-vad/refs/main": "f342a2697e1047b05938eac8fef1ad3b8183fb37",
+    "models--Systran--faster-whisper-small/refs/main": "536b0662742c02347bc0e980a01041f333bce120",
+    "models--UsefulSensors--moonshine/refs/main": "48b4e427b587bcf67797a5be706d6ddc4a298149"
+  },
+  "ollama": {
+    "version": {
+      "version": "0.40.18"
+    },
+    "tags": {
+      "models": [
+        {
+          "name": "llama3.2:1b",
+          "model": "llama3.2:1b",
+          "modified_at": "2026-12-04T13:47:50.799956Z",
+          "size": 1321098329,
+          "digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "llama",
+            "families": [
+              "llama"
+            ],
+            "parameter_size": "1.2B",
+            "quantization_level": "Q8_0",
+            "context_length": 131072,
+            "embedding_length": 2048,
+            "runner": "ggml"
+          },
+          "capabilities": [
+            "completion",
+            "tools"
+          ]
+        },
+        {
+          "name": "mistral:latest",
+          "model": "mistral:latest",
+          "modified_at": "2026-01-03T10:49:01.8649595Z",
+          "size": 4372824384,
+          "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "llama",
+            "families": [
+              "llama"
+            ],
+            "parameter_size": "7.2B",
+            "quantization_level": "Q4_K_M",
+            "context_length": 32768,
+            "embedding_length": 4096,
+            "runner": "ggml"
+          },
+          "capabilities": [
+            "completion",
+            "tools"
+          ]
+        }
+      ]
+    },
+    "ps": {
+      "models": [
+        {
+          "name": "llama3.2:1b",
+          "model": "llama3.2:1b",
+          "size": 1518778449,
+          "digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "llama",
+            "families": [
+              "llama"
+            ],
+            "parameter_size": "1.2B",
+            "quantization_level": "Q8_0"
+          },
+          "expires_at": "2026-12-04T14:40:09.211243563Z",
+          "size_vram": 1518778449,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        }
+      ]
+    }
+  }
+}

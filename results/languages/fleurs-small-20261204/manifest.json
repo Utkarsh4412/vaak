@@ -1,0 +1,691 @@
+{
+  "date": "2026-12-04T14:10:04.643653+00:00",
+  "commit": "be9b39682a4c993685293d642ae8eb57010b9387",
+  "dirty": "M results/free-space.jsonl",
+  "configuration": {
+    "dataset_dir": "docs/runtime/datasets/fleurs",
+    "output": "results/languages/fleurs-small-20261204",
+    "audio_dir": "docs/runtime/language-audio",
+    "ollama_url": "http://127.0.0.1:11435",
+    "count": 10,
+    "languages": {
+      "en_us": "en",
+      "hi_in": "hi",
+      "fr_fr": "fr"
+    },
+    "stt": {
+      "model": "small",
+      "device": "cpu",
+      "compute_type": "int8",
+      "beam_size": 1,
+      "vad_filter": true
+    },
+    "llm": {
+      "model": "llama3.2:1b",
+      "max_tokens": 60,
+      "temperature": 0,
+      "top_p": 0.9
+    },
+    "normalization": "NFKC + casefold; remove Unicode punctuation/symbol/control; retain combining marks/digits; collapse whitespace; CER excludes spaces; no transliteration or number expansion",
+    "split": "first test rows in pinned dataset order, no tuning on test clips",
+    "failure_policy": "all clips retained; absent hypotheses score as deletions; missing language ID is incorrect; latency percentiles use completed nonempty turns with failures counted separately",
+    "round_trip": "reference text -> Kokoro -> forced-language Faster-Whisper; recognizer reuse introduces correlated error and does not establish human intelligibility",
+    "latency_boundary": "complete input buffer ready -> first nonempty pipeline PCM chunk; excludes live endpointing, transport and device playout",
+    "language_detection": "Whisper acoustic detection without supplied/default language; router itself dispatches on configured session language"
+  },
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "ram_bytes": 16539545600,
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096 MiB, 566.07"
+  },
+  "versions": {
+    "fastrtc": "0.0.19",
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.8.3",
+    "kokoro-onnx": "0.4.7",
+    "onnxruntime": "1.21.0",
+    "ollama": "0.4.7",
+    "numpy": "2.1.3",
+    "psutil": "7.2.2"
+  },
+  "model_revisions": {
+    "models--BAAI--bge-small-en-v1.5/refs/main": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "models--fastrtc--kokoro-onnx/refs/main": "8d07950c9b6c87ce6809e9bba7bd494336217c2a",
+    "models--freddyaboulton--silero-vad/refs/main": "f342a2697e1047b05938eac8fef1ad3b8183fb37",
+    "models--Systran--faster-whisper-small/refs/main": "536b0662742c02347bc0e980a01041f333bce120",
+    "models--UsefulSensors--moonshine/refs/main": "48b4e427b587bcf67797a5be706d6ddc4a298149"
+  },
+  "ollama": {
+    "version": {
+      "version": "0.40.18"
+    },
+    "tags": {
+      "models": [
+        {
+          "name": "llama3.2:1b",
+          "model": "llama3.2:1b",
+          "modified_at": "2026-12-04T13:47:50.799956Z",
+          "size": 1321098329,
+          "digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "llama",
+            "families": [
+              "llama"
+            ],
+            "parameter_size": "1.2B",
+            "quantization_level": "Q8_0",
+            "context_length": 131072,
+            "embedding_length": 2048,
+            "runner": "ggml"
+          },
+          "capabilities": [
+            "completion",
+            "tools"
+          ]
+        },
+        {
+          "name": "mistral:latest",
+          "model": "mistral:latest",
+          "modified_at": "2026-01-03T10:49:01.8649595Z",
+          "size": 4372824384,
+          "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "llama",
+            "families": [
+              "llama"
+            ],
+            "parameter_size": "7.2B",
+            "quantization_level": "Q4_K_M",
+            "context_length": 32768,
+            "embedding_length": 4096,
+            "runner": "ggml"
+          },
+          "capabilities": [
+            "completion",
+            "tools"
+          ]
+        }
+      ]
+    },
+    "ps": {
+      "models": []
+    }
+  },
+  "datasets": {
+    "en_us": {
+      "dataset": "google/fleurs",
+      "revision": "168de341b3db6859a9bac1c50a2ef5e3b47647e0",
+      "license": "CC-BY-4.0",
+      "source": "https://huggingface.co/datasets/google/fleurs",
+      "date": "2026-12-04T14:25:45.728644+05:30",
+      "selection": "first rows in dataset order, validation for development and test held for evaluation",
+      "clips": [
+        {
+          "file": "en_us-validation-0.wav",
+          "sha256": "048169439c0328b758349af74aeb54a82a7a476e309709eb791dced06db25d48",
+          "id": 1548,
+          "row_index": 0,
+          "split": "validation",
+          "config": "en_us",
+          "reference": "when you call someone who is thousands of miles away you are using a satellite",
+          "raw_reference": "When you call someone who is thousands of miles away, you are using a satellite.",
+          "num_samples": 104640,
+          "gender": 0
+        },
+        {
+          "file": "en_us-validation-1.wav",
+          "sha256": "5fefdcd12d4c136762cc7841b084126fc60c6d6410f983cc9f82b6cfc45737a2",
+          "id": 1620,
+          "row_index": 1,
+          "split": "validation",
+          "config": "en_us",
+          "reference": "now widely available throughout the archipelago javanese cuisine features an array of simply seasoned dishes the predominant flavorings the javanese favor being peanuts chillies sugar especially javanese coconut sugar and various aromatic spices",
+          "raw_reference": "Now widely available throughout the archipelago, Javanese cuisine features an array of simply seasoned dishes, the predominant flavorings the Javanese favor being peanuts, chillies, sugar (especially Javanese coconut sugar) and various aromatic spices.",
+          "num_samples": 262080,
+          "gender": 1
+        },
+        {
+          "file": "en_us-validation-2.wav",
+          "sha256": "e5664ae10a6273fbe0009068e512f4c416cccbeff19d3d2d11e5fb8d72d03fb7",
+          "id": 1510,
+          "row_index": 2,
+          "split": "validation",
+          "config": "en_us",
+          "reference": "the u.n. also hopes to finalize a fund to help countries affected by global warming to cope with the impacts",
+          "raw_reference": "The U.N. also hopes to finalize a fund to help countries affected by global warming to cope with the impacts.",
+          "num_samples": 126720,
+          "gender": 0
+        },
+        {
+          "file": "en_us-validation-3.wav",
+          "sha256": "7172cc6e8a7b006a8175c57df13bb69db0c6249dc09d7b015c98722d5af9734c",
+          "id": 1578,
+          "row_index": 3,
+          "split": "validation",
+          "config": "en_us",
+          "reference": "then lakkha singh took the lead in singing the bhajans",
+          "raw_reference": "Then, Lakkha Singh took the lead in singing the bhajans.",
+          "num_samples": 66240,
+          "gender": 1
+        },
+        {
+          "file": "en_us-validation-4.wav",
+          "sha256": "a7bd6d6d116c534c0d18bfe6eacd83a5616e3024f64c68b878fd6334755e245a",
+          "id": 1652,
+          "row_index": 4,
+          "split": "validation",
+          "config": "en_us",
+          "reference": "the major religion in moldova is orthodox christian",
+          "raw_reference": "The major religion in Moldova is Orthodox Christian.",
+          "num_samples": 78720,
+          "gender": 1
+        },
+        {
+          "file": "en_us-test-0.wav",
+          "sha256": "33aca50159ec2e3cbcc894eb26faa916d6badb1b49fb75994973561540a7f012",
+          "id": 1904,
+          "row_index": 0,
+          "split": "test",
+          "config": "en_us",
+          "reference": "however due to the slow communication channels styles in the west could lag behind by 25 to 30 year",
+          "raw_reference": "However, due to the slow communication channels, styles in the west could lag behind by 25 to 30 year.",
+          "num_samples": 168960,
+          "gender": 0
+        },
+        {
+          "file": "en_us-test-1.wav",
+          "sha256": "7603cae3294309ef70d234180cefccc3b13865ee525262228a636069b9b62841",
+          "id": 1675,
+          "row_index": 1,
+          "split": "test",
+          "config": "en_us",
+          "reference": "all nouns alongside the word sie for you always begin with a capital letter even in the middle of a sentence",
+          "raw_reference": "All nouns, alongside the word Sie for you, always begin with a capital letter, even in the middle of a sentence.",
+          "num_samples": 140160,
+          "gender": 0
+        },
+        {
+          "file": "en_us-test-2.wav",
+          "sha256": "260bdd1a15e1d35bcc5d91667516ca3bc659285e10f94872182715bcd7880398",
+          "id": 1950,
+          "row_index": 2,
+          "split": "test",
+          "config": "en_us",
+          "reference": "to the north and within easy reach is the romantic and fascinating town of sintra and which was made famous to foreigners after a glowing account of its splendours recorded by lord byron",
+          "raw_reference": "To the north and within easy reach is the romantic and fascinating town of Sintra and which was made famous to foreigners after a glowing account of its splendours recorded by Lord Byron.",
+          "num_samples": 183360,
+          "gender": 1
+        },
+        {
+          "file": "en_us-test-3.wav",
+          "sha256": "b174be7730f0aab6a26762130b66f2125392b50550645727bd057d8479fb6219",
+          "id": 1728,
+          "row_index": 3,
+          "split": "test",
+          "config": "en_us",
+          "reference": "the cabbage juice changes color depending on how acidic or basic alkaline the chemical is",
+          "raw_reference": "The cabbage juice changes color depending on how acidic or basic (alkaline) the chemical is.",
+          "num_samples": 92160,
+          "gender": 1
+        },
+        {
+          "file": "en_us-test-4.wav",
+          "sha256": "bfa2f3fb72a05cbcb7c0000a460435f2d0eedca7c5cc90f01aacc89127df7f63",
+          "id": 1972,
+          "row_index": 4,
+          "split": "test",
+          "config": "en_us",
+          "reference": "many people don't think about them as dinosaurs because they have feathers and can fly",
+          "raw_reference": "Many people don't think about them as dinosaurs because they have feathers and can fly.",
+          "num_samples": 69120,
+          "gender": 1
+        },
+        {
+          "file": "en_us-test-5.wav",
+          "sha256": "3802ffc3e69c66e0d2e66652015bff0c6b1b8498bfb8670623eb4e34bc9e008d",
+          "id": 1938,
+          "row_index": 5,
+          "split": "test",
+          "config": "en_us",
+          "reference": "the hospital has followed protocol for infection control including separating the patient from others to prevent possible infection of others",
+          "raw_reference": "The hospital has followed protocol for infection control, including separating the patient from others to prevent possible infection of others.",
+          "num_samples": 182720,
+          "gender": 0
+        },
+        {
+          "file": "en_us-test-6.wav",
+          "sha256": "6b3081a29a5bb6fc6434e8525690edc26b23844841e119c916183f4ba1863372",
+          "id": 1876,
+          "row_index": 6,
+          "split": "test",
+          "config": "en_us",
+          "reference": "the northern marianas emergency management office said that there were no damages reported in the nation",
+          "raw_reference": "The Northern Marianas emergency management office said that there were no damages reported in the nation.",
+          "num_samples": 172800,
+          "gender": 1
+        },
+        {
+          "file": "en_us-test-7.wav",
+          "sha256": "14c9f40d7087ed487823917a9bc1838a037d78d315a694f7ace632651c612a61",
+          "id": 1914,
+          "row_index": 7,
+          "split": "test",
+          "config": "en_us",
+          "reference": "twentieth century research has shown that there are two pools of genetic variation hidden and expressed",
+          "raw_reference": "Twentieth century research has shown that there are two pools of genetic variation: hidden and expressed.",
+          "num_samples": 111360,
+          "gender": 1
+        },
+        {
+          "file": "en_us-test-8.wav",
+          "sha256": "8152d901627ad1bb88fee68b1f3adb706e33d2292bca02ef4d92465e2db4c84f",
+          "id": 1846,
+          "row_index": 8,
+          "split": "test",
+          "config": "en_us",
+          "reference": "the aspect ratio of this format dividing by twelve to obtain the simplest whole-number ratio is therefore said to be 3:2",
+          "raw_reference": "The aspect ratio of this format (dividing by twelve to obtain the simplest whole-number ratio) is therefore said to be 3:2.",
+          "num_samples": 176640,
+          "gender": 0
+        },
+        {
+          "file": "en_us-test-9.wav",
+          "sha256": "9514bffb9e0bd3397f2cf90041eff51b87e68293335f7ff904515a19f8d416e3",
+          "id": 1806,
+          "row_index": 9,
+          "split": "test",
+          "config": "en_us",
+          "reference": "as light pollution in their heyday was not the kind of problem it is today they are usually located in cities or at campuses easier to reach than those built in modern times",
+          "raw_reference": "As light pollution in their heyday was not the kind of problem it is today, they are usually located in cities or at campuses, easier to reach than those built in modern times.",
+          "num_samples": 158400,
+          "gender": 1
+        }
+      ]
+    },
+    "hi_in": {
+      "dataset": "google/fleurs",
+      "revision": "168de341b3db6859a9bac1c50a2ef5e3b47647e0",
+      "license": "CC-BY-4.0",
+      "source": "https://huggingface.co/datasets/google/fleurs",
+      "date": "2026-12-04T14:06:29.650478+00:00",
+      "selection": "first rows in dataset order; validation for development and test held for evaluation",
+      "clips": [
+        {
+          "file": "hi_in-validation-0.wav",
+          "sha256": "eaf505bbf7f4ce5543af9242678b0a992f11d933a4878685b7bbfd817c4e422d",
+          "id": 1602,
+          "row_index": 0,
+          "split": "validation",
+          "config": "hi_in",
+          "reference": "मेजरकेन खाना भूमध्य सागर में समान क्षेत्रों की तरह रोटी सब्जियों और मांस विशेष रूप से सूअर का मांस पर आधारित है और जैतून के तेल का उपयोग करता है।",
+          "raw_reference": "मेजरकेन खाना, भूमध्य सागर में समान क्षेत्रों की तरह, रोटी, सब्जियों और मांस (विशेष रूप से सूअर का मांस) पर आधारित है, और जैतून के तेल का उपयोग करता है।",
+          "num_samples": 195840,
+          "gender": 1
+        },
+        {
+          "file": "hi_in-validation-1.wav",
+          "sha256": "f9910565cad24bb9a7a3129d1e6a171393fd041d339f961c8233ba0bd1276fef",
+          "id": 1601,
+          "row_index": 1,
+          "split": "validation",
+          "config": "hi_in",
+          "reference": "वैज्ञानिकों का मानना है कि ओसेलोट्स गंध के द्वारा जानवरों का पीछा करते और खाते शिकार हैं यह सूँघते हुए कि वे ज़मीन पर कहाँ रहे होंगे।",
+          "raw_reference": "वैज्ञानिकों का मानना है कि ओसेलोट्स गंध के द्वारा जानवरों का पीछा करते और खाते (शिकार) हैं, यह सूँघते हुए कि वे ज़मीन पर कहाँ रहे होंगे।",
+          "num_samples": 164160,
+          "gender": 1
+        },
+        {
+          "file": "hi_in-validation-2.wav",
+          "sha256": "7fac51e140febb30d0dde7ce76b4ca9852e6eada1c94f7437fd784aa9ed4e012",
+          "id": 1608,
+          "row_index": 2,
+          "split": "validation",
+          "config": "hi_in",
+          "reference": "आर्मंड वर्सास ने कहा मैंने अपनी बहन और उसकी दोस्त को खो दिया और रास्ते में व्हीलचेयर में दो दिव्यांग लोग थे और लोग उनपर उछल रहे थे और उन्हें धक्का दे रहे थे",
+          "raw_reference": "आर्मंड वर्सास ने कहा, मैंने अपनी बहन और उसकी दोस्त को खो दिया, और रास्ते में व्हीलचेयर में दो दिव्यांग लोग थे, और लोग उनपर उछल रहे थे और उन्हें धक्का दे रहे थे”।",
+          "num_samples": 341760,
+          "gender": 0
+        },
+        {
+          "file": "hi_in-validation-3.wav",
+          "sha256": "3dc4c17b0f92e0ec84ec084a18c1ee56f3c602e6e8def9ac3aa02bc54aaf4981",
+          "id": 1607,
+          "row_index": 3,
+          "split": "validation",
+          "config": "hi_in",
+          "reference": "कुतूहल गांव में आधे घंटे टहलना समय की हानि नहीं है",
+          "raw_reference": "कुतूहल गाँव में आधे घंटे टहलना समय की हानि नहीं है।",
+          "num_samples": 102720,
+          "gender": 1
+        },
+        {
+          "file": "hi_in-validation-4.wav",
+          "sha256": "68ce2f967d758d0593e1d38abd1c2d07ceb3f9a81e56a8182317745d8cdb0d44",
+          "id": 1514,
+          "row_index": 4,
+          "split": "validation",
+          "config": "hi_in",
+          "reference": "जब घायलों को लड़ाई बंद होने के बाद अस्पताल ले जाया गया तो लगभग 40 अन्य बचे हुए कैदी यार्ड में रुके और अपनी कोठरियों में लौटने से इनकार कर दिया",
+          "raw_reference": "जब घायलों को लड़ाई बंद होने के बाद अस्पताल ले जाया गया, तो लगभग 40 अन्य बचे हुए कैदी यार्ड में रुके और अपनी कोठरियों में लौटने से इनकार कर दिया.",
+          "num_samples": 217920,
+          "gender": 0
+        },
+        {
+          "file": "hi_in-test-0.wav",
+          "sha256": "217f3abbd8e9cd3767d6e8b87d49fbf82421fc920a103de026b4586d7e644dc5",
+          "id": 1766,
+          "row_index": 0,
+          "split": "test",
+          "config": "hi_in",
+          "reference": "कुछ अणुओं में अस्थिर केंद्रक होता है जिसका मतलब यह है कि उनमें थोड़े या बिना किसी झटके से टूटने की प्रवृत्ति होती है",
+          "raw_reference": "कुछ अणुओं में अस्थिर केंद्रक होता है, जिसका मतलब यह है कि उनमें थोड़े या बिना किसी झटके से टूटने की प्रवृत्ति होती है,",
+          "num_samples": 145920,
+          "gender": 0
+        },
+        {
+          "file": "hi_in-test-1.wav",
+          "sha256": "b63e6ae5a8a5b53fcd5b60c467790baca13ca0c8490d35418d692ef7751a5459",
+          "id": 1784,
+          "row_index": 1,
+          "split": "test",
+          "config": "hi_in",
+          "reference": "ग्रीनलैंड को बहुत कम जगह बसाया गया था नॉर्स सगास में वे कहते हैं कि एरिक रेड हत्या के लिए आइसलैंड से निर्वासित किया गया था और आगे पश्चिम की यात्रा करते समय ग्रीनलैंड मिला जिसे ग्रीनलैंड नाम दिया गया",
+          "raw_reference": "ग्रीनलैंड को बहुत कम जगह बसाया गया था. नॉर्स सगास में वे कहते हैं कि एरिक रेड हत्या के लिए आइसलैंड से निर्वासित किया गया था, और आगे पश्चिम की यात्रा करते समय, ग्रीनलैंड मिला जिसे ग्रीनलैंड नाम दिया गया.",
+          "num_samples": 220800,
+          "gender": 0
+        },
+        {
+          "file": "hi_in-test-2.wav",
+          "sha256": "6c1e02d23469dcb2717843a2f4db5f363841a4967376fb587a902fea992c8868",
+          "id": 1718,
+          "row_index": 2,
+          "split": "test",
+          "config": "hi_in",
+          "reference": "ऐसी कोई वैश्विक परिभाषा नहीं है जिसके लिए निर्मित सामान एंटीक होते हैं कुछ कर एजेंसियां 100 साल से पुराने सामान को एंटीक के तौर पर परिभाषित करती हैं",
+          "raw_reference": "ऐसी कोई वैश्विक परिभाषा नहीं है जिसके लिए निर्मित सामान एंटीक होते हैं. कुछ कर एजेंसियाँ 100 साल से पुराने सामान को एंटीक के तौर पर परिभाषित करती हैं.",
+          "num_samples": 240000,
+          "gender": 0
+        },
+        {
+          "file": "hi_in-test-3.wav",
+          "sha256": "e15385240ea707ea4edfce9db06808efc73658090d132015b8baee99514e2f30",
+          "id": 1778,
+          "row_index": 3,
+          "split": "test",
+          "config": "hi_in",
+          "reference": "टेलीविजन रिपोर्टों में प्लांट से निकलने वाला सफेद धुआं दिखाया गया है",
+          "raw_reference": "टेलीविजन रिपोर्टों में प्लांट से निकलने वाला सफेद धुआँ दिखाया गया है।",
+          "num_samples": 81600,
+          "gender": 1
+        },
+        {
+          "file": "hi_in-test-4.wav",
+          "sha256": "ebe88dec83ef1fc371bb3b5f6343cd8920d275a8a281b9976977d71a838bc2f4",
+          "id": 1828,
+          "row_index": 4,
+          "split": "test",
+          "config": "hi_in",
+          "reference": "इंटरनेट पर यह खोज शत्रुतापूर्ण पर्यावरण पाठ्यक्रम के लिए अक्सर आपको एक स्थानीय कंपनी का पता प्रदान करेगी",
+          "raw_reference": "इंटरनेट पर यह खोज 'शत्रुतापूर्ण पर्यावरण पाठ्यक्रम' के लिए अक्सर आपको एक स्थानीय कंपनी का पता प्रदान करेगी।",
+          "num_samples": 211200,
+          "gender": 0
+        },
+        {
+          "file": "hi_in-test-5.wav",
+          "sha256": "b853e4f4cc9e2c0e312a8ae0ce59bc3637319866de1a674045e0de3f5d240693",
+          "id": 1666,
+          "row_index": 5,
+          "split": "test",
+          "config": "hi_in",
+          "reference": "अपनी सरकार के अलावा आप अन्य देशों की सरकारों की सलाह ले सकते हैं हालांकि उनकी सलाह उनके नागरिकों को ध्यान में रखकर दी जाती हैं",
+          "raw_reference": "अपनी सरकार के अलावा आप अन्य देशों की सरकारों की सलाह ले सकते हैं. हालाँकि, उनकी सलाह उनके नागरिकों को ध्यान में रखकर दी जाती हैं.",
+          "num_samples": 169920,
+          "gender": 1
+        },
+        {
+          "file": "hi_in-test-6.wav",
+          "sha256": "c1c970d98d4ac10c9fe8e5eb7e22779945ff8fb75c71bf384ba2709261210c65",
+          "id": 1836,
+          "row_index": 6,
+          "split": "test",
+          "config": "hi_in",
+          "reference": "प्राचीनकाल से ही लोग सोने चांदी और तांबे जैसे रासायनिक तत्वों के बारे में ही जानकारी रखते हैं क्योंकि इन्हें प्रकृति में मूल स्वरूप में ढूंढा जा सकता है और इन्हें प्राथमिक उपकरणों के ज़रिए ढूंढना अपेक्षाकृत आसान है",
+          "raw_reference": "प्राचीनकाल से ही लोग सोने, चाँदी, और तांबे जैसे रासायनिक तत्वों के बारे में ही जानकारी रखते हैं, क्योंकि इन्हें प्रकृति में मूल स्वरूप में ढूँढा जा सकता है और इन्हें प्राथमिक उपकरणों के ज़रिए ढूँढना अपेक्षाकृत आसान है.",
+          "num_samples": 273600,
+          "gender": 1
+        },
+        {
+          "file": "hi_in-test-7.wav",
+          "sha256": "1627aac0f973d5bf25cbfe47cd0185538858b76c88a944fe9e7d7d89e068b932",
+          "id": 1792,
+          "row_index": 7,
+          "split": "test",
+          "config": "hi_in",
+          "reference": "इसे केमिकल का ph कहा जाता है आप लाल गोभी के जूस का इस्तेमाल करके एक संकेतक बना सकते हैं",
+          "raw_reference": "इसे केमिकल का pH कहा जाता है. आप लाल गोभी के जूस का इस्तेमाल करके एक संकेतक बना सकते हैं.",
+          "num_samples": 131520,
+          "gender": 0
+        },
+        {
+          "file": "hi_in-test-8.wav",
+          "sha256": "a8e30e9bf7c9e9ece854275692c8ca7d0a2e4045e09197220ce1bda41fc6fb09",
+          "id": 1827,
+          "row_index": 8,
+          "split": "test",
+          "config": "hi_in",
+          "reference": "सबसे नज़दीकी सिरे पर क्रस्ट की मोटाई करीब 70 किलोमीटर है और सबसे दूर के सिरे पर यह 100 किलोमीटर है",
+          "raw_reference": "सबसे नज़दीकी सिरे पर क्रस्ट की मोटाई करीब 70 किलोमीटर है और सबसे दूर के सिरे पर यह 100 किलोमीटर है.",
+          "num_samples": 124800,
+          "gender": 0
+        },
+        {
+          "file": "hi_in-test-9.wav",
+          "sha256": "4cbdfdd0d2e1e986955475152cffa0c28a85792873c6ffa47504842a490c3111",
+          "id": 1985,
+          "row_index": 9,
+          "split": "test",
+          "config": "hi_in",
+          "reference": "यह संबंधित है लेकिन आम तौर पर इसमें अल्पाइन शैली की स्की टूरिंग या माउंटेनीयरिंग शामिल नहीं होती है जिसे खड़े इलाकों में किया जाता है और जिसके लिए बहुत कड़ी स्की और बूट की ज़रूरत होती है",
+          "raw_reference": "यह संबंधित है, लेकिन आम तौर पर इसमें अल्पाइन शैली की स्की टूरिंग या माउंटेनीयरिंग शामिल नहीं होती है, जिसे खड़े इलाकों में किया जाता है और जिसके लिए बहुत कड़ी स्की और बूट की ज़रूरत होती है.",
+          "num_samples": 218880,
+          "gender": 0
+        }
+      ]
+    },
+    "fr_fr": {
+      "dataset": "google/fleurs",
+      "revision": "168de341b3db6859a9bac1c50a2ef5e3b47647e0",
+      "license": "CC-BY-4.0",
+      "source": "https://huggingface.co/datasets/google/fleurs",
+      "date": "2026-12-04T14:07:31.696856+00:00",
+      "selection": "first rows in dataset order; validation for development and test held for evaluation",
+      "clips": [
+        {
+          "file": "fr_fr-validation-0.wav",
+          "sha256": "8bb53b14f4cc695c54a136a5db57e534344a225d81a6b5314ca6cdb0a12c7005",
+          "id": 1524,
+          "row_index": 0,
+          "split": "validation",
+          "config": "fr_fr",
+          "reference": "il y a de nombreuses répercussions sociales et politiques telles que l'utilisation du système métrique le passage de l'absolutisme au républicanisme le nationalisme et la conviction que le pays appartient au peuple et non à un seul dirigeant",
+          "raw_reference": "Il y a de nombreuses répercussions sociales et politiques telles que l'utilisation du système métrique, le passage de l'absolutisme au républicanisme, le nationalisme et la conviction que le pays appartient au peuple et non à un seul dirigeant.",
+          "num_samples": 231360,
+          "gender": 0
+        },
+        {
+          "file": "fr_fr-validation-1.wav",
+          "sha256": "a9f2f1630034aae5bbe5273a25166d9ed1e92bedf4d613c7398fbda92b65ed12",
+          "id": 1570,
+          "row_index": 1,
+          "split": "validation",
+          "config": "fr_fr",
+          "reference": "il n'avait pas non plus le pouvoir de déroger aux lois fiscales ni à celles sur les droits de douane entre les états",
+          "raw_reference": "Il n'avait pas non plus le pouvoir de déroger aux lois fiscales ni à celles sur les droits de douane entre les États.",
+          "num_samples": 96000,
+          "gender": 0
+        },
+        {
+          "file": "fr_fr-validation-2.wav",
+          "sha256": "7ac22b8b7a8335b9ad7e794e4d03e757e0a646ef9cb930f9760667e82ab465f5",
+          "id": 1620,
+          "row_index": 2,
+          "split": "validation",
+          "config": "fr_fr",
+          "reference": "maintenant largement disponible dans tout l’archipel la cuisine javanaise propose un éventail de plats simplement assaisonnés les saveurs prédominantes que les javanais privilégient étant les cacahuètes les piments le sucre en particulier le sucre de coco javanais et diverses épices aromatiques",
+          "raw_reference": "Maintenant, largement disponible dans tout l’archipel, la cuisine javanaise propose un éventail de plats simplement assaisonnés, les saveurs prédominantes que les Javanais privilégient étant les cacahuètes, les piments, le sucre (en particulier le sucre de coco javanais) et diverses épices aromatiques.",
+          "num_samples": 245760,
+          "gender": 1
+        },
+        {
+          "file": "fr_fr-validation-3.wav",
+          "sha256": "3561eaebe0d9ebce49e68a090b162faca85af0eb04a224e1e3887ee0d8fee55e",
+          "id": 1533,
+          "row_index": 3,
+          "split": "validation",
+          "config": "fr_fr",
+          "reference": "de nombreux formats courants famille de formats aps par exemple sont égaux à ce rapport d’aspect ou s’en approchent de près",
+          "raw_reference": "De nombreux formats courants (famille de formats APS, par exemple) sont égaux à ce rapport d’aspect ou s’en approchent de près.",
+          "num_samples": 125760,
+          "gender": 1
+        },
+        {
+          "file": "fr_fr-validation-4.wav",
+          "sha256": "c17b380f42a02a804c4f6fc17c0cefb06c5566b5a300f8a46090a71060e31ed4",
+          "id": 1652,
+          "row_index": 4,
+          "split": "validation",
+          "config": "fr_fr",
+          "reference": "la principale religion en moldavie est le christianisme orthodoxe",
+          "raw_reference": "La principale religion en Moldavie est le christianisme orthodoxe.",
+          "num_samples": 136320,
+          "gender": 0
+        },
+        {
+          "file": "fr_fr-test-0.wav",
+          "sha256": "c834367fd212902124bdd0e0f6c1f16b5561af6386600f145e5aec50008b298d",
+          "id": 1987,
+          "row_index": 0,
+          "split": "test",
+          "config": "fr_fr",
+          "reference": "l'accident a eu lieu en terrain montagneux et il semblerait que cela ait été causé par un incendie malveillant",
+          "raw_reference": "L’accident a eu lieu en terrain montagneux, et il semblerait que cela ait été causé par un incendie malveillant.",
+          "num_samples": 163200,
+          "gender": 1
+        },
+        {
+          "file": "fr_fr-test-1.wav",
+          "sha256": "9b9450e1cb9ea3badb2223f726adabb754cd6ff2278b9fc4dc2ad86c73791db7",
+          "id": 1690,
+          "row_index": 1,
+          "split": "test",
+          "config": "fr_fr",
+          "reference": "nous sommes d'accord avec la déclaration de l'usoc comité olympique des états-unis selon laquelle les intérêts de nos athlètes et de nos clubs ainsi que de leur sport pourraient être mieux servis. cela peut être fait en allant de l'avant et en procédant plutôt à des changements significatifs au sein de notre organisation qu'à la révocation d'accréditation",
+          "raw_reference": "Nous sommes d'accord avec la déclaration de l'USOC (Comité olympique des États-Unis) selon laquelle les intérêts de nos athlètes et de nos clubs, ainsi que de leur sport, pourraient être mieux servis. Cela peut être fait en allant de l'avant et en procédant plutôt à des changements significatifs au sein de notre organisation, qu'à la révocation d'accréditation.",
+          "num_samples": 374400,
+          "gender": 0
+        },
+        {
+          "file": "fr_fr-test-2.wav",
+          "sha256": "05ccf3ccc2ab4b72d056c3f02e3ffcf6ea0f37b1c42bea5c35789c85291fbdc5",
+          "id": 1857,
+          "row_index": 2,
+          "split": "test",
+          "config": "fr_fr",
+          "reference": "il a ajouté qu’« on ne devrait cependant pas leur demander d’assumer des obligations qui dépassent leur stade de développement leur responsabilité et leurs capacités. »",
+          "raw_reference": "Il a ajouté qu’« on ne devrait cependant pas leur demander d’assumer des obligations qui dépassent leur stade de développement, leur responsabilité et leurs capacités. »",
+          "num_samples": 132480,
+          "gender": 0
+        },
+        {
+          "file": "fr_fr-test-3.wav",
+          "sha256": "fc42db1a8eb9339fa89be21f013b2e2ea231b3eb9b4af3bf82c7a3a1aae78b3b",
+          "id": 1913,
+          "row_index": 3,
+          "split": "test",
+          "config": "fr_fr",
+          "reference": "le rugissement du tigre ne ressemble pas au rugissement ample du lion mais plutôt à une phrase dont les mots seraient des cris et des grondements",
+          "raw_reference": "Le rugissement du tigre ne ressemble pas au rugissement ample du lion, mais plutôt à une phrase dont les mots seraient des cris et des grondements.",
+          "num_samples": 163200,
+          "gender": 1
+        },
+        {
+          "file": "fr_fr-test-4.wav",
+          "sha256": "315a3fc3328acea267098f2cbc0cfa5dccee6e125c6861c229335f9b476cb4b9",
+          "id": 2004,
+          "row_index": 4,
+          "split": "test",
+          "config": "fr_fr",
+          "reference": "le même mois un autre avion de ligne a fait une sortie de piste à mashhad et a heurté un mur tuant ainsi dix-sept personnes",
+          "raw_reference": "Le même mois, un autre avion de ligne a fait une sortie de piste à Mashhad et a heurté un mur, tuant ainsi dix-sept personnes.",
+          "num_samples": 133440,
+          "gender": 1
+        },
+        {
+          "file": "fr_fr-test-5.wav",
+          "sha256": "bbd0709fac97a44791bceecac6d7e9ebf799625bbe62f13658d5634c7a8ddc2e",
+          "id": 1853,
+          "row_index": 5,
+          "split": "test",
+          "config": "fr_fr",
+          "reference": "giancarlo fisichella a perdu le contrôle de sa voiture et a terminé la course peu après le démarrage",
+          "raw_reference": "Giancarlo Fisichella a perdu le contrôle de sa voiture et a terminé la course peu après le démarrage.",
+          "num_samples": 115200,
+          "gender": 0
+        },
+        {
+          "file": "fr_fr-test-6.wav",
+          "sha256": "f149d230427496afa3223808edee58e64316f2bd3d879ad9c962b12d2f0bf9a3",
+          "id": 1929,
+          "row_index": 6,
+          "split": "test",
+          "config": "fr_fr",
+          "reference": "malgré le net avantage de del potro pendant le deuxième set il a fallu passer par un tie-break une fois que le score a atteint 6-6",
+          "raw_reference": "Malgré le net avantage de Del Potro pendant le deuxième set, il a fallu passer par un tie-break une fois que le score a atteint 6-6.",
+          "num_samples": 134400,
+          "gender": 0
+        },
+        {
+          "file": "fr_fr-test-7.wav",
+          "sha256": "7ec432adcd9dc8b56c41238f16fd11ec3acd93a9fd8c4b5d14a567e59aa9e7c3",
+          "id": 1980,
+          "row_index": 7,
+          "split": "test",
+          "config": "fr_fr",
+          "reference": "malheureusement il est difficile d'étudier le flux de circulation car le comportement des conducteurs ne peut être prédit avec cent pour cent de certitude",
+          "raw_reference": "Malheureusement, il est difficile d'étudier le flux de circulation car le comportement des conducteurs ne peut être prédit avec cent pour cent de certitude.",
+          "num_samples": 186240,
+          "gender": 0
+        },
+        {
+          "file": "fr_fr-test-8.wav",
+          "sha256": "b9de46d46d5204457de15fb7a7dec50bb2e6d1f6353a871e238efcbcb0da57e6",
+          "id": 1696,
+          "row_index": 8,
+          "split": "test",
+          "config": "fr_fr",
+          "reference": "les deux composés réagissent l'un avec l'autre pour former des cristaux qui peuvent bloquer la fonction rénale ont déclaré des chercheurs de l'université",
+          "raw_reference": "Les deux composés réagissent l'un avec l'autre pour former des cristaux qui peuvent bloquer la fonction rénale, ont déclaré des chercheurs de l'université.",
+          "num_samples": 122880,
+          "gender": 1
+        },
+        {
+          "file": "fr_fr-test-9.wav",
+          "sha256": "6e9abd557045f80d61c388412c99e5bfb2989f3d77504db10ed2fcf430c65cda",
+          "id": 1729,
+          "row_index": 9,
+          "split": "test",
+          "config": "fr_fr",
+          "reference": "par exemple des étudiants de l'école bennet en caroline du nord conçoivent chaque année un site web consacré à leur visite de la capitale de l'état chaque année le site est remis à jour mais les anciennes versions sont conservées en ligne pour servir d'album",
+          "raw_reference": "Par exemple, des étudiants de l'école Bennet en Caroline du Nord conçoivent chaque année un site web consacré à leur visite de la capitale de l'État. Chaque année, le site est remis à jour, mais les anciennes versions sont conservées en ligne pour servir d'album.",
+          "num_samples": 237120,
+          "gender": 0
+        }
+      ]
+    }
+  }
+}

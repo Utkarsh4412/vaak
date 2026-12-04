@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-04T19:59:31.953032+05:30",
+  "commit": "5584ffceeae52c4821aa4a7cfc52587794f301d2",
+  "dirty": " M benchmarks/fetch_fleurs.py\n M benchmarks/run_latency.py\n M pyproject.toml\n M results/free-space.jsonl\n M scripts/benchmark.ps1\n M uv.lock\n?? benchmarks/resources.py\n?? benchmarks/run_barge_in.py\n?? benchmarks/run_load.py\n?? benchmarks/run_offline.py\n?? benchmarks/run_paired_latency.py\n?? benchmarks/run_robustness.py\n?? benchmarks/serve_experiments.py\n?? results/languages/\n?? results/verification/language-job.json\n?? results/verification/tests-languages-final-20261204.json\n",
+  "command": [
+    "D:\\Local-Voice-AI-Agent\\.venv\\Scripts\\python.exe",
+    "-m",
+    "ruff",
+    "check",
+    "."
+  ],
+  "config": "project bootstrap, D: caches and temp",
+  "dataset": "repository tests and static checks",
+  "models": "test doubles; no inference",
+  "hardware": "Windows RTX 3050 Laptop GPU target",
+  "exit_code": 0,
+  "output": "All checks passed!\n"
+}

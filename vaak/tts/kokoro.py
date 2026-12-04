@@ -10,7 +10,7 @@ Language support confirmed:
   en-gb  — British English   (bf_*/bm_* prefixes)
   hi     — Hindi             (hf_*/hm_* prefixes)
   es     — Spanish           (ef_*/em_* prefixes)
-  fr     — French            (ff_* prefix)
+  fr-fr  — French            (ff_* prefix)
 
 Marathi: no voice in base model. Falls back to Hindi voice with a warning.
 Italian / Japanese / Portuguese: voices present (if_*/im_*, jf_*/jm_*, pf_*/pm_*)
@@ -45,7 +45,7 @@ _LANG_TO_KOKORO_LANG: dict[str, str] = {
     "hi": "hi",
     "hi-en": "hi",  # Hinglish: use Hindi TTS
     "es": "es",
-    "fr": "fr",
+    "fr": "fr-fr",
     "it": "it",
     "ja": "ja",
     "pt": "pt-br",
