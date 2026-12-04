@@ -36,6 +36,8 @@ def main() -> None:
             ("validation", args.development_count),
             ("test", args.evaluation_count),
         ]:
+            if count == 0:
+                continue
             checkpoint("fetch-" + language + "-" + split, "before-heavy")
             try:
                 filename = f"{language}/{split}/0000.parquet"
