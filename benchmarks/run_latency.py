@@ -27,7 +27,7 @@ import numpy as np
 import psutil
 import soundfile as sf
 import websockets
-from fastrtc.pause_detection.silero import SileroVadOptions, get_silero_model
+from faster_whisper.vad import VadOptions, get_speech_timestamps
 from scipy.signal import resample_poly
 
 
@@ -76,8 +76,9 @@ async def trial(url: str, path: Path, timeout: float, audio_dir: Path, trial_id:
     if samples.ndim == 2:
         samples = samples.mean(axis=1)
     samples16 = resample_poly(samples, 16000, rate).astype(np.float32)
-    vad = get_silero_model()
-    segments = vad.get_speech_timestamps(samples16, SileroVadOptions(speech_pad_ms=0))
+    segments = get_speech_timestamps(
+        samples16, VadOptions(speech_pad_ms=0, min_silence_duration_ms=500)
+    )
     if not segments:
         return {"status": "no_reference_speech", "clip": path.name}
     speech_end_sample = int(segments[-1]["end"])

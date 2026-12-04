@@ -47,6 +47,7 @@ from vaak.stt.lang_detect import LangDetectRouter
 from vaak.stt.moonshine import MoonshineSTT
 from vaak.tracing import STORE, AudioTraceMiddleware, TurnTrace
 from vaak.tts.kokoro import KokoroTTS
+from vaak.vad import LocalVad
 
 
 class StartupError(RuntimeError):
@@ -353,11 +354,14 @@ class VoiceHandler:
         except Exception as exc:
             logger.warning(f"Could not initialize SileroVadOptions: {exc}")
 
+        vad = LocalVad()
+        self._vad_info = vad.model_info
         return Stream(
             SessionReplyOnPause(
                 self,  # type: ignore[arg-type]
                 model_options=model_options,
                 can_interrupt=True,
+                model=vad,
             ),
             modality="audio",
             mode="send-receive",
@@ -463,6 +467,7 @@ def attach_app_endpoints(app: FastAPI, handler: VoiceHandler) -> None:
         result["model_info"] = {
             "stt": getattr(handler._stt, "model_info", None),
             "tts": getattr(handler._tts, "model_info", None),
+            "vad": getattr(handler, "_vad_info", None),
         }
         return result
 

@@ -11,7 +11,7 @@ from vaak.config import AgentConfig
 
 @pytest.fixture(autouse=True)
 def local_vad_stub(monkeypatch):
-    monkeypatch.setattr("fastrtc.reply_on_pause.get_silero_model", MagicMock())
+    monkeypatch.setattr("vaak.agent.LocalVad", MagicMock())
 
 
 class FakeSTT:

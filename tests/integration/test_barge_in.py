@@ -137,7 +137,7 @@ def test_barge_in_stops_streaming_pipeline_within_window() -> None:
 
 
 def test_build_stream_options(monkeypatch) -> None:
-    monkeypatch.setattr("fastrtc.reply_on_pause.get_silero_model", MagicMock())
+    monkeypatch.setattr("vaak.agent.LocalVad", MagicMock())
     cfg = AgentConfig(vad_threshold=0.6, min_silence_ms=600)
     handler = VoiceHandler(cfg, _stt=DummySTT(), _llm=SlowStreamingLLM(["hi"]), _tts=SlowTTS())
     stream = handler.build_stream()
