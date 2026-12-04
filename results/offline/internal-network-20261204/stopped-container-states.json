@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-04T18:42:06.188600+00:00",
+  "observations": [
+    {
+      "name": "vaak-offline-20261204-app",
+      "exit_code": 0,
+      "state": {
+        "Status": "exited",
+        "Running": false,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 0,
+        "ExitCode": 137,
+        "Error": "",
+        "StartedAt": "2026-12-04T15:37:56.861592078Z",
+        "FinishedAt": "2026-12-04T15:39:58.405969422Z",
+        "Health": {
+          "Status": "unhealthy",
+          "FailingStreak": 1,
+          "Log": [
+            {
+              "Start": "2026-12-04T15:39:37.452785188Z",
+              "End": "2026-12-04T15:39:37.590183891Z",
+              "ExitCode": 1,
+              "Output": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\ncurl: (7) Failed to connect to localhost port 7860 after 1 ms: Couldn't connect to server\n"
+            },
+            {
+              "Start": "2026-12-04T15:39:42.591395387Z",
+              "End": "2026-12-04T15:39:42.780597275Z",
+              "ExitCode": 1,
+              "Output": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\ncurl: (7) Failed to connect to localhost port 7860 after 1 ms: Couldn't connect to server\n"
+            },
+            {
+              "Start": "2026-12-04T15:39:47.782519042Z",
+              "End": "2026-12-04T15:39:47.925125665Z",
+              "ExitCode": 1,
+              "Output": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\ncurl: (7) Failed to connect to localhost port 7860 after 1 ms: Couldn't connect to server\n"
+            },
+            {
+              "Start": "2026-12-04T15:39:52.926551135Z",
+              "End": "2026-12-04T15:39:53.04587179Z",
+              "ExitCode": 1,
+              "Output": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\ncurl: (7) Failed to connect to localhost port 7860 after 1 ms: Couldn't connect to server\n"
+            },
+            {
+              "Start": "2026-12-04T15:39:58.044282134Z",
+              "End": "2026-12-04T15:39:58.088583949Z",
+              "ExitCode": -1,
+              "Output": "OCI runtime exec failed: exec failed: cannot exec in a stopped container"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "vaak-offline-20261204-model",
+      "exit_code": 0,
+      "state": {
+        "Status": "exited",
+        "Running": false,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 0,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-12-04T15:37:46.788292947Z",
+        "FinishedAt": "2026-12-04T15:39:42.648020098Z"
+      }
+    }
+  ]
+}

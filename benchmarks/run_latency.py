@@ -19,7 +19,7 @@ from importlib.metadata import version
 from pathlib import Path
 from uuid import uuid4
 
-from vaak.runtime import checkpoint, configure_runtime
+from vaak.runtime import checkpoint, configure_runtime, source_revision
 
 configure_runtime()
 
@@ -37,10 +37,18 @@ def disk_guard() -> dict:
 
 
 def manifest(args) -> dict:
+    commit = source_revision()
+    if commit is None:
+        raise RuntimeError("Benchmark requires Git provenance or a recorded host source revision")
     return {
         "date": datetime.now(UTC).isoformat(),
-        "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
-        "dirty": subprocess.check_output(["git", "status", "--porcelain"], text=True),
+        "commit": commit,
+        "dirty": os.environ.get("VAAK_BENCHMARK_DIRTY")
+        if os.environ.get("VAAK_BENCHMARK_COMMIT")
+        else subprocess.check_output(["git", "status", "--porcelain"], text=True),
+        "source_provenance": "host runner revision plus recorded read-only source bind hashes"
+        if os.environ.get("VAAK_BENCHMARK_COMMIT")
+        else "local Git checkout",
         "config": vars(args),
         "agent_config": httpx.get(args.url + "/configuration", trust_env=False).json(),
         "versions": {

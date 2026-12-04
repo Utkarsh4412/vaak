@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-04T18:37:48.220355+00:00",
+  "commit": "f4237353fe898a50327a24e76a775f822ffb8da4",
+  "command": [
+    "docker",
+    "build",
+    "--pull=false",
+    "-f",
+    "Dockerfile.benchmark",
+    "-t",
+    "vaak:benchmark",
+    "."
+  ],
+  "build_process_exit_code": null,
+  "verification_command": [
+    "docker",
+    "image",
+    "inspect",
+    "vaak:benchmark",
+    "--format",
+    "{{.Id}}"
+  ],
+  "verification_exit_code": 0,
+  "image_id": "sha256:8248d58bf0cccfdf05de7721de37177091f5c2c47603b6439e9d2acddedb8fb5",
+  "build_log_tail": [
+    "#9 exporting manifest sha256:3ea3ec11b7c4317d4a8c554750ce1efc9a6155a851a897e1551f046137eeae2f 0.0s done",
+    "#9 exporting config sha256:c256c78b623fe4d11f39c6c9dda6176c6c1139fa600a76f81e48275c7d589b5b 0.0s done",
+    "#9 exporting attestation manifest sha256:23fea654eab8116527ac7b04f7d5bc035ab0bfbd6a769f6e5e6eb895e0a93ae4",
+    "#9 exporting attestation manifest sha256:23fea654eab8116527ac7b04f7d5bc035ab0bfbd6a769f6e5e6eb895e0a93ae4 0.1s done",
+    "#9 exporting manifest list sha256:8248d58bf0cccfdf05de7721de37177091f5c2c47603b6439e9d2acddedb8fb5 0.0s done",
+    "#9 naming to docker.io/library/vaak:benchmark",
+    "#9 naming to docker.io/library/vaak:benchmark 0.0s done",
+    "#9 unpacking to docker.io/library/vaak:benchmark",
+    "#9 unpacking to docker.io/library/vaak:benchmark 0.4s done",
+    "#9 DONE 2.7s"
+  ]
+}

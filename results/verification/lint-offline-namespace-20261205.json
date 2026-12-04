@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-05T00:10:09.682365+05:30",
+  "commit": "f4237353fe898a50327a24e76a775f822ffb8da4",
+  "dirty": " M benchmarks/run_latency.py\n M benchmarks/run_offline.py\n M benchmarks/run_paired_latency.py\n M results/free-space.jsonl\n M vaak/runtime.py\n?? Dockerfile.benchmark\n?? benchmarks/audit_evidence.py\n?? benchmarks/render_replay.py\n?? results/offline/internal-network-ready-20261204/\n?? results/provision-20261204/benchmark-image.json\n?? results/verification/offline-ready-job.json\n?? results/verification/tests-offline-namespace-20261205.json\n?? tests/unit/test_runtime_provenance.py\n",
+  "command": [
+    "D:\\Local-Voice-AI-Agent\\.venv\\Scripts\\python.exe",
+    "-m",
+    "ruff",
+    "check",
+    "."
+  ],
+  "config": "project bootstrap, D: caches and temp",
+  "dataset": "repository tests and static checks",
+  "models": "test doubles; no inference",
+  "hardware": "Windows RTX 3050 Laptop GPU target",
+  "exit_code": 0,
+  "output": "All checks passed!\n"
+}

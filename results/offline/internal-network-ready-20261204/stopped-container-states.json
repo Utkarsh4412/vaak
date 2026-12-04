@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-04T18:42:06.288070+00:00",
+  "observations": [
+    {
+      "name": "vaak-offline-ready-20261204-app",
+      "exit_code": 0,
+      "state": {
+        "Status": "exited",
+        "Running": false,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 0,
+        "ExitCode": 137,
+        "Error": "",
+        "StartedAt": "2026-12-04T15:42:30.175677229Z",
+        "FinishedAt": "2026-12-04T15:46:30.658032257Z",
+        "Health": {
+          "Status": "unhealthy",
+          "FailingStreak": 2,
+          "Log": [
+            {
+              "Start": "2026-12-04T15:45:47.084531492Z",
+              "End": "2026-12-04T15:45:48.076815553Z",
+              "ExitCode": 0,
+              "Output": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\r  0    18    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\r100    18  100    18    0     0     21      0 --:--:-- --:--:-- --:--:--    21\n{\"status\":\"ready\"}"
+            },
+            {
+              "Start": "2026-12-04T15:45:58.07717782Z",
+              "End": "2026-12-04T15:45:59.033623693Z",
+              "ExitCode": 0,
+              "Output": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\r100    18  100    18    0     0     21      0 --:--:-- --:--:-- --:--:--    21\r100    18  100    18    0  {\"status\":\"ready\"}   0     21      0 --:--:-- --:--:-- --:--:--    21\n"
+            },
+            {
+              "Start": "2026-12-04T15:46:09.034738388Z",
+              "End": "2026-12-04T15:46:10.039502861Z",
+              "ExitCode": 0,
+              "Output": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\r  0    18    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0{\"status\":\"ready\"}\r100    18  100    18    0     0     20      0 --:--:-- --:--:-- --:--:--    20\n"
+            },
+            {
+              "Start": "2026-12-04T15:46:20.040494443Z",
+              "End": "2026-12-04T15:46:20.202631901Z",
+              "ExitCode": 1,
+              "Output": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\r  0   106    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\ncurl: (22) The requested URL returned error: 503\n"
+            },
+            {
+              "Start": "2026-12-04T15:46:30.200838409Z",
+              "End": "2026-12-04T15:46:30.417568211Z",
+              "ExitCode": 1,
+              "Output": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\ncurl: (7) Failed to connect to localhost port 7860 after 1 ms: Couldn't connect to server\n"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "vaak-offline-ready-20261204-model",
+      "exit_code": 0,
+      "state": {
+        "Status": "exited",
+        "Running": false,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 0,
+        "ExitCode": 137,
+        "Error": "",
+        "StartedAt": "2026-12-04T15:42:22.682854395Z",
+        "FinishedAt": "2026-12-04T15:46:14.171387764Z"
+      }
+    }
+  ]
+}

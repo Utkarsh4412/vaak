@@ -16,6 +16,21 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def source_revision() -> str | None:
+    """Read Git locally or accept the host runner's recorded read-only bind revision."""
+    supplied = os.environ.get("VAAK_BENCHMARK_COMMIT")
+    if supplied:
+        if len(supplied) != 40 or any(char not in "0123456789abcdef" for char in supplied):
+            raise ValueError("Invalid benchmark source revision")
+        return supplied
+    try:
+        return subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL, timeout=5
+        ).strip()
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
 def configure_runtime() -> dict[str, str]:
     if os.name != "nt":
         return {}
@@ -61,7 +76,9 @@ def checkpoint(step: str, boundary: str) -> dict:
     if log.exists():
         with log.open(encoding="utf8") as stream:
             for line in stream:
-                previous = json.loads(line)
+                candidate = json.loads(line)
+                if os.name != "nt" or "C" in candidate.get("free_bytes", {}):
+                    previous = candidate
     drives = (
         {d: shutil.disk_usage(d + ":/").free for d in ("C", "D")}
         if os.name == "nt"
@@ -101,9 +118,7 @@ def checkpoint(step: str, boundary: str) -> dict:
         "date": datetime.now(UTC).isoformat(),
         "step": step,
         "boundary": boundary,
-        "commit": subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
-        ).strip(),
+        "commit": source_revision(),
         "free_bytes": drives,
         "folder_bytes": folders,
         "scan_errors": failures,
