@@ -184,7 +184,7 @@ The [engineering evidence index](results/verification/engineering-evidence-20261
     uv run --group benchmark python -m benchmarks.audit_evidence --latency results/optimization/heldout-loopback-20261205 --arm baseline --languages results/languages/fleurs-small-20261204 results/languages/french-fixed-20261204 --load results/load/current-default-20261205 --barge-in results/barge-in/speech-onset-20261204 --offline results/offline/internal-network-namespace-20261205 --output results/verification/evidence-reproduction.json
     uv run --group benchmark python -m benchmarks.render_replay --run results/optimization/heldout-loopback-20261205 --dataset-dir docs/runtime/datasets/fleurs-heldout --audio-dir docs/runtime/paired-heldout --trial-id repeat0-clip0-baseline --output assets/demo-reproduction.gif --provenance results/verification/demo-reproduction.json
 
-The demo selects the first measured baseline turn, without ranking by latency. It is a waveform replay aligned to the captured payload timestamp. [Source, audio hashes and rendering configuration](results/verification/demo-heldout-20261205.json).
+The demo selects the first measured baseline turn, without ranking by latency. It is a waveform replay aligned to the captured payload timestamp. [Source, audio hashes and rendering configuration](results/verification/demo-heldout-20261205.json). The [integrity record](results/verification/demo-source-integrity-20261205.json) binds the original Windows capture hash to the committed Git blob and verifies unchanged parsed rows across line-ending normalization.
 
 ## Next steps
 
