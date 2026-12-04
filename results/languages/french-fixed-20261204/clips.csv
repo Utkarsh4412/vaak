@@ -1,0 +1,12 @@
+language,clip,warmup,status,stt_errors,stt_words,round_trip_errors,round_trip_words,detected_language,reply_detected_language,buffer_to_first_pcm_ms
+fr,fr_fr-validation-0.wav,True,completed,0,38,0,38,fr,fr,6920.147
+fr,fr_fr-test-0.wav,False,completed,2,19,2,19,fr,fr,7542.9538
+fr,fr_fr-test-1.wav,False,completed,3,57,1,57,fr,fr,5156.797
+fr,fr_fr-test-2.wav,False,completed,5,25,4,25,fr,fr,5284.3221
+fr,fr_fr-test-3.wav,False,completed,11,26,4,26,fr,fr,5239.1409
+fr,fr_fr-test-4.wav,False,completed,3,25,7,25,fr,fr,6828.4083
+fr,fr_fr-test-5.wav,False,completed,2,18,1,18,fr,fr,6464.1021
+fr,fr_fr-test-6.wav,False,completed,2,26,3,26,fr,fr,6171.321
+fr,fr_fr-test-7.wav,False,completed,7,24,3,24,fr,fr,4863.9911
+fr,fr_fr-test-8.wav,False,completed,1,23,0,23,fr,fr,7717.3182
+fr,fr_fr-test-9.wav,False,completed,8,45,3,45,fr,fr,5202.6241

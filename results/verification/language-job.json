@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-04T14:09:55.959437+00:00",
+  "commit": "be9b39682a4c993685293d642ae8eb57010b9387",
+  "command": [
+    "D:\\Local-Voice-AI-Agent\\.venv\\Scripts\\python.exe",
+    "-m",
+    "benchmarks.evaluate_languages",
+    "--output",
+    "results/languages/fleurs-small-20261204",
+    "--audio-dir",
+    "docs/runtime/language-audio"
+  ],
+  "exit_code": 0
+}
